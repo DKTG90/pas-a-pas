@@ -2085,12 +2085,13 @@ function drawQr() {
 }
 async function qzAnswer(v) {
   if (!QR || QR.busy) return; const q = (S.quiz || []).find(x => x.id === QR.L[QR.i]); if (!q) { QR.i++; return drawQr(); }
-  const lvl = v ? Math.min(RQZ.length - 1, (+q.lvl || 0) + (+q.n ? 1 : 0)) : 0, was = weekWas(QR.u); QR.busy = true; buzz(10);
-  try {
-    await tref(null, 'quiz', q.id).update({ lvl, next: addDays(dayStart(now()), RQZ[lvl]), n: (+q.n || 0) + 1, ok: (+q.ok || 0) + (v ? 1 : 0), last: now() });
-    await tref(null, 'members', QR.u).update({ qzn: (+S.members[QR.u]?.qzn || 0) + 1 }).catch(e => console.warn(e));
-    QR.ok += v ? 1 : 0; QR.i++; QR.show = false; QR.busy = false; drawQr(); cheerWeek(was);
-  } catch (e) { QR.busy = false; err(e); }
+  const lvl = v ? Math.min(RQZ.length - 1, (+q.lvl || 0) + (+q.n ? 1 : 0)) : 0, was = weekWas(QR.u); buzz(10);
+  // la question suivante s'affiche tout de suite ; l'enregistrement se fait pendant ce temps
+  const save = Promise.all([
+    tref(null, 'quiz', q.id).update({ lvl, next: addDays(dayStart(now()), RQZ[lvl]), n: (+q.n || 0) + 1, ok: (+q.ok || 0) + (v ? 1 : 0), last: now() }),
+    tref(null, 'members', QR.u).update({ qzn: (+S.members[QR.u]?.qzn || 0) + 1 }).catch(e => console.warn(e))]);
+  QR.ok += v ? 1 : 0; QR.i++; QR.show = false; drawQr();
+  save.then(() => cheerWeek(was), err);
 }
 function qzDel(qid) { const q = (S.quiz || []).find(x => x.id === qid); if (!q) return; ask('Supprimer cette question ?', 'Elle ne reviendra plus dans les révisions.', 'Supprimer', () => tref(null, 'quiz', qid).delete().then(() => toast('Question supprimée.'), err)); }
 
@@ -2379,24 +2380,24 @@ async function doJoin(form) {
 }
 const busyDoc = new Set();
 async function react(pid, k) {
-  if (busyDoc.has(pid)) return; const p = S.posts.find(x => x.id === pid); if (!p || p.by === S.uid) return;
+  const key = 'r' + pid; if (busyDoc.has(key)) return; const p = S.posts.find(x => x.id === pid); if (!p || p.by === S.uid) return;
   const on = p.cheers?.[S.uid]?.t === k, was = weekWas();
-  busyDoc.add(pid);
+  busyDoc.add(key);
   try { await tref(null, 'posts', pid).update({ cheers: { [S.uid]: on ? null : { t: k, at: now() } } }); if (!on) cheerWeek(was); }
-  catch (e) { err(e); } finally { busyDoc.delete(pid); }
+  catch (e) { err(e); } finally { busyDoc.delete(key); }
 }
 async function check(pid) {
-  if (busyDoc.has(pid) || !canCheck()) return; const p = S.posts.find(x => x.id === pid); if (!p || p.by === S.uid || p.pb === S.uid) return;
+  const key = 'k' + pid; if (busyDoc.has(key) || !canCheck()) return; const p = S.posts.find(x => x.id === pid); if (!p || p.by === S.uid || p.pb === S.uid) return;
   const on = !!p.checks?.[S.uid], was = weekWas();
-  busyDoc.add(pid);
+  busyDoc.add(key);
   try { await tref(null, 'posts', pid).update({ checks: { [S.uid]: on ? null : now() } }); if (!on) { toast(`Séance de ${nm(p.by)} validée : +2 points pour l’arbre !`); buzz(15); cheerWeek(was); } }
-  catch (e) { err(e); } finally { busyDoc.delete(pid); }
+  catch (e) { err(e); } finally { busyDoc.delete(key); }
 }
 async function comment(pid, input) {
-  const t = input.value.trim(); if (!t || busyDoc.has(pid)) return;
-  busyDoc.add(pid); const was = weekWas();
-  try { await tref(null, 'posts', pid).update({ comments: { ['c' + rid()]: { by: S.uid, t: t.slice(0, 300), at: now() } } }); input.value = ''; input.blur(); if (S.posts.find(x => x.id === pid)?.by !== S.uid) cheerWeek(was); }
-  catch (e) { err(e); } finally { busyDoc.delete(pid); }
+  const t = input.value.trim(), key = 'w' + pid; if (!t || busyDoc.has(key)) return;
+  busyDoc.add(key); const was = weekWas(); input.value = ''; input.blur();
+  try { await tref(null, 'posts', pid).update({ comments: { ['c' + rid()]: { by: S.uid, t: t.slice(0, 300), at: now() } } }); if (S.posts.find(x => x.id === pid)?.by !== S.uid) cheerWeek(was); }
+  catch (e) { err(e); if (!input.value) input.value = t; } finally { busyDoc.delete(key); }
 }
 async function delPost(pid) {
   const p = S.posts.find(x => x.id === pid); if (!p) return;

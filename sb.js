@@ -31,6 +31,21 @@
   let channel = null, wasDown = false;
   const vers = new Map(); // nombre de changements locaux par chemin ou dossier (évite qu'une lecture lente écrase une écriture récente)
   const bump = k => vers.set(k, (vers.get(k) || 0) + 1);
+  // modifications envoyées mais pas encore confirmées : on les montre tout de suite, et elles restent visibles
+  // même si une réponse plus ancienne du serveur arrive entre-temps (un tap rapide n'est jamais perdu)
+  const pend = new Map(); // chemin -> [patch…]
+  const patchJ = (a, b) => {
+    if (b === null || typeof b !== 'object' || Array.isArray(b)) return b;
+    const r = a && typeof a === 'object' && !Array.isArray(a) ? { ...a } : {};
+    for (const [k, v] of Object.entries(b)) { if (v === null) delete r[k]; else r[k] = v && typeof v === 'object' && !Array.isArray(v) ? patchJ(r[k], v) : v; }
+    return r;
+  };
+  const withPend = (path, data) => { const ps = pend.get(path); return ps && data != null ? ps.reduce(patchJ, data) : data; };
+  function cached(path) {
+    const ls = docL.get(path); if (ls) for (const l of ls) if (l.data != null) return l.data;
+    for (const q of colL) if (q.map.has(path)) return q.map.get(path);
+    return undefined;
+  }
 
   function snap(path, data) { return { id: path.split('/').pop(), exists: data != null, data: () => clone(data == null ? undefined : data), metadata: meta, ref: docRef(path) }; }
   function qsnap(list) { const docs = list.map(([p, d]) => snap(p, d)); return { docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: meta }; }
@@ -57,7 +72,7 @@
     if (channel || !uid) return;
     channel = sb.channel('pap-docs').on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, ev => {
       if (ev.eventType === 'DELETE') { const p = ev.old && ev.old.path; if (p) applyLocal(p, null); }
-      else if (ev.new && ev.new.path) applyLocal(ev.new.path, ev.new.data);
+      else if (ev.new && ev.new.path) applyLocal(ev.new.path, withPend(ev.new.path, ev.new.data));
     }).subscribe(st => {
       if (st === 'SUBSCRIBED') { if (wasDown) { wasDown = false; refetchAll(); } }
       else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') wasDown = true;
@@ -100,7 +115,13 @@
       collection: p => colRef(path + '/' + p),
       async get() { return snap(path, await fetchDoc(path)); },
       async set(d) { const r = ok(await sb.rpc('doc_set', { p_path: path, p_data: clone(d) })); applyLocal(path, r); },
-      async update(d) { const r = ok(await sb.rpc('doc_update', { p_path: path, p_patch: clone(d) })); applyLocal(path, r); },
+      async update(d) {
+        const p = clone(d), list = pend.get(path) || []; list.push(p); pend.set(path, list);
+        const done = () => { const i = list.indexOf(p); if (i >= 0) list.splice(i, 1); if (!list.length && pend.get(path) === list) pend.delete(path); };
+        const c = cached(path); if (c != null) applyLocal(path, patchJ(c, p));
+        try { const r = ok(await sb.rpc('doc_update', { p_path: path, p_patch: p })); done(); applyLocal(path, withPend(path, r)); }
+        catch (e) { done(); const f = await fetchDoc(path).catch(() => undefined); if (f !== undefined) applyLocal(path, withPend(path, f)); throw e; }
+      },
       async delete() { ok(await sb.from('docs').delete().eq('path', path)); applyLocal(path, null); },
       onSnapshot(next, err) {
         ensureChannel();
