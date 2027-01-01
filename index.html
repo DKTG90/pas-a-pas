@@ -65,6 +65,7 @@ svg.scene{display:block;width:100%;height:auto;max-height:46vh;border-radius:22p
 .hq:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .bdp .mic{background:#fff6dc;color:#b07c00}
 .bdp .reacts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.news .mic{background:#fdf0dc;color:var(--tom)}
 #offl{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:60;background:#5b3a00;color:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgb(0 0 0/.25)}
 .boot{display:grid;place-items:center;align-content:center;gap:16px;min-height:62vh}
 .boot svg{width:62px;height:62px;animation:bootp 1.1s ease-in-out infinite}
@@ -84,6 +85,9 @@ svg.scene{display:block;width:100%;height:auto;max-height:46vh;border-radius:22p
 .sw:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
 .invm{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);white-space:pre-wrap;line-height:1.4;user-select:text;-webkit-user-select:text}
 .inst h3{font-size:17px}
+.news{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.news li{display:flex;gap:12px;align-items:flex-start}
+.news b{display:block;font-size:16px}
 .tv{display:block;max-width:100%;width:auto;max-height:60vh;margin:0 auto;border-radius:18px;background:#0f3d3a;aspect-ratio:720/1558}
 .tl{margin:14px 0 0 20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
 .sec>h2 small{font:700 14px Nunito,sans-serif;color:var(--mute)}
@@ -658,6 +662,12 @@ textarea[dir=auto]{line-height:1.55}
 .gst{display:flex;justify-content:center;gap:6px;color:var(--line)}.gst svg{width:44px;height:44px}.gst .on{color:#f0a92e}
 @media (prefers-reduced-motion:reduce){.mi{transition:none}.orc .ko{animation:none}}
 .alpha .lt .ar{line-height:1.75;margin-top:-.3em}
+.nws{display:grid;gap:14px;margin-top:14px}
+.nws>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.nws i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:#e08a00}
+.nws i svg{width:22px;height:22px}
+.nws b{display:block;font-size:15px}
+.nws .lnk{display:flex;width:fit-content;align-items:center;gap:6px;padding:4px 0;min-height:36px}.nws .lnk svg{width:16px;height:16px}
 
 </style>
 </head>
@@ -1735,7 +1745,7 @@ function notifs(C) {
   const ch = S.tribe?.challenge; if (ch && ch.at) add(ch.at, 'cup', `Nouveau défi : ${ch.title}`, 'defis', '', '#b07c00');
   if (ch && ch.boost?.at && ch.boost.by !== S.uid) add(+ch.boost.at, 'bolt', `${nm(ch.boost.by)} a lancé la mission de rattrapage : pendant 24 heures, tout compte double !`, 'defis', '', 'var(--tom)');
   for (const t of S.trophies) add(t.doneAt || 0, 'cup', `Défi réussi : ${t.title} !`, 'defis', '', '#b07c00');
-  out.sort((a, b) => b.at - a.at); const L = out.slice(0, 40);
+  out.sort((a, b) => b.at - a.at); const nw = newsItems(), L = [...nw.filter(n => n.isNew), ...[...out.slice(0, 40), ...nw.filter(n => !n.isNew)].sort((a, b) => b.at - a.at)];
   const nrev = [S.uid, ...myKids()].reduce((n, u) => n + dueRevs(u).length, 0);
   if (nrev) L.unshift({ at: now(), ic: 'loop', t: `${pl(nrev, 'sourate')} à réviser aujourd’hui`, go: 'suivi', rem: true, col: '#0f9aa8' });
   for (const u of myKids()) { const m = C.per[u]; if (m && (m.status === 'late' || m.status === 'soon')) L.unshift({ at: now(), ic: 'kid', t: m.status === 'late' ? `${nm(u)} attend sa séance !` : `Dernier jour pour la séance de ${nm(u)}.`, go: 'compose:' + u, rem: true, col: 'var(--tom)' }); }
@@ -1775,6 +1785,7 @@ const HELP = [
   ['enfants', 'Les profils enfants et leurs appareils', ['Dans l’onglet Cercle, touche « Ajouter le profil d’un enfant ».', 'Quand tu publies, choisis pour qui est la séance : toi ou ton enfant.', 'Ton enfant a son propre suivi, ses badges et son équipe.', 'Il a un téléphone ou une tablette ? Dans « Gérer », touche « Relier un appareil » : un code à taper sur son appareil, et il publie lui-même. Tu peux relier plusieurs appareils, et les déconnecter à tout moment.']],
   ['publier', 'Publier une séance', ['Touche le bouton orange en bas au milieu, ou « Nouvelle séance » sur l’accueil.', 'Choisis l’activité : lecture, mémorisation, révision, langue arabe ou cours.', 'Indique ce que tu as fait (la sourate et les versets, la leçon…) et le temps passé.', 'Si tu veux, enregistre ta récitation (avec une pause si besoin), joins un vocal à ton mot ou ajoute une photo de ton cahier, puis publie : ton cercle la voit tout de suite.']],
   ['ecouter', 'Écouter, encourager et valider', ['Dans le fil, touche le bouton lecture pour écouter une récitation.', 'Encourage d’un geste : Bravo, Continue, Fier de toi, ou un petit mot.', 'Sous une séance, « Répondre » répond à un mot précis, « Modifier » corrige le tien, et le micro envoie un vocal, par exemple pour montrer une correction.', 'Un parent peut valider la séance d’un enfant : « J’ai écouté, je valide ». La séance rapporte alors des points en plus.']],
+  ['mots', 'Les petits mots et les vocaux', ['Sous une séance, écris un petit mot, ou touche « Répondre » pour répondre à une personne précise.', 'Touche « Modifier » pour corriger ton mot : la mention « modifié » apparaît à côté.', 'Touche le micro pour envoyer un vocal. « Pause » arrête l’enregistrement, « Reprendre » le continue, « Terminer » le prépare à l’envoi.', 'Tu peux aussi joindre un vocal à ta séance quand tu la publies.']],
   ['suivi', 'Le suivi et les révisions', ['L’onglet Suivi montre les avancées de chacun : touche un prénom en haut.', 'Les sourates passent toutes seules « en cours » puis « acquises » avec les séances de mémorisation. Tu peux aussi changer leur état en touchant une sourate.', 'Une sourate acquise revient « à réviser » au bon moment : 1, 3, 7, 14, 30 puis 60 jours après chaque révision.', 'La lecture complète avance avec les séances de lecture. Les lettres de l’alphabet se cochent d’un geste.']],
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
@@ -1787,7 +1798,7 @@ const HELP = [
   ['defis', 'Les défis', ['Choisissez un objectif commun : des séances, des minutes, des versets, des révisions, des encouragements…', 'L’objectif s’adapte au nombre de membres du cercle.', 'Décidez de votre récompense : quand l’objectif est atteint, elle est débloquée !', 'En retard ? La mission de rattrapage fait compter double pendant 24 heures, une fois par défi.']]
 ];
 // les petites vidéos tuto (voix off et sous-titres), une par sujet
-const TUTO = { inviter: 32, enfants: 35, publier: 25, ecouter: 30, suivi: 22, cours: 34, quiz: 26, arbre: 18, match: 19, defis: 22 };
+const TUTO = { inviter: 32, enfants: 35, publier: 25, ecouter: 30, suivi: 22, cours: 34, quiz: 26, arbre: 18, match: 19, defis: 22, jeux: 34, mots: 28, notes: 28, bilan: 28 };
 const tutoVid = id => TUTO[id] ? `<video class="tv" src="media/tuto/${id}.mp4" poster="media/tuto/${id}.jpg" controls playsinline preload="none" aria-label="Vidéo tuto : ${esc((HELP.find(h => h[0] === id) || [])[1] || '')}"></video>` : '';
 function helpSheet(id) {
   sheet('Comment ça marche', `<p class="small mute" style="margin-top:-4px">Touche un sujet : une petite vidéo et les étapes.</p><div class="guide">${HELP.map(h => `<details data-id="${h[0]}" ${h[0] === id ? 'open' : ''}><summary><span>${esc(h[1])}${TUTO[h[0]] ? `<small class="tvb">${I.play}vidéo ${TUTO[h[0]]} s</small>` : ''}</span></summary>${tutoVid(h[0])}<ol class="tl">${h[2].map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>
@@ -2500,6 +2511,34 @@ async function publish() {
   } catch (e) { D.busy = false; go.disabled = false; go.textContent = 'Publier la séance'; if (e && e.code === 'unsupported_type') toast(e.message || 'Ce format n’est pas accepté.'); else if (e && e.code === 'too_large') toast('Fichier trop lourd : fais un enregistrement plus court.'); else err(e); }
 }
 
+/* ---------- nouveautés : un petit message à chacun, dans la cloche ---------- */
+// La plus récente en premier. at : date de mise en ligne ; items : [icône, titre, explication, sujet du guide (sa vidéo), pour les adultes seulement ?]
+const NEWS = [
+  { id: '2027-01-01', at: 1798776813000, t: 'Pas à pas a été mise à jour', s: 'mini-jeux, vocaux, notes et réponses aux petits mots', items: [
+    ['star', 'Deux mini-jeux pour les enfants', 'La mémoire des lettres arabes et les sourates dans l’ordre. Ils s’ouvrent quand un parent valide la révision du jour.', 'jeux'],
+    ['mic', 'Des vocaux dans le fil', 'Ajoute un vocal à ta séance ou à un petit mot. Tu peux faire pause, puis reprendre.', 'mots'],
+    ['hand', 'Répondre et modifier', 'Sous un petit mot, touche « Répondre » ou corrige le tien avec « Modifier ».', 'mots'],
+    ['note', 'Des notes et des questionnaires', 'Dans Suivi, écris une note ou lis une page en photo, puis fais-en un questionnaire à trous.', 'notes'],
+    ['kid', 'Le bilan de départ', 'Indique les sourates et les lettres que ton enfant connaît déjà.', 'bilan', true],
+    ['check', 'Les exercices au choix', 'Dans Cercle, un adulte peut masquer ses exercices scolaires.', '', true],
+  ] },
+];
+const newsKey = () => 'pap-news-' + S.uid;
+const newsRead = () => LS.get(newsKey(), []);
+// pendant 30 jours, sauf pour qui est arrivé après la mise à jour
+const newsFor = () => S.demo || !S.members[S.uid] ? [] : NEWS.filter(n => now() - n.at < 30 * DAY && !((S.members[S.uid].joinedAt || 0) > n.at));
+const newsItems = () => newsFor().map(n => ({ at: n.at, ic: 'spark', t: `Nouveautés : ${n.t} (${n.s})`, go: 'news', p: n.id, col: '#e08a00', isNew: !newsRead().includes(n.id) }));
+function newsSheet(id) {
+  const n = NEWS.find(x => x.id === id) || NEWS[0], kid = isKid(S.uid); LS.set(newsKey(), [...new Set([...newsRead(), n.id])].slice(-20));
+  sheet('Nouveautés', `<p class="small mute" style="margin-top:-4px">${esc(n.t)} le ${new Date(n.at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}.</p>
+  <div class="nws">${n.items.filter(x => !(kid && x[4])).map(x => `<div><i>${I[x[0]] || I.spark}</i><span><b>${esc(x[1])}</b><span class="small mute">${esc(x[2])}</span>${TUTO[x[3]] ? `<button type="button" class="lnk small" data-act="help" data-id="${x[3]}" aria-label="Voir la vidéo : ${esc(x[1])}">${I.play}Voir la vidéo</button>` : ''}</span></div>`).join('')}</div>
+  <button class="btn pri" style="width:100%;margin-top:16px" data-act="close">J’ai compris</button>
+  <button class="btn line" style="width:100%;margin-top:10px" data-act="help">Comment ça marche ?</button>`);
+  render();
+}
+// ouverture depuis la notification du téléphone : dès que le cercle est chargé
+function newsWhenReady(k = 0) { if (S.tribe && S.members[S.uid]) newsSheet(); else if (k < 60) setTimeout(() => newsWhenReady(k + 1), 250); }
+
 /* ---------- exercices : chaque adulte peut couper les exercices « scolaires » (quiz, alphabet) ---------- */
 const exOn = u => !(S.members[u]?.noex && teamOf(u) === 'parents');
 
@@ -3062,7 +3101,7 @@ document.addEventListener('click', e => {
     case 'introskip': closeIntro(); break;
     case 'intronext': buzz(8); introGo(1); break;
     case 'introback': introGo(-1); break;
-    case 'gonotif': { const g = t.dataset.g, pid = t.dataset.p; closeSheet(); if (g.startsWith('compose')) { compose(null, g.split(':')[1]); break; } S.tab = g === 'post' ? 'feed' : g || 'home'; if (g === 'post') { S.filter = 'all'; const h = hiddenSet(); if (h.has(pid)) { h.delete(pid); LS.set(hkey(), [...h]); } } render(); window.scrollTo(0, 0); if (pid) setTimeout(() => focusPost(pid), 60); break; }
+    case 'gonotif': { const g = t.dataset.g, pid = t.dataset.p; if (g === 'news') { newsSheet(pid); break; } closeSheet(); if (g.startsWith('compose')) { compose(null, g.split(':')[1]); break; } S.tab = g === 'post' ? 'feed' : g || 'home'; if (g === 'post') { S.filter = 'all'; const h = hiddenSet(); if (h.has(pid)) { h.delete(pid); LS.set(hkey(), [...h]); } } render(); window.scrollTo(0, 0); if (pid) setTimeout(() => focusPost(pid), 60); break; }
     case 'gopost': { const pid = t.dataset.p; closeSheet(); S.tab = 'feed'; S.filter = 'all'; render(); setTimeout(() => focusPost(pid), 60); break; }
     case 'report': reportSheet(t.dataset.p); break;
     case 'keep': keepPost(t.dataset.p); break;
@@ -3298,13 +3337,13 @@ if (SOLO) {
     try { await PUSH.setPrefs(prefs); S.push.prefs = prefs; toast(ev.target.checked ? 'Activé.' : 'Désactivé.'); } catch (e) { ev.target.checked = !ev.target.checked; soloErr(e); }
   });
   const TABS = ['home', 'feed', 'suivi', 'cercle', 'defis'];
-  const openTab = u => { try { const t = new URL(u, location.href).searchParams.get('tab'); if (TABS.includes(t)) { S.tab = t; render(); window.scrollTo(0, 0); } } catch (e) {} };
+  const openTab = u => { try { const q = new URL(u, location.href).searchParams, t = q.get('tab'); if (q.has('news')) newsWhenReady(); if (TABS.includes(t)) { S.tab = t; render(); window.scrollTo(0, 0); } } catch (e) {} };
   navigator.serviceWorker?.addEventListener('message', ev => {
     const d = ev.data || {};
     if (d.pap === 'open') openTab(d.url);
     if (d.pap === 'resub' && S.push.on) PUSH.enable(S.push.prefs).catch(() => {});
   });
-  { const t = new URLSearchParams(location.search).get('tab'); if (t) { history.replaceState(null, '', location.pathname); if (TABS.includes(t)) S.tab = t; } }
+  { const q = new URLSearchParams(location.search), t = q.get('tab'); if (q.has('news')) newsWhenReady(); if (t) { history.replaceState(null, '', location.pathname); if (TABS.includes(t)) S.tab = t; } }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.tid) { pushRefresh(); if (Date.now() - SRV.at > 10 * 60e3) srvSync(); } });
   const net = () => { let b = document.getElementById('offl'); if (navigator.onLine) { b?.remove(); return; } if (!b) { b = document.createElement('div'); b.id = 'offl'; b.setAttribute('role', 'status'); b.textContent = 'Pas de connexion : tes proches ne verront ta séance qu’au retour du réseau.'; document.body.append(b); } };
   addEventListener('online', () => { net(); toast('De retour en ligne !'); }); addEventListener('offline', net); addEventListener('load', net);
