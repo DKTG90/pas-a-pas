@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="pap-v" content="5ed47d6ee0">
+<meta name="pap-v" content="7ff03e37c4">
 <title>Pas à pas</title>
 <meta name="claude:search" content="Pas à pas est une appli d’entraide familiale pour apprendre l’arabe, la lecture et la mémorisation, et suivre des cours. Parents et enfants publient leurs séances, s’encouragent, se valident et suivent leurs progrès, avec un défi parents contre enfants et un arbre commun qui grandit. Aperçu avec un exemple de famille, aux couleurs vert sarcelle et or.">
 <meta name="description" content="Pas à pas : l’appli d’entraide en famille pour la langue arabe, la lecture et la mémorisation du Coran, et les cours. Chacun avance à son rythme, on s’écoute, on s’encourage, et les enfants peuvent défier les parents.">
@@ -765,6 +765,11 @@ textarea[dir=auto]{line-height:1.55}
 .mtr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border-radius:18px;padding:12px 14px;background:color-mix(in srgb,#1f8a4c 14%,var(--card))}.mtr.ko{background:color-mix(in srgb,#c8452f 13%,var(--card))}.mtr p{margin:0}.mtr .ar{font-size:24px;line-height:1.4}.mtr .btn{flex:none}
 .mt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.mt2>div{display:grid;gap:8px;grid-auto-rows:1fr}.mt2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px}.mt2 button svg{width:42px;height:42px;flex:none}.mt2 button[aria-pressed=true]{border-color:#e08a2a;background:color-mix(in srgb,#e08a2a 18%,var(--card))}.mt2 button.ok{opacity:.55}
 .mte{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mte li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:6px 14px;min-height:50px}.mte svg{width:34px;height:34px;flex:none}.mte span:not(.ar){flex:1;font-weight:700}.mte .ar{font-size:24px;line-height:1.5}
+.ecq{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}.ecq .mtp{flex:none;width:76px;height:70px;border-radius:16px;margin:0}.ecq .mtp svg{width:60px;height:60px}.ecq .fr{display:block;padding:2px 0 0;font-size:22px}
+#ec-w{width:100%;box-sizing:border-box;text-align:center;font-size:34px;line-height:1.5;height:68px;padding:0 12px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}#ec-w:focus{border-color:#e08a2a;outline:none}
+#ec-w+p{margin:8px 0 10px;text-align:center}.eca{background:color-mix(in srgb,#e08a2a 18%,var(--card));border-radius:14px;padding:8px 12px}.eca .ar{font-size:21px;line-height:1.3}
+.eck{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.eck button{border:0;border-radius:11px;background:var(--soft);color:var(--ink);height:46px;padding:0;font:700 23px/1 Amiri,serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}.eck button:active{background:#e9a53a;color:#1d1d1d}.eck .l{grid-column:span 2;font:800 14px Nunito,sans-serif}
+.ecl{display:block;margin:10px auto 0}.ecr .ar.xl{display:block;font-size:38px;line-height:1.9;margin:2px 0 0}.ecr p .ar{font-size:22px}
 @media(min-width:620px){.mtu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
@@ -2013,7 +2018,7 @@ const HELP = [
   ['ecouter', 'Écouter, encourager et valider', ['Dans le fil, touche le bouton lecture pour écouter une récitation.', 'Encourage d’un geste : Bravo, Continue, Fier de toi, ou un petit mot.', 'Sous une séance, « Répondre » répond à un mot précis, « Modifier » corrige le tien, et le micro envoie un vocal, par exemple pour montrer une correction.', 'Un parent peut valider la séance d’un enfant : « J’ai écouté, je valide ». La séance rapporte alors des points en plus.']],
   ['mots', 'Les petits mots et les vocaux', ['Sous une séance, écris un petit mot, ou touche « Répondre » pour répondre à une personne précise.', 'Touche « Modifier » pour corriger ton mot : la mention « modifié » apparaît à côté.', 'Touche le micro pour envoyer un vocal. « Pause » arrête l’enregistrement, « Reprendre » le continue, « Terminer » le prépare à l’envoi.', 'Tu peux aussi joindre un vocal à ta séance quand tu la publies.']],
   ['suivi', 'Le suivi et les révisions', ['L’onglet Suivi montre les avancées de chacun : touche un prénom en haut.', 'Les sourates passent toutes seules « en cours » puis « acquises » avec les séances de mémorisation. Tu peux aussi changer leur état en touchant une sourate.', 'Une sourate acquise revient « à réviser » au bon moment : 1, 3, 7, 14, 30 puis 60 jours après chaque révision.', 'Tu peux changer ce rythme avec « Fréquence des révisions », pour toutes tes sourates, ou pour une seule en la touchant.', 'La lecture complète avance avec les séances de lecture. Les lettres de l’alphabet se cochent d’un geste.']],
-  ['univers', 'Les univers des mots', ['Sur l’accueil, ouvre la porte « Langue arabe », puis touche « Les univers des mots » : 651 mots rangés en 23 univers.', 'Dans un décor, touche un objet pour voir son nom arabe et son sens. « Je découvre » montre les mots huit par huit.', '« Je m’entraîne », « Les paires » et « Trouve l’objet » t’aident à les retenir.', 'Un mot oublié revient vite, un mot su revient plus tard. Chacun a ses progrès : pour un enfant dont tu gères le profil, touche d’abord son prénom en haut.']],
+  ['univers', 'Les univers des mots', ['Sur l’accueil, ouvre la porte « Langue arabe », puis touche « Les univers des mots » : 651 mots rangés en 23 univers.', 'Dans un décor, touche un objet pour voir son nom arabe et son sens. « Je découvre » montre les mots huit par huit.', '« Je m’entraîne », « Les paires » et « Trouve l’objet » t’aident à les retenir.', '« J’écris » te demande d’écrire le mot en arabe, avec le clavier de l’appli ou celui du téléphone. Les harakats ne comptent pas.', 'Un mot oublié revient vite, un mot su revient plus tard. Chacun a ses progrès : pour un enfant dont tu gères le profil, touche d’abord son prénom en haut.']],
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
   ['notes', 'Les notes et la lecture de photo', ['Dans Suivi, « Mes notes » garde ce que tu veux retenir d’un cours ou d’un livre.', '« Lire une photo » transforme une page en texte, directement sur ton téléphone : la photo n’est ni envoyée ni gardée. La première fois demande internet et quelques secondes de plus.', 'Pas à pas te dit si c’est bien lisible et montre les mots à vérifier : relis toujours avant d’enregistrer, surtout un texte arabe. Les textes imprimés se lisent bien ; une écriture à la main doit être grosse et détachée.', '« Créer un questionnaire à trous » propose tes phrases, mot pour mot, avec un mot caché dans chacune : tu choisis celles que tu gardes.']],
@@ -2738,6 +2743,59 @@ async function publish() {
   } catch (e) { D.busy = false; go.disabled = false; go.textContent = 'Publier la séance'; if (e && e.code === 'unsupported_type') toast(e.message || 'Ce format n’est pas accepté.'); else if (e && e.code === 'too_large') toast('Fichier trop lourd : fais un enregistrement plus court.'); else err(e); }
 }
 
+/* ---------- les univers des mots : j'écris le mot en arabe ---------- */
+// Seules les lettres comptent : les harakats, oubliées ou différentes, ne font jamais perdre.
+const ecNet = t => String(t || '').normalize('NFKC').replace(/[\u0610-\u061a\u064b-\u0652\u0656-\u065f\u0670\u0640\u06d6-\u06ed\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').normalize('NFC').replace(/ٱ/g, 'ا').replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/[^\u0621-\u064a]+/g, ' ').trim();
+// les lettres qu'on confond souvent : hamza, ة et ه, ى et ي
+const ecSim = t => t.replace(/[أإآ]/g, 'ا').replace(/ؤ/g, 'و').replace(/[ئى]/g, 'ي').replace(/ة/g, 'ه').replace(/ء/g, '');
+// les écritures acceptées : « بِنْتٌ، اِبْنَةٌ » en a deux ; ce qui est entre parenthèses est facultatif
+const ecForms = t => [...new Set(t.split('،').flatMap(x => [x, x.replace(/\([^)]*\)/g, '')]).map(ecNet).filter(Boolean))];
+const ecSame = (a, b) => a.replace(/ /g, '') === b.replace(/ /g, '');
+const ecOk = (m, v) => { v = ecNet(v); return !!v && (ecForms(m[2]).some(f => ecSame(f, v)) || ecSame(ecNet(m[2]), v)); };
+function ecHint(m, v) {
+  v = ecNet(v); const F = ecForms(m[2]), one = `Il commence par ${mtAr(F[0][0])}`;
+  if (F.some(f => ecSame(ecSim(f), ecSim(v)))) return `<b>Presque !</b> Regarde bien la hamza (${mtAr('أ إ ء')}), le ${mtAr('ة')} ou le ${mtAr('ى')}.`;
+  if (m[3] && ecForms(m[3]).some(f => ecSame(f, v))) return m[1] === 'VE' ? '<b>Presque !</b> C’est le présent. Écris le verbe au passé.' : '<b>Presque !</b> C’est le pluriel. Écris le mot au singulier.';
+  if (MT.d.mots.some(x => x !== m && mtSens(x) === mtSens(m) && ecOk(x, v))) return `<b>Ce mot existe aussi</b>, mais on en cherche un autre. ${one}.`;
+  return `<b>Pas encore.</b> ${one} et il a ${pl(F[0].replace(/ /g, '').length, 'lettre')}.`;
+}
+const ECK = [...'ابتثجحخدذرزسشصضطظعغفقكلمنهويأإآؤئءةى'];
+const ecPhone = () => LS.get('pap-clav', '') === 'tel';
+function ecStart() { const u = mtWho(), L = mtPick(u, MT.w, 8); if (!L.length) return; MQ = { t: 'write', g: 'write', u, w: MT.w, L, i: 0, n: 0, bad: [], essai: 0 }; ecDraw(); }
+function ecDraw(o = {}) {
+  const q = MQ, m = q.L[q.i], tel = ecPhone(), val = o.v || '';
+  sheet('J’écris', `<div id="mq">${mtDots(q.L.length, q.i)}<div class="mtq ecq">${m[6] >= 0 && !m[7] ? `<div class="mtp">${mtArt(m[6])}</div>` : ''}<div><p>Écris ce mot en arabe :</p><b class="fr">${esc(m[4])}</b></div></div>
+  ${o.fin ? `<div class="mtr ${o.ok ? 'ok' : 'ko'} ecr" role="status"><div><p><b>${o.ok ? 'Bravo !' : 'C’était :'}</b></p>${mtAr(m[2], 'xl' + (mtLen(m[2]) > 11 ? ' sm' : ''))}${!o.ok && val ? `<p class="small">Tu as écrit : ${mtAr(val)}</p>` : ''}</div><button class="btn ${o.ok ? 'grn' : 'pri'}" data-act="mtecnext">Continuer</button></div>`
+  : `<input id="ec-w" class="ar" type="text" lang="ar" dir="rtl" maxlength="60" aria-label="Le mot en arabe" value="${esc(val)}" ${tel ? '' : 'inputmode="none"'} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+  <p class="small ${o.aide ? 'eca' : 'mute'}" role="status">${o.aide || 'Pas besoin de mettre les harakats.'}</p>
+  ${tel ? '' : `<div class="eck" dir="rtl" role="group" aria-label="Clavier arabe">${ECK.map(c => `<button type="button" data-act="mteckey" data-k="${c}" lang="ar">${c}</button>`).join('')}<button type="button" class="l" data-act="mteckey" data-k=" ">Espace</button><button type="button" class="l" data-act="mteckey" data-k="del">Effacer</button></div>`}
+  <div class="duo" style="margin-top:12px"><button class="btn line" data-act="mtecskip">Je ne sais pas</button><button class="btn pri" data-act="mtecok">Vérifier</button></div>
+  <button class="lnk ecl" data-act="mtecclav">${tel ? 'Utiliser le clavier de l’appli' : 'Utiliser le clavier de mon téléphone'}</button>`}</div>`);
+  if (tel && !o.fin) $('#ec-w').focus();
+}
+function ecKey(k) {
+  const i = $('#ec-w'); if (!i) return; let a = i.selectionStart ?? i.value.length, b = i.selectionEnd ?? a;
+  if (k === 'del') { if (a === b && a) a--; k = ''; } else if (i.value.length >= 60) return;
+  i.setRangeText(k, a, b, 'end'); i.scrollLeft = -i.scrollWidth;
+}
+function ecCheck() {
+  const q = MQ, v = $('#ec-w')?.value || ''; if (q?.t !== 'write' || q.lock) return; const m = q.L[q.i];
+  if (!ecNet(v)) return toast(v.trim() ? 'Écris le mot avec des lettres arabes.' : 'Écris d’abord le mot.');
+  if (ecOk(m, v)) return ecEnd(true, v);
+  if (!q.essai++) { buzz(30); return ecDraw({ v, aide: ecHint(m, v) }); } // un deuxième essai, avec une aide
+  ecEnd(false, v);
+}
+function ecEnd(ok, v) { const q = MQ, m = q.L[q.i]; if (q.lock) return; q.lock = true; mtMark(q.u, m[0], ok); if (ok) q.n++; else q.bad.push(m); buzz(ok ? 14 : 30); ecDraw({ fin: true, ok, v }); }
+function ecAct(a, t) {
+  const q = MQ; if (a === 'mtwrite') return ecStart(); if (q?.t !== 'write') return;
+  if (a === 'mteckey') ecKey(t.dataset.k);
+  else if (a === 'mtecok') ecCheck();
+  else if (a === 'mtecskip') ecEnd(false, '');
+  else if (a === 'mtecclav') { LS.set('pap-clav', ecPhone() ? '' : 'tel'); ecDraw({ v: $('#ec-w')?.value }); }
+  else if (a === 'mtecnext' && q.lock) { q.lock = false; q.essai = 0; if (++q.i < q.L.length) ecDraw(); else mtEnd(q.n, q.L.length); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target?.id === 'ec-w' && !e.isComposing) { e.preventDefault(); ecCheck(); } });
+
 /* ---------- mini-jeux des lettres et des chiffres arabes : jumelles, dans l'ordre, celle qui manque ---------- */
 // les chiffres arabes : [signe, nom en français, valeur]
 const CHIFFRES = [['٠', 'Zéro'], ['١', 'Un'], ['٢', 'Deux'], ['٣', 'Trois'], ['٤', 'Quatre'], ['٥', 'Cinq'], ['٦', 'Six'], ['٧', 'Sept'], ['٨', 'Huit'], ['٩', 'Neuf']].map((x, i) => [...x, String(i)]);
@@ -2868,7 +2926,7 @@ function mots() {
   const w = MT.w, W = D.th[w], x = mtCount(u, W), neuf = W.length - x.vu, sc = D.sc[w];
   return back('Tous les univers', 'mtback') + `<section class="sec"><h2>${esc(D.themes[w])} <small>${x.n} / ${W.length}</small></h2>${mtWhoBar(u)}
   ${sc ? `<div class="mtsc">${mtScene(w, r)}</div><p class="small mute" style="margin-top:8px">Touche les objets pour découvrir leur nom en arabe.</p>` : ''}
-  <div class="card mtb"><button class="btn ${neuf ? 'pri' : 'line'}" data-act="mtlearn">${I.book}${neuf ? 'Je découvre' : 'Revoir les cartes'}</button><button class="btn ${neuf ? 'line' : 'pri'}" data-act="mtquiz">${I.target}Je m’entraîne</button><button class="btn line" data-act="mtpair">${I.link}Les paires</button>${sc ? `<button class="btn line" data-act="mtfind">${I.spark}Trouve l’objet</button>` : ''}${x.due.length ? `<button class="btn grn" data-act="mtrev" data-w="${w}">${I.loop}Réviser ${pl(Math.min(10, x.due.length), 'mot')}</button>` : ''}</div></section>
+  <div class="card mtb"><button class="btn ${neuf ? 'pri' : 'line'}" data-act="mtlearn">${I.book}${neuf ? 'Je découvre' : 'Revoir les cartes'}</button><button class="btn ${neuf ? 'line' : 'pri'}" data-act="mtquiz">${I.target}Je m’entraîne</button><button class="btn line" data-act="mtpair">${I.link}Les paires</button>${sc ? `<button class="btn line" data-act="mtfind">${I.spark}Trouve l’objet</button>` : ''}<button class="btn line" data-act="mtwrite">${I.alif}J’écris</button>${x.due.length ? `<button class="btn grn" data-act="mtrev" data-w="${w}">${I.loop}Réviser ${pl(Math.min(10, x.due.length), 'mot')}</button>` : ''}</div></section>
   <section class="sec"><h2>Tous les mots <small>${W.length}</small></h2><p class="small mute mtl"><span class="ok">${I.check}connu</span><span class="ko">${I.loop}à revoir</span><span class="vu"><u></u>découvert</span></p><div class="mtg">${W.map(m => mtCell(m, r)).join('')}</div></section><div style="height:8px"></div>`;
 }
 // un décor : chaque objet est un bouton
@@ -2948,7 +3006,7 @@ function mtObj(id) { const q = MQ; if (q?.t !== 'find' || q.lock) return; q.lock
 
 /* ---------- révision, et branchements ---------- */
 function mtReview(w) { const u = mtWho(), L = shuf(mtCount(u, w ? MT.d.th[w] : MT.d.mots).due).slice(0, 10); if (L.length) mtQuiz(L, w || ''); else toast('Rien à revoir pour l’instant.'); }
-function mtAgain() { const q = MQ; if (!q) return; const w = q.w; if (!w) { closeSheet(); return mtCount(mtWho(), MT.d.mots).due.length ? mtReview('') : toast('Tout est revu, bravo !'); } q.L && q.ok ? mtPair() : q.L ? mtFind() : mtQuiz(); }
+function mtAgain() { const q = MQ; if (!q) return; const w = q.w; if (q.g === 'write') return ecStart(); if (!w) { closeSheet(); return mtCount(mtWho(), MT.d.mots).due.length ? mtReview('') : toast('Tout est revu, bravo !'); } q.L && q.ok ? mtPair() : q.L ? mtFind() : mtQuiz(); }
 function mtPost() { const u = mtWho(), w = MQ?.w || MT.w, t = 'Vocabulaire' + (MT.d.themes[w] ? ' : ' + MT.d.themes[w] : ''); closeSheet(); compose('arabe', u); const i = $('#f-topic'); if (i) { i.value = t; } }
 // la carte dans le Suivi : les mots connus de la personne affichée
 function mtSuivi(u) {
@@ -2979,6 +3037,7 @@ function motAct(a, t) {
     case 'mtrev': mtReview(t.dataset.w); break;
     case 'mtagain': mtAgain(); break;
     case 'mtpost': mtPost(); break;
+    default: ecAct(a, t); // j'écris (06-ecrire.js)
   }
   return true;
 }
