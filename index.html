@@ -135,6 +135,8 @@ svg.scene{display:block;width:100%;height:auto;max-height:46vh;border-radius:22p
 .mis .tp{color:var(--ok);font-weight:800;margin-top:10px}
 .avs{display:flex;padding-left:6px;min-height:28px}
 .avs .av{width:28px;height:28px;font-size:11px;margin-left:-6px;border:2px solid var(--card)}
+.tip{background:var(--soft);color:var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px}
+.tip b{color:var(--tom)}
 .gl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .gl li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
 .gl li b{white-space:nowrap;color:var(--tom);text-align:right;flex:none}
@@ -150,6 +152,8 @@ svg.scene{display:block;width:100%;height:auto;max-height:46vh;border-radius:22p
 .post{padding:0;overflow:hidden}
 .post .ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
 .post video.ph{aspect-ratio:auto;max-height:75vh;background:#000;object-fit:contain}
+.drop .play{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:rgb(0 0 0/.6);color:#fff;padding:8px 14px;border-radius:999px;pointer-events:none}
+.drop .play svg{width:20px;height:20px}
 .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg.s3 button{flex-direction:column;gap:2px;font-size:14px;min-height:58px}
 .post .hd{padding:14px 16px 10px;flex-wrap:wrap;row-gap:8px}
@@ -188,7 +192,12 @@ nav.tabs .plus svg{width:30px;height:30px}
 .seg button{min-height:48px;border:0;border-radius:12px;background:transparent;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 .seg button svg{width:22px;height:22px}
 .seg button[aria-pressed=true]{background:var(--card);box-shadow:var(--sh);color:var(--tom)}
-.lnk{position:relative;background:none;border:0;padding:6px 6px;color:var(--tom);font-weight:800;font-size:14px;line-height:1.3;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
+.drop{display:grid;place-items:center;gap:6px;min-height:150px;border:2px dashed var(--line);border-radius:18px;text-align:center;padding:14px;font-weight:800;color:var(--mute);cursor:pointer;position:relative;overflow:hidden}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop svg{width:34px;height:34px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .lnk input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.lnk,.drop .lnk{position:relative;background:none;border:0;padding:6px 6px;color:var(--tom);font-weight:800;font-size:14px;line-height:1.3;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 #rec{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;color:#fff}
 #rec video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
 @keyframes recb{50%{opacity:.2}}
@@ -562,6 +571,92 @@ input[type=email],input[type=password],input[type=url],input[type=date]{width:10
 .guide .tvb{display:inline-flex;align-items:center;gap:4px;font:700 12px Nunito,sans-serif;color:var(--tom)}
 .guide .tvb svg{width:12px;height:12px}
 
+/* petits mots : réponses, modification, vocaux */
+.cm{gap:10px}
+.cmi{display:grid;gap:6px}
+.cmi.sub{margin-inline-start:16px;padding-inline-start:12px;border-inline-start:3px solid var(--line)}
+.cmi p{overflow-wrap:anywhere;margin:0}
+.cto{color:var(--mute);font-size:13.5px;font-weight:700;margin-right:6px}
+.cma{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;font-size:13px;color:var(--mute);font-weight:700}
+.cma button{border:0;background:transparent;color:light-dark(#1f6f66,#8fd6cb);font:800 13px Nunito,sans-serif;padding:6px 8px;min-height:32px;border-radius:10px}
+.cma button:hover{background:var(--soft)}
+.cmw{display:grid;gap:8px}
+.cmf input{min-width:0;flex:1}
+.cmt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:12px;padding:4px 4px 4px 12px;overflow-wrap:anywhere}
+.cmt button{border:0;background:transparent;width:36px;height:36px;display:grid;place-items:center;color:var(--mute);flex:none}
+.cmt svg{width:16px;height:16px}
+.icb{padding:0;width:44px;flex:none;justify-content:center}
+.recon{display:grid;grid-template-columns:auto auto 1fr;gap:10px}
+.recon .rcb{grid-column:1/-1;display:flex;gap:8px}
+.recon .rcb .btn{flex:1;background-clip:padding-box}
+.recon .rcb .btn.line{background:var(--card)}
+.recon.pz .dot{animation:none;opacity:.35}
+/* bilan de départ et notes */
+.calf{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));background:var(--bg);padding:12px 0 calc(14px + env(safe-area-inset-bottom));margin-top:12px;z-index:2}
+.chip:disabled{opacity:1;cursor:default}
+.chip[aria-pressed=true]:disabled{opacity:.6}
+.alpha .lt[aria-pressed=true]:disabled{opacity:.6}
+.ocrb{display:grid;gap:10px;background:var(--soft);border-radius:18px;padding:14px}
+.ocrb p{margin:0}
+.ocrb p b{display:flex;align-items:center;gap:8px}
+.ocrb p b svg{width:20px;height:20px}
+.ocrb .seg{background:var(--card)}
+.ocrb .btn.line{background:var(--card)}
+.ocrp{display:grid;gap:8px;justify-items:start}
+.ocrp .bar{width:100%}
+.ocrp .bar i{transition:width .3s}
+.ocrr{border-inline-start:5px solid var(--sun)}
+.ocrr.good{border-color:var(--leaf)}.ocrr.bad{border-color:var(--late)}
+.ocrr p{margin:4px 0 0}
+.ntx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.6}
+textarea[dir=auto]{line-height:1.55}
+.qgl{display:grid;gap:10px;margin-top:12px}
+.qgi{display:flex;gap:6px;background:var(--soft);border-radius:16px;padding:10px 12px 10px 6px;transition:opacity .2s}
+.qgi.off{opacity:.5}
+.qgi p{margin:0;flex:1;min-width:0;line-height:2}
+.qgc{display:grid;place-items:center;width:40px;min-height:40px;flex:none;align-self:start}
+.qgc input{width:22px;height:22px;accent-color:var(--leaf)}
+.qgi p button{border:0;background:transparent;color:inherit;font:inherit;padding:2px 3px;border-radius:7px;max-width:100%;overflow-wrap:anywhere}
+.qgi p button.h{background:var(--tom);color:#1c1204;font-weight:800;padding:2px 8px}
+/* mini-jeux */
+.gmg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.gmg button{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;border:0;border-radius:18px;padding:16px 10px;background:color-mix(in srgb,#a246c9 12%,var(--soft));color:var(--ink);min-height:132px}
+.gmg button+button{background:color-mix(in srgb,#0f9aa8 14%,var(--soft))}
+.gmg i{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#a246c9;color:#fff}
+.gmg button+button i{background:#0b7a86}
+.gmg i svg{width:26px;height:26px}
+.gmg b{font:700 15px/1.25 Montserrat,sans-serif}
+.gmg small{color:var(--mute);font-weight:700;font-size:13px;line-height:1.3}
+.gms.shut .gmg button{background:var(--soft)}
+.gms.shut .gmg i{background:var(--mute);color:var(--card)}
+.gok{display:flex;gap:8px;align-items:center;font-weight:800;color:light-dark(#18794a,#7fe0a8);margin:0}
+.gok svg{width:20px;height:20px;flex:none}
+.gml{display:grid;gap:10px;margin-top:14px}
+.gml button{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:16px;min-height:60px}
+.gml b{font:700 16px Montserrat,sans-serif}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mem button{border:0;background:transparent;padding:0;aspect-ratio:3/4;perspective:600px;max-height:150px;width:100%}
+.mi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .35s var(--ease)}
+.mem .up .mi,.mem .ok .mi{transform:rotateY(180deg)}
+.mb,.mf{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mb{background:#0f3d3a}.mb svg{width:44%;height:44%;opacity:.8}
+.mf{transform:rotateY(180deg);background:var(--soft);border:2px solid #e08a00;color:var(--ink);overflow:hidden}
+.mf .ar{font-size:clamp(30px,10vw,46px)}.mf b{font:700 clamp(13px,4vw,18px) Montserrat,sans-serif}
+.mem .ok .mf{background:color-mix(in srgb,var(--leaf) 22%,var(--card));border-color:var(--leaf)}
+.orl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.orl li{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:14px;padding:4px 12px;border:2px dashed var(--line);color:var(--mute)}
+.orl li i{font:700 14px Montserrat,sans-serif;width:30px;text-align:center;flex:none}
+.orl li.nx{border-color:var(--tom)}
+.orl li.ok{border:2px solid transparent;background:color-mix(in srgb,var(--leaf) 16%,var(--card));color:var(--ink)}
+.orl li .ar{margin-inline-start:auto;font-size:20px}
+.orc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.orc button{border:0;border-radius:16px;background:var(--soft);color:var(--ink);padding:10px 8px;min-height:72px;display:grid;justify-items:center;gap:2px}
+.orc .ar{font-size:24px}.orc small{font-weight:700;color:var(--mute)}
+.orc .ko{animation:ko .4s;background:color-mix(in srgb,var(--late) 18%,var(--soft))}
+@keyframes ko{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.gst{display:flex;justify-content:center;gap:6px;color:var(--line)}.gst svg{width:44px;height:44px}.gst .on{color:#f0a92e}
+@media (prefers-reduced-motion:reduce){.mi{transition:none}.orc .ko{animation:none}}
+
 </style>
 </head>
 <body>
@@ -783,6 +878,8 @@ Object.assign(I, {
   duel: '<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.8 20c.3-3.6 2.4-6 5.2-6s4.9 2.4 5.2 6M13.2 20c.3-3 2-5 4.3-5s4 2 4.3 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   steps: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><g transform="rotate(-16 31 67)"><ellipse cx="31" cy="72" rx="11.5" ry="17"/><circle cx="39" cy="50" r="4.4"/><circle cx="32.5" cy="47.5" r="3.6"/><circle cx="26.5" cy="48.5" r="3.1"/><circle cx="21.5" cy="52" r="2.6"/></g><g transform="rotate(16 67 33)"><ellipse cx="67" cy="38" rx="11.5" ry="17"/><circle cx="59" cy="16" r="4.4"/><circle cx="65.5" cy="13.5" r="3.6"/><circle cx="71.5" cy="14.5" r="3.1"/><circle cx="76.5" cy="18" r="2.6"/></g></g></svg>'
 });
+Object.assign(I, { plus: I.plus || '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  note: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>' });
 const LOGO = I.steps.replace('<svg ', '<svg style="color:#f6b73c" ');
 const PAP = window.Pap || null;
 const SOLO = !!(PAP && PAP.ready), LIVE = SOLO;
@@ -1303,7 +1400,7 @@ function home(C) {
   const revs = [S.uid, ...kids].flatMap(u => dueRevs(u).map(x => ({ ...x, u }))).slice(0, 5);
   const w = me.wkNow || { n: 0, min: 0, j: 0 }, nd = C.need, g = Math.min(nd, w.n + w.j);
   const resume = [S.uid, ...kids].flatMap(u => courses().map(c => ({ u, c, p: crsProg(u, c.id) }))).filter(x => x.p && x.p.started && !x.p.fin).sort((a, b) => b.p.at - a.p.at).slice(0, 3);
-  const qd = [S.uid, ...kids].map(u => [u, qzDue(u).length]).filter(([, n]) => n), nRev = revs.length + qd.reduce((a, [, n]) => a + n, 0);
+  const qd = [S.uid, ...kids].filter(exOn).map(u => [u, qzDue(u).length]).filter(([, n]) => n), nRev = revs.length + qd.reduce((a, [, n]) => a + n, 0);
   const listen = S.posts.find(p => isSess(p) && p.audio && p.by !== S.uid && p.pb !== S.uid && p.at >= now() - 7 * DAY && !p.cheers?.[S.uid] && !p.checks?.[S.uid]);
   return `<section class="hero">${scene(C.li, C.prog, [...C.actsWeek].map(actCol), 360, 210, B.on)}
   <div class="lvl"><div><p class="sub ht">L’arbre du cercle ${hq('arbre', 'L’arbre du cercle')}</p><h1>${esc(LEVELS[C.li][1])}</h1></div>
@@ -1312,6 +1409,7 @@ function home(C) {
   <p class="sub small" style="margin-top:6px">${C.nextAt ? `Encore ${fmtN(Math.ceil(C.nextAt - C.points))} points pour « ${esc(LEVELS[C.li + 1][1])} »` : 'Niveau maximum : votre verger est au complet !'}</p>
   <button class="blm ${B.on ? 'on' : ''}" data-act="${SOLO && !B.need && !S.demo ? 'invite' : 'treehelp'}">${I.flower}<span>${B.on ? `Le cercle est en fleur aujourd’hui ! +${BLOOM_PTS} points pour l’arbre` : B.need ? `Floraison du jour : ${B.act.length}/${B.need} · encore ${pl(B.need - B.act.length, 'membre')} pour faire fleurir l’arbre` : 'Invite un proche : à deux, l’arbre peut fleurir'}</span><span class="go" aria-hidden="true">›</span><span class="vh"> · Comment ça marche</span></button></section>
   ${SOLO && !S.demo ? (protectCard() || pushCard() || installCard()) : ''}
+  ${calCard(S.uid)}
   ${nudges.length ? `<div class="sec"><p class="coach pop">${esc(nudges.join(', '))} ${nudges.length > 1 ? 't’envoient' : 't’envoie'} un coup de pouce : fais ta séance aujourd’hui !</p></div>` : ''}
   <section class="sec"><div class="card"><div class="row">
    <div class="ring" style="--p:${me.status === 'late' ? 100 : pct.toFixed(0)};--c:var(--${STC[me.status] || 'ok'})"><b>${me.status === 'late' ? '<span>!</span>retard' : `<span>${Math.max(0, daysLeft)}</span>jour${daysLeft > 1 ? 's' : ''}`}</b></div>
@@ -1328,6 +1426,7 @@ function home(C) {
     <div class="bar" style="margin-top:4px"><i style="width:${Math.min(100, m.minWeek / m.goal * 100)}%;background:${m.minWeek >= m.goal ? 'var(--leaf)' : 'var(--tom)'}"></i></div>
     <div class="row" style="justify-content:space-between;margin-top:4px"><span class="small mute">${m.minWeek} / ${m.goal} min cette semaine</span><button class="btn sm grn" data-act="compose" data-u="${esc(u)}">Sa séance</button></div></div></div>`; }).join('')}</div></section>` : ''}
   ${nRev ? `<section class="sec"><h2><span class="ht">À réviser aujourd’hui ${hq('suivi', 'Le suivi et les révisions')}</span><small>${nRev}</small></h2><div class="card wk">${qd.map(([u, n]) => `<div class="r">${av(u, 'sm')}<div class="row" style="justify-content:space-between"><div><b>Quiz</b><div class="small mute">${esc(youOr(u))} · ${n} à revoir</div></div><button class="btn sm grn" data-act="qzrun" data-u="${esc(u)}">${ic('spark', 16)}Réviser</button></div></div>`).join('')}${revs.map(x => `<div class="r">${av(x.u, 'sm')}<div class="row" style="justify-content:space-between"><div><b>${esc(srName(x.s))}</b> <span class="ar">${esc(srAr(x.s))}</span><div class="small mute">${esc(youOr(x.u))} · ${x.at < dayStart(now()) ? 'prévue ' + esc(fmtShort(x.at)) : 'prévue aujourd’hui'}</div></div><button class="btn sm line" data-act="compose" data-a="revision" data-u="${esc(x.u)}" data-s="${x.s}">${ic('loop', 16)}Réviser</button></div></div>`).join('')}</div></section>` : ''}
+  ${gameSec(S.uid, true)}${kids.filter(u => gmPupil(u) && !gmState(u).open && gmState(u).pend).map(u => { const p = gmState(u).pend; return `<section class="sec"><div class="card row gmw"><span class="mic">${I.lock}</span><div class="grow"><h3>${esc(nm(u))} attend ta validation</h3><p class="small mute">${p.act === 'revision' ? 'Sa révision est faite' : 'Sa séance est faite'} : valide-la pour ouvrir ses mini-jeux.</p></div><div style="display:grid;gap:6px"><button class="btn sm grn" data-act="check" data-p="${esc(p.id)}">Valider</button><button class="lnk small" data-act="gopost" data-p="${esc(p.id)}">Voir</button></div></div></section>`; }).join('')}
   ${matchCard(C)}
   <section class="sec"><h2><span class="ht">Mission du jour ${hq('arbre', 'La mission du jour')}</span><small>+${MISSION_PTS} points chacun</small></h2><div class="card mis ${meDone ? 'ok' : ''}"><div class="row"><span class="mic">${I[mI] || I.target}</span><div class="grow"><h3>${esc(mT)}</h3><p class="small mute">${esc(mD)}</p></div></div>
    <div class="row" style="margin-top:12px"><div class="avs">${M.done.map(u => av(u)).join('')}</div><span class="small mute">${M.done.length ? `${M.done.length}/${nT} ${M.done.length > 1 ? 'l’ont réussie' : 'l’a réussie'}` : 'Personne pour l’instant : lance le cercle !'}</span></div>
@@ -1363,9 +1462,9 @@ function matchCard(C, full) {
 /* ---------- lecteur de récitation ---------- */
 const AP = { a: null, k: null };
 function bars(seed, n = 34) { let s = [...String(seed || 'x')].reduce((a, c) => a + c.charCodeAt(0), 11); const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return Array.from({ length: n }, (_, i) => `<b style="height:${Math.round(22 + rnd() * 70 + Math.sin(i / 2.3) * 8)}%"></b>`).join(''); }
-function apHtml(p, src) {
+function apHtml(p, src, lab = 'la récitation') {
   const u = src !== undefined ? src : img(p.audio), d = +p.adur || 0;
-  return `<div class="ap" style="--ac:${actCol(p.act)}" data-src="${esc(u)}" data-id="${esc(p.audio || '')}" data-k="${esc(p.id)}" data-d="${d}"><button type="button" class="apb" data-act="apl" aria-label="Écouter la récitation de ${esc(nm(p.by))}">${I.play}</button><div class="apw" data-act="apseek" aria-hidden="true">${bars(p.id)}</div><span class="apt">${fmtDur(d)}</span></div>`;
+  return `<div class="ap" style="--ac:${actCol(p.act)}" data-src="${esc(u)}" data-id="${esc(p.audio || '')}" data-k="${esc(p.id)}" data-d="${d}"><button type="button" class="apb" data-act="apl" aria-label="Écouter ${esc(lab)} de ${esc(nm(p.by))}">${I.play}</button><div class="apw" data-act="apseek" aria-hidden="true">${bars(p.id)}</div><span class="apt">${fmtDur(d)}</span></div>`;
 }
 async function apToggle(el) {
   if (!el) return; let src = el.dataset.src; const k = el.dataset.k, id = el.dataset.id || '';
@@ -1388,7 +1487,7 @@ function apSync() {
   document.querySelectorAll('.ap').forEach(el => {
     const on = !!AP.a && el.dataset.k === AP.k, playing = on && !AP.a.paused && !AP.a.ended;
     el.classList.toggle('on', playing);
-    const b = el.querySelector('.apb'); if (b.dataset.pl !== String(playing)) { b.dataset.pl = playing; b.innerHTML = playing ? I.pause : I.play; b.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Écouter la récitation'); }
+    const b = el.querySelector('.apb'); if (b.dataset.pl !== String(playing)) { b.dataset.pl = playing; b.innerHTML = playing ? I.pause : I.play; b.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Écouter'); }
     const d = on && isFinite(AP.a.duration) && AP.a.duration > 0 ? AP.a.duration : +el.dataset.d || 0, t = on ? AP.a.currentTime : 0, f = d ? Math.min(1, t / d) : 0;
     const B = el.querySelectorAll('.apw b'); B.forEach((x, i) => x.classList.toggle('p', on && t > 0 && i < f * B.length));
     el.querySelector('.apt').textContent = fmtDur(on && t > 0 && !AP.a.ended ? t : d);
@@ -1412,7 +1511,7 @@ function postCard(p, C) {
   const who = `${esc(youOr(p.by))}${p.pb && p.pb !== p.by ? ` <span class="small mute">· publié par ${esc(p.pb === S.uid ? 'toi' : nm(p.pb))}</span>` : ''}`;
   if (p.kind === 'joker') return `<article class="card" data-p="${esc(p.id)}"><div class="row">${av(p.by, 'sm')}<p class="grow"><b>${esc(own ? 'Tu as' : nm(p.by) + ' a')}</b> posé un joker${p.text ? ' : ' + esc(p.text) : ''}.</p><span class="small mute">${esc(ago(p.at))}</span></div></article>`;
   const counts = {}; for (const c of Object.values(p.cheers || {})) if (c) counts[c.t] = (counts[c.t] || 0) + 1;
-  const coms = Object.entries(p.comments || {}).filter(([, c]) => c).sort((a, b) => a[1].at - b[1].at);
+  const owner = own || p.pb === S.uid || manages(p.by) || adm;
   const vb = validBy(p), myChk = !!p.checks?.[S.uid], [t1, t2] = sessHead(p), col = actCol(p.act);
   const canDel = own || p.pb === S.uid || manages(p.by) || adm;
   return `<article class="card post" data-p="${esc(p.id)}">
@@ -1423,24 +1522,45 @@ function postCard(p, C) {
   <div class="bd">
   ${p.audio ? apHtml(p) + (valAt(p) ? `<p class="small mute" style="margin:4px 0 0">Le son sera effacé le ${esc(fmtShort(valAt(p) + AKEEP))}, 30 jours après la validation. La séance reste.</p>` : '') : p.aold ? `<p class="small mute" style="margin:0">${ic('mic', 16)} Récitation écoutée et validée. Le son a été effacé 30 jours après, comme prévu.</p>` : ''}
   ${p.text ? `<p>${esc(p.text)}</p>` : ''}
-  ${p.note ? `<div class="retenu"><b>${ic('spark', 16)} Ce que ${own ? 'j’ai' : esc(nm(p.by)) + ' a'} retenu</b><p dir="auto">${esc(p.note)}</p>${canAct(p.by) && S.canWrite ? `<button class="lnk" style="padding-left:0" data-act="qznew" data-u="${esc(p.by)}" data-p="${esc(p.id)}">En faire une question de quiz</button>` : ''}</div>` : ''}
+  ${p.voc ? apHtml({ id: p.id + ':v', act: p.act, audio: p.voc, adur: p.vdur, by: p.by }, undefined, 'le vocal') : p.vold ? `<p class="small mute" style="margin:0">${ic('mic', 16)} Vocal effacé 30 jours après la validation.</p>` : ''}
+  ${p.note ? `<div class="retenu"><b>${ic('spark', 16)} Ce que ${own ? 'j’ai' : esc(nm(p.by)) + ' a'} retenu</b><p dir="auto">${esc(p.note)}</p>${canAct(p.by) && S.canWrite && exOn(p.by) ? `<button class="lnk" style="padding-left:0" data-act="qznew" data-u="${esc(p.by)}" data-p="${esc(p.id)}">En faire une question de quiz</button>` : ''}</div>` : ''}
   ${safeUrl(p.url) ? `<p style="margin:8px 0 0">${extA(atTime(safeUrl(p.url), p.fin ? 0 : +p.sec || 0), p.fin ? 'Ouvrir ce cours' : +p.sec > 0 ? 'Écouter à ' + fmtPos(p.sec) : 'Ouvrir ce cours', 'lnk')}</p>` : ''}
   ${vb.filter(u => u !== S.uid).length ? `<p class="vok">${I.check}Validé par ${esc(vb.map(u => u === S.uid ? 'toi' : nm(u)).join(', '))}</p>` : ''}
   <div class="reacts">${REACT.map(([k, lab, ico]) => { const on = myC === k; return `<button class="rc" data-act="react" data-p="${esc(p.id)}" data-k="${k}" aria-pressed="${on}" ${own ? 'disabled' : ''}>${I[ico]}${lab}${counts[k] ? ' ' + counts[k] : ''}</button>`; }).join('')}
-  ${canCheck() && !own && p.pb !== S.uid ? `<button class="rc ck" data-act="check" data-p="${esc(p.id)}" aria-pressed="${myChk}">${I.check}${myChk ? 'Validé' : p.audio ? 'J’ai écouté, je valide' : 'Valider'}</button>` : ''}
+  ${canVal(p) ? `<button class="rc ck" data-act="check" data-p="${esc(p.id)}" aria-pressed="${myChk}">${I.check}${myChk ? 'Validé' : p.audio || p.voc ? 'J’ai écouté, je valide' : 'Valider'}</button>` : ''}
   ${!own && !p.reports?.[S.uid] ? `<button class="rc" data-act="report" data-p="${esc(p.id)}" aria-label="Signaler cette séance" title="Signaler">${I.flag}</button>` : ''}
   ${canDel ? `<button class="rc" data-act="del" data-p="${esc(p.id)}" aria-label="Supprimer">${I.trash}</button>` : ''}</div>
   ${adm && rp.length ? `<div class="warn small">Signalée par ${rp.map(([u, r]) => esc(nm(u)) + ' (' + esc(r.r) + ')').join(', ')}.<div class="row wrap" style="margin-top:8px"><button class="btn sm line" data-act="keep" data-p="${esc(p.id)}">Garder</button><button class="btn sm pri" data-act="del" data-p="${esc(p.id)}">Supprimer</button></div></div>` : ''}
-  ${coms.length ? `<div class="cm">${coms.map(([, c]) => `<p><b>${esc(c.by === S.uid ? 'Toi' : nm(c.by))}</b>${esc(c.t)}</p>`).join('')}</div>` : ''}
-  <form class="cmf" data-act="comment" data-p="${esc(p.id)}"><input id="c-${esc(p.id)}" name="t" maxlength="300" placeholder="Un mot d’encouragement…" autocomplete="off" aria-label="Écrire un mot à ${esc(nm(p.by))}"><button class="btn sm grn" type="submit">Envoyer</button></form>
+  ${cmList(p, owner)}
+  ${cmForm(p)}
   </div></article>`;
+}
+/* les petits mots sous une séance : répondre à un mot précis, modifier ou supprimer le sien, joindre un vocal */
+const CM = {}; // ce que la personne est en train d'écrire, par séance
+const cmOf = pid => CM[pid] = CM[pid] || { t: '', re: '', ed: '', voc: null, vtype: '', vdur: 0, vurl: '', busy: false };
+function cmClear(pid) { const c = CM[pid]; if (c?.vurl) URL.revokeObjectURL(c.vurl); delete CM[pid]; }
+function cmList(p, owner) {
+  const all = p.comments || {}, L = Object.entries(all).filter(([, c]) => c).sort((a, b) => a[1].at - b[1].at); if (!L.length) return '';
+  const root = id => { let k = id, n = 0; while (all[k]?.re && all[all[k].re] && n++ < 50) k = all[k].re; return k; };
+  const one = ([id, c], sub) => { const mine = c.by === S.uid, to = c.re && all[c.re];
+    return `<div class="cmi${sub ? ' sub' : ''}" data-c="${esc(id)}"><p><b>${esc(mine ? 'Toi' : nm(c.by))}</b>${sub && to ? `<span class="cto">à ${esc(to.by === S.uid ? 'toi' : nm(to.by))}</span>` : ''}${esc(c.t || '')}${c.ed ? ' <small class="mute">(modifié)</small>' : ''}</p>
+    ${c.a ? apHtml({ id: p.id + ':' + id, act: p.act, audio: c.a, adur: c.ad, by: c.by }, undefined, 'le vocal') : c.aold ? '<p class="small mute">Vocal effacé 30 jours après la validation.</p>' : ''}
+    <div class="cma"><span>${esc(ago(c.at))}</span>${S.canWrite ? `<button type="button" data-act="cmre" data-p="${esc(p.id)}" data-c="${esc(id)}">Répondre</button>` : ''}${mine && c.t ? `<button type="button" data-act="cmed" data-p="${esc(p.id)}" data-c="${esc(id)}">Modifier</button>` : ''}${mine || owner ? `<button type="button" data-act="cmdel" data-p="${esc(p.id)}" data-c="${esc(id)}">Supprimer</button>` : ''}</div></div>`; };
+  return `<div class="cm">${L.filter(([id]) => root(id) === id).map(x => one(x) + L.filter(([id]) => id !== x[0] && root(id) === x[0]).map(y => one(y, true)).join('')).join('')}</div>`;
+}
+function cmForm(p) {
+  const c = CM[p.id] || {}, k = 'c:' + p.id, re = c.re && p.comments?.[c.re], ed = c.ed && p.comments?.[c.ed];
+  const top = ed ? 'Tu modifies ton mot' : re ? `Réponse à ${re.by === S.uid ? 'toi' : nm(re.by)}${re.t ? ' : « ' + String(re.t).slice(0, 50) + (String(re.t).length > 50 ? '…' : '') + ' »' : ''}` : '';
+  return `<div class="cmw">${top ? `<div class="cmt"><span class="grow">${esc(top)}</span><button type="button" data-act="cmx" data-p="${esc(p.id)}" aria-label="Annuler">${I.x}</button></div>` : ''}
+  ${recOn(k) ? recUI() : c.voc ? `${apHtml({ id: 'draft:' + p.id, act: p.act, adur: c.vdur, by: S.uid }, c.vurl, 'ton vocal')}<button type="button" class="lnk" style="padding-left:0" data-act="arm" data-k="${esc(k)}">Supprimer le vocal</button>` : ''}
+  <form class="cmf" data-act="comment" data-p="${esc(p.id)}"><input id="c-${esc(p.id)}" name="t" maxlength="300" placeholder="${re ? 'Ta réponse…' : 'Un mot d’encouragement…'}" autocomplete="off" value="${esc(c.t || '')}" aria-label="Écrire un mot à ${esc(nm(p.by))}">${canRec() && !c.voc && !recOn(k) && !ed ? `<button type="button" class="btn sm line icb" data-act="recgo" data-k="${esc(k)}" aria-label="Enregistrer un vocal" ${RC.on ? 'disabled' : ''}>${I.mic}</button>` : ''}<button class="btn sm grn" type="submit" ${c.busy || recOn(k) ? 'disabled' : ''}>${ed ? 'Enregistrer' : 'Envoyer'}</button></form></div>`;
 }
 function feed(C) {
   setLastSeen();
   const F = [['all', 'Tout'], ['audio', 'À écouter'], ['memo', 'Mémorisation'], ['lecture', 'Lecture'], ['revision', 'Révision'], ['arabe', 'Arabe'], ['cours', 'Cours'], ['me', 'Moi']];
   const hid = hiddenSet(), f = S.filter;
   const mineOrKids = p => p.by === S.uid || manages(p.by);
-  const list = S.posts.filter(p => !hid.has(p.id) && (f === 'all' || (f === 'audio' ? !!p.audio : f === 'me' ? mineOrKids(p) : p.act === f)));
+  const list = S.posts.filter(p => !hid.has(p.id) && (f === 'all' || (f === 'audio' ? !!(p.audio || p.voc) : f === 'me' ? mineOrKids(p) : p.act === f)));
   if (f === 'all' || f === 'me') { list.push(...badgeEvents().filter(e => f === 'all' || e.by === S.uid || manages(e.by))); list.sort((a, b) => b.at - a.at); }
   const nh = S.posts.filter(p => hid.has(p.id)).length;
   return `<section class="sec"><h2><span class="ht">Le fil du cercle ${hq('ecouter', 'Écouter, encourager et valider')}</span></h2>
@@ -1470,6 +1590,8 @@ function suivi(C) {
    <div><b>${m.dayStreak}</b><span>jour${m.dayStreak > 1 ? 's' : ''} de suite</span></div></div>
   <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>Cette semaine</b><span class="small ${m.weekOk ? 'tp' : 'mute'}">${m.weekOk ? 'Semaine au top !' : pl(m.wkNow.n, 'séance')}</span></div><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, m.minWeek / m.goal * 100)}%"></i></div><p class="small mute" style="margin-top:4px">${m.minWeek} / ${m.goal} minutes · ${pl(m.sessions, 'séance')} en tout · ${fmtN(m.minTotal)} min</p>
    ${act ? `<button class="btn pri" style="width:100%;margin-top:12px" data-act="compose" data-u="${esc(u)}">${I.plus || ''}${u === S.uid ? 'Nouvelle séance' : 'Une séance pour ' + esc(nm(u))}</button>` : ''}</div></section>
+  ${u !== S.uid || S.tab !== 'home' ? calCard(u) : ''}
+  ${gameSec(u, act)}
   ${due.size ? `<section class="sec"><h2>À réviser aujourd’hui <small>${due.size}</small></h2><div class="card"><div class="chips">${[...due].map(s => `<button class="chip due" data-act="${act ? 'compose' : 'sura'}" data-a="revision" data-u="${esc(u)}" data-s="${s}">${ic('loop', 16)}${esc(srName(s))}</button>`).join('')}</div>
    ${act ? `<button class="btn line" style="width:100%;margin-top:12px" data-act="compose" data-a="revision" data-u="${esc(u)}" data-s="${[...due].join(',')}">${I.loop}Tout réviser en une séance</button>` : ''}
    <p class="small mute" style="margin-top:8px">Après chaque révision, la suivante est proposée un peu plus tard : 1, 3, 7, 14, 30 puis 60 jours.</p></div></section>` : ''}
@@ -1480,11 +1602,13 @@ function suivi(C) {
    <div class="row" style="justify-content:space-between"><b>${fmtN(rdv)} / ${fmtN(NV)} versets lus</b><span class="small mute">${Object.entries(rdOf(u)).filter(([k, x]) => SR[+k] && rcount(x) >= SR[+k][2]).length} / 114 sourates</span></div>
    <div class="bar" style="margin-top:6px"><i style="width:${rdv / NV * 100}%;background:#3b7dd8"></i></div>
    ${rdv >= NV ? `<p class="coach pop" style="margin-top:12px">Lecture complète terminée : bravo${u === S.uid ? '' : ' ' + esc(nm(u))} !</p>${act ? '<button class="btn sm pri" style="margin-top:10px" data-act="rdnew" data-u="' + esc(u) + '">Commencer une nouvelle lecture</button>' : ''}` : `<p class="small mute" style="margin-top:6px">Chaque séance de lecture fait avancer la barre.</p>`}</div></section>
-  <section class="sec"><h2>Alphabet arabe <small>${L.size} / 28</small></h2><div class="card"><div class="alpha">${LETTERS.map((x, i) => `<button class="lt ${L.has(i) ? 'on' : ''}" data-act="letter" data-u="${esc(u)}" data-i="${i}" aria-pressed="${L.has(i)}" aria-label="${esc(x[1])}" ${act ? '' : 'disabled'}><span class="ar">${x[0]}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
-   <p class="small mute" style="margin-top:10px">${act ? 'Touche une lettre quand elle est apprise.' : 'Les lettres apprises sont en couleur.'}</p></div></section>
+  ${!exOn(u) ? '' : `<section class="sec"><h2>Alphabet arabe <small>${L.size} / 28</small></h2><div class="card"><div class="alpha">${LETTERS.map((x, i) => `<button class="lt ${L.has(i) ? 'on' : ''}" data-act="letter" data-u="${esc(u)}" data-i="${i}" aria-pressed="${L.has(i)}" aria-label="${esc(x[1])}" ${act ? '' : 'disabled'}><span class="ar">${x[0]}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
+   <p class="small mute" style="margin-top:10px">${act ? 'Touche une lettre quand elle est apprise.' : 'Les lettres apprises sont en couleur.'}</p></div></section>`}
   <section class="sec"><h2><span class="ht">Livres et cours ${hq('cours', 'Les cours et les livres')}</span><small>${CS.length}</small></h2><div class="card slist">${CS.length ? crsSorted(u).map(x => crsRow(u, x, act)).join('') : '<p class="mute" style="padding:8px">Aucun livre ni cours pour l’instant. Ajoutez ceux que vous étudiez : chacun y notera sa page ou ses cours.</p>'}</div>
    <div class="row wrap" style="margin-top:10px">${CS.length ? `<button class="btn line" data-act="lib">${I.book}La bibliothèque du cercle</button>` : ''}${!isKid(S.uid) ? `<button class="btn grn" data-act="course">${I.plus}Ajouter</button>` : ''}</div></section>
-  ${quizSec(u, act)}
+  ${notesSec(u, act)}
+  ${exOn(u) ? quizSec(u, act) : act && u === S.uid ? '<section class="sec"><p class="small mute">Le quiz et l’alphabet sont masqués pour toi. Tu peux les remettre dans l’onglet Cercle, « Mon profil ».</p></section>' : ''}
+  ${act && !calNeeded(u) ? `<section class="sec"><button class="lnk" style="padding-left:0" data-act="cal" data-u="${esc(u)}">${S.members[u].cal ? 'Compléter le bilan de départ' : 'Faire le bilan de départ'}</button></section>` : ''}
   <section class="sec"><h2>Badges <small>${m.badges.length}/${BADGES.length}</small></h2><div class="card">${badgeGrid(m)}</div></section><div style="height:8px"></div>`;
 }
 // les cours de la personne : commencés d’abord, puis pas commencés, puis terminés
@@ -1504,7 +1628,7 @@ function quizSec(u, act) {
   const Q = qzOf(u).sort((a, b) => b.at - a.at), D2 = qzDue(u);
   return `<section class="sec"><h2><span class="ht">Le quiz ${hq('quiz', 'Le quiz')}</span><small>${Q.length}</small></h2><div class="card">
    <p class="small">${Q.length ? `${pl(Q.length, 'question')} · ${D2.length ? `<b>${D2.length} à revoir aujourd’hui</b>` : 'rien à revoir aujourd’hui'}` : `${u === S.uid ? 'Recopie' : 'Recopiez'} une phrase importante d’un livre ou d’un cours, cache un mot, et Pas à pas la repropose au bon moment : 1, 3, 7, 14 puis 30 jours après.`}</p>
-   ${act ? `<div class="row wrap" style="margin-top:10px">${D2.length ? `<button class="btn sm grn" data-act="qzrun" data-u="${esc(u)}">${I.loop}Réviser (${D2.length})</button>` : Q.length ? `<button class="btn sm line" data-act="qzrun" data-u="${esc(u)}" data-all="1">${I.loop}S’entraîner</button>` : ''}<button class="btn sm ${Q.length ? 'line' : 'pri'}" data-act="qznew" data-u="${esc(u)}">${I.plus}Créer une question</button></div>` : ''}
+   ${act ? `<div class="row wrap" style="margin-top:10px">${D2.length ? `<button class="btn sm grn" data-act="qzrun" data-u="${esc(u)}">${I.loop}Réviser (${D2.length})</button>` : Q.length ? `<button class="btn sm line" data-act="qzrun" data-u="${esc(u)}" data-all="1">${I.loop}S’entraîner</button>` : ''}<button class="btn sm ${Q.length ? 'line' : 'pri'}" data-act="qznew" data-u="${esc(u)}">${I.plus}Créer une question</button><button class="btn sm line" data-act="note" data-u="${esc(u)}" data-m="quiz">${I.cam}Depuis une photo ou un texte</button></div>` : ''}
    ${Q.length ? `<details style="margin-top:12px"><summary>Voir les questions</summary><div class="qzl">${Q.slice(0, 60).map(q => { const c = q.cid && S.tribe.courses?.[q.cid]; return `<div class="qzi"><p dir="auto">${qzHtml(q)}</p><div class="row" style="justify-content:space-between"><span class="small mute">${c ? esc(c.name) + ' · ' : ''}${qzNext(q) < addDays(dayStart(now()), 1) ? 'à revoir aujourd’hui' : 'revient le ' + esc(fmtShort(qzNext(q)))}</span>${act || q.pb === S.uid ? `<button class="rc" data-act="qzdel" data-q="${esc(q.id)}" aria-label="Supprimer la question">${I.trash}</button>` : ''}</div></div>`; }).join('')}</div></details>` : ''}</div></section>`;
 }
 function suraSheet(s) {
@@ -1566,7 +1690,8 @@ function cercle(C) {
    ${kid ? '' : `<label class="f">Mon équipe<select id="p-team"><option value="parents" ${teamOf(S.uid) === 'parents' ? 'selected' : ''}>Parents</option><option value="enfants" ${teamOf(S.uid) === 'enfants' ? 'selected' : ''}>Enfants (ou jeunes)</option></select></label>`}
    <label class="f">Mon objectif par semaine<select id="p-goal"><option value="">Celui du cercle (${teamOf(S.uid) === 'enfants' ? r.kidWeek : r.week} min)</option>${[...new Set([...WEEK_OPTS, ...KIDW_OPTS])].sort((a, b) => a - b).map(n => `<option value="${n}" ${+me.goal === n ? 'selected' : ''}>${n} minutes</option>`).join('')}</select></label>
    <div><p style="font-weight:800;font-size:15px;margin-bottom:6px">Ma couleur</p><div class="chips" id="p-cols">${MCOL.map(c => `<button type="button" class="chip" data-act="pcol" data-c="${c}" aria-pressed="${me.color === c}" aria-label="Couleur ${c}" style="width:44px;padding:0;justify-content:center;background:${c};border-color:${me.color === c ? 'var(--ink)' : c}"></button>`).join('')}</div></div>
-   <button class="btn grn" type="submit">Enregistrer</button></form></section>
+   <button class="btn grn" type="submit">Enregistrer</button>
+   ${!kid && teamOf(S.uid) === 'parents' ? `<label class="swr"><span><b>Exercices scolaires</b><small>Quiz et alphabet dans mon suivi. Mes enfants gardent les leurs.</small></span><input type="checkbox" role="switch" class="sw" id="p-noex" ${me.noex ? '' : 'checked'}></label>` : ''}</form></section>
   ${SOLO && !S.demo ? pushSection() + (kid ? '' : accountCard()) : ''}
   ${S.dl ? `<section class="sec"><div class="card row"><div class="grow"><h3>Un rappel dans mon agenda</h3><p class="small mute">Une alarme ${everyTxt(r.every)} à 18 h pour penser à ma séance.</p></div><button class="btn sm grn" data-act="ics">${I.cal}Ajouter</button></div></section>` : ''}
   <section class="sec"><h2>Notre charte</h2><div class="card"><p>On s’encourage, on ne se moque jamais. Petits et grands avancent chacun à leur rythme, et un joker n’est jamais une faute. Pas à pas ne remplace pas un enseignant : c’est un carnet d’entraide pour s’organiser, s’écouter et se motiver.</p></div></section>
@@ -1595,9 +1720,10 @@ function notifs(C) {
   const add = (at, ic, t, go, p, col) => { if (at >= w) out.push({ at, ic, t, go, p, col, isNew: at > since }); };
   for (const p of S.posts) {
     if (isSess(p) && !mine(p.by) && p.pb !== S.uid) add(p.at, p.audio ? 'mic' : actIc(p.act), `${nm(p.by)} a fait une séance ${p.act === 'arabe' ? 'de langue arabe' : p.act === 'cours' ? 'de cours' : 'de ' + actName(p.act).toLowerCase()} (${+p.min || 0} min)${p.audio ? ' et a enregistré sa récitation' : ''}`, 'post', p.id, actCol(p.act));
+    if (!mine(p.by)) for (const c of Object.values(p.comments || {})) if (c && c.re && c.by !== S.uid && p.comments[c.re]?.by === S.uid) add(c.at, 'hand', `${nm(c.by)} a répondu à ton mot${c.t ? ` : « ${String(c.t).slice(0, 70)} »` : ' par un vocal'}`, 'post', p.id, 'var(--leaf)');
     if (!mine(p.by)) continue; const of = p.by === S.uid ? 'ta séance' : 'la séance de ' + nm(p.by);
     for (const [u, c] of Object.entries(p.cheers || {})) if (c && u !== S.uid) add(c.at, 'heart', `${nm(u)} a réagi à ${of} : ${RLAB[c.t] || 'Bravo'}`, 'post', p.id, 'var(--tom)');
-    for (const c of Object.values(p.comments || {})) if (c && c.by !== S.uid) add(c.at, 'hand', `${nm(c.by)} a écrit sous ${of} : « ${String(c.t).slice(0, 70)} »`, 'post', p.id, 'var(--leaf)');
+    for (const c of Object.values(p.comments || {})) if (c && c.by !== S.uid) add(c.at, 'hand', c.t ? `${nm(c.by)} a écrit sous ${of} : « ${String(c.t).slice(0, 70)} »` : `${nm(c.by)} a laissé un vocal sous ${of}`, 'post', p.id, 'var(--leaf)');
     for (const [u, t] of Object.entries(p.checks || {})) if (t && u !== S.uid && S.members[u]) add(+t, 'check', `${nm(u)} a validé ${of}`, 'post', p.id, 'var(--leaf)');
   }
   for (const [b, o] of Object.entries(S.members[S.uid]?.bcheers || {})) { const B = BADGES.find(x => x[0] === b); if (B) for (const [u, t] of Object.entries(o || {})) if (t && u !== S.uid && S.members[u]) add(+t, 'heart', `${nm(u)} te félicite pour ton badge « ${B[1]} »`, 'feed', '', 'var(--tom)'); }
@@ -1645,11 +1771,14 @@ function treeHelp() {
 const HELP = [
   ['inviter', 'Créer son cercle et inviter', ['Touche « Créer notre cercle », donne-lui un nom, puis ton prénom.', 'Pour inviter un proche, touche « Inviter un proche » (onglet Cercle) : il reçoit un lien par WhatsApp ou SMS.', 'Il touche le lien, tape son prénom et choisit son équipe.', 'Pour un enfant, c’est le parent qui crée son profil : voir « Les profils enfants ».']],
   ['enfants', 'Les profils enfants et leurs appareils', ['Dans l’onglet Cercle, touche « Ajouter le profil d’un enfant ».', 'Quand tu publies, choisis pour qui est la séance : toi ou ton enfant.', 'Ton enfant a son propre suivi, ses badges et son équipe.', 'Il a un téléphone ou une tablette ? Dans « Gérer », touche « Relier un appareil » : un code à taper sur son appareil, et il publie lui-même. Tu peux relier plusieurs appareils, et les déconnecter à tout moment.']],
-  ['publier', 'Publier une séance', ['Touche le bouton orange en bas au milieu, ou « Nouvelle séance » sur l’accueil.', 'Choisis l’activité : lecture, mémorisation, révision, langue arabe ou cours.', 'Indique ce que tu as fait (la sourate et les versets, la leçon…) et le temps passé.', 'Si tu veux, enregistre ta récitation ou ajoute une photo de ton cahier, puis publie : ton cercle la voit tout de suite.']],
-  ['ecouter', 'Écouter, encourager et valider', ['Dans le fil, touche le bouton lecture pour écouter une récitation.', 'Encourage d’un geste : Bravo, Continue, Fier de toi, ou un petit mot.', 'Un parent peut valider la séance d’un enfant : « J’ai écouté, je valide ». La séance rapporte alors des points en plus.']],
+  ['publier', 'Publier une séance', ['Touche le bouton orange en bas au milieu, ou « Nouvelle séance » sur l’accueil.', 'Choisis l’activité : lecture, mémorisation, révision, langue arabe ou cours.', 'Indique ce que tu as fait (la sourate et les versets, la leçon…) et le temps passé.', 'Si tu veux, enregistre ta récitation (avec une pause si besoin), joins un vocal à ton mot ou ajoute une photo de ton cahier, puis publie : ton cercle la voit tout de suite.']],
+  ['ecouter', 'Écouter, encourager et valider', ['Dans le fil, touche le bouton lecture pour écouter une récitation.', 'Encourage d’un geste : Bravo, Continue, Fier de toi, ou un petit mot.', 'Sous une séance, « Répondre » répond à un mot précis, « Modifier » corrige le tien, et le micro envoie un vocal, par exemple pour montrer une correction.', 'Un parent peut valider la séance d’un enfant : « J’ai écouté, je valide ». La séance rapporte alors des points en plus.']],
   ['suivi', 'Le suivi et les révisions', ['L’onglet Suivi montre les avancées de chacun : touche un prénom en haut.', 'Les sourates passent toutes seules « en cours » puis « acquises » avec les séances de mémorisation. Tu peux aussi changer leur état en touchant une sourate.', 'Une sourate acquise revient « à réviser » au bon moment : 1, 3, 7, 14, 30 puis 60 jours après chaque révision.', 'La lecture complète avance avec les séances de lecture. Les lettres de l’alphabet se cochent d’un geste.']],
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
+  ['notes', 'Les notes et la lecture de photo', ['Dans Suivi, « Mes notes » garde ce que tu veux retenir d’un cours ou d’un livre.', '« Lire une photo » transforme une page en texte, directement sur ton téléphone : la photo n’est ni envoyée ni gardée. La première fois demande internet et quelques secondes de plus.', 'Pas à pas te dit si c’est bien lisible et montre les mots à vérifier : relis toujours avant d’enregistrer, surtout un texte arabe. Les textes imprimés se lisent bien ; une écriture à la main doit être grosse et détachée.', '« Créer un questionnaire à trous » propose tes phrases, mot pour mot, avec un mot caché dans chacune : tu choisis celles que tu gardes.']],
+  ['jeux', 'Les mini-jeux des enfants', ['La mémoire des lettres et les sourates dans l’ordre, avec trois niveaux.', 'Ils sont verrouillés au départ. L’enfant fait une révision, puis un parent la valide : les jeux s’ouvrent jusqu’à la fin de la journée.', 'Un seul parent suffit. Sans validation, ils restent fermés : le joker ne les ouvre pas.', 'Si l’enfant n’a encore aucune sourate acquise, n’importe quelle séance validée ouvre les jeux.']],
+  ['bilan', 'Le bilan de départ', ['Quand tu ajoutes un profil, indique les sourates et les lettres déjà connues.', 'Le suivi part du bon endroit, et les révisions sont réparties sur plusieurs jours.', 'Tu peux le compléter plus tard, en bas de l’onglet Suivi.']],
   ['rythme', 'Le rythme, la semaine et le joker', ['Le cercle choisit son rythme : par exemple, une séance au moins tous les 2 jours.', 'Le cercle de couleur montre combien de jours il te reste avant ta prochaine séance.', '« Ma semaine », ce sont tes objectifs jusqu’à dimanche soir : un nombre de séances et des minutes. Réussis-les, et ta série grandit.', 'Malade ou en voyage ? Pose un joker : ton rythme se met en pause sans casser ta série.']],
   ['arbre', 'L’arbre, la floraison et la mission du jour', ['Chaque séance, encouragement et validation fait gagner des points à l’arbre du cercle.', 'Quand au moins la moitié du cercle participe le même jour, l’arbre fleurit et gagne des points en plus.', 'La mission du jour est la même pour tous : elle se valide toute seule.']],
   ['match', 'Parents contre enfants', ['Chaque semaine, l’équipe des parents affronte celle des enfants.', 'Chacun est comparé à son propre objectif de minutes de la semaine : 30 minutes pour un petit valent 120 minutes pour un grand.', 'Le score d’une équipe est la moyenne de ses membres. Une personne en joker ne compte pas cette semaine-là.', 'Les semaines gagnées s’additionnent : qui gagnera la saison ?']],
@@ -1767,10 +1896,11 @@ function autoIntro() { if (S.introAuto || S.demo || LS.get('pap-intro', 0)) retu
 function privacySheet() {
   const inT = isMember();
   sheet('Confidentialité et données', `<div class="legal">
-  <h3 style="margin-top:0">Ce que Pas à pas enregistre</h3><p>Ton prénom ou surnom, ta couleur, ton équipe, tes séances (activité, sourate et versets, leçon, durée, petit mot), tes enregistrements de récitation et photos si tu en ajoutes, ton suivi (sourates, lecture, alphabet, cours), tes réactions et tes commentaires, et le jour de ta dernière visite. Pas à pas ne demande ni ton adresse, ni ta position.</p>
+  <h3 style="margin-top:0">Ce que Pas à pas enregistre</h3><p>Ton prénom ou surnom, ta couleur, ton équipe, tes séances (activité, sourate et versets, leçon, durée, petit mot), tes récitations, vocaux et photos si tu en ajoutes, tes notes, ton suivi (sourates, lecture, alphabet, cours), tes réactions et tes commentaires, et le jour de ta dernière visite. Pas à pas ne demande ni ton adresse, ni ta position.</p>
   <h3>Où c’est enregistré</h3><p>${SOLO ? 'Sur les serveurs de Supabase, en Europe. Ton compte est lié à ce téléphone, ou à ton e-mail si tu l’as ajouté.' : 'Dans l’exemple, rien n’est enregistré : tout disparaît quand tu fermes la page.'}</p>
   <h3>Qui le voit</h3><p>Seulement les membres de ton cercle. Les enregistrements et les photos ont une adresse secrète impossible à deviner : ils ne sont pas publics, mais une personne à qui un membre transmettrait cette adresse pourrait les écouter ou les voir.</p>
-  <h3>Combien de temps</h3><p>Le son d’une récitation est effacé automatiquement 30 jours après qu’un adulte l’a validée : la séance et sa validation restent dans le suivi. Tout le reste est gardé tant que tu ne le supprimes pas (« Supprimer mon compte », ou la corbeille d’une séance).</p>
+  <h3>La lecture d’une photo</h3><p>Quand tu prends une page en photo pour en lire le texte, tout se passe sur ton appareil : la photo n’est ni envoyée ni gardée. Seul le texte que tu choisis d’enregistrer rejoint tes notes ou ton quiz.</p>
+  <h3>Combien de temps</h3><p>Le son d’une séance (récitation et vocaux) est effacé automatiquement 30 jours après qu’un adulte l’a validée : la séance et sa validation restent dans le suivi. Tout le reste est gardé tant que tu ne le supprimes pas (« Supprimer mon compte », ou la corbeille d’une séance).</p>
   <h3>Les enfants</h3><p>Un enfant participe grâce au profil créé par son parent : c’est le parent qui publie pour lui, ou qui relie son téléphone ou sa tablette avec un code (plusieurs appareils possibles, que le parent peut déconnecter à tout moment). L’enfant n’a besoin ni d’e-mail ni de compte. Les données d’un enfant se suppriment depuis le profil du parent (« Gérer »).</p>
   <h3>Le contenu</h3><p>Pas à pas ne fournit aucun enseignement. La liste des 114 sourates (noms et nombre de versets) et les 28 lettres de l’alphabet servent seulement à suivre les avancées.</p>
   <h3>Tes droits</h3><p>Tu peux télécharger tes données ou les supprimer à tout moment ci-dessous. Pour toute question, adresse-toi aux organisateurs de ton cercle${S.tribe && inT ? ' (' + esc(admins().map(nm).join(', ')) + ')' : ''}.</p></div>
@@ -1781,14 +1911,16 @@ function privacySheet() {
 async function exportData() {
   const who = [S.uid, ...myKids()], mine = S.posts.filter(p => who.includes(p.by)), comments = [], reactions = [];
   for (const p of S.posts) { for (const c of Object.values(p.comments || {})) if (c && c.by === S.uid) comments.push({ seance: p.id, texte: c.t, date: new Date(c.at).toISOString() }); const r = p.cheers?.[S.uid]; if (r) reactions.push({ seance: p.id, reaction: RLAB[r.t] || r.t, date: new Date(r.at).toISOString() }); }
-  const data = { application: 'Pas à pas', exporte_le: new Date().toISOString(), cercle: { id: S.tid, nom: S.tribe.name }, profil: S.members[S.uid], enfants: myKids().map(u => ({ id: u, ...S.members[u] })), seances: mine, quiz: (S.quiz || []).filter(q => who.includes(q.by)), commentaires: comments, reactions, mes_cercles: S.prefs?.tribes || [], note: 'Les enregistrements et photos sont désignés par leur identifiant (champs audio et photo).' };
+  const data = { application: 'Pas à pas', exporte_le: new Date().toISOString(), cercle: { id: S.tid, nom: S.tribe.name }, profil: S.members[S.uid], enfants: myKids().map(u => ({ id: u, ...S.members[u] })), seances: mine, quiz: (S.quiz || []).filter(q => who.includes(q.by)), notes: (S.notes || []).filter(q => who.includes(q.by)), commentaires: comments, reactions, mes_cercles: S.prefs?.tribes || [], note: 'Les enregistrements et photos sont désignés par leur identifiant (champs audio et photo).' };
   try { await S.dl.save({ filename: 'mes-donnees-pas-a-pas.json', data: JSON.stringify(data, null, 2) }); toast('Tes données sont téléchargées.'); } catch (e) { if (e?.code !== 'declined') toast('Le téléchargement n’a pas pu se faire.'); }
 }
 async function wipeMember(tid, u) {
   const q = await S.db.collection('tribes/' + tid + '/posts').where('by', '==', u).get();
-  for (const d of q.docs) { const p = d.data(); await tref(tid, 'posts', d.id).delete(); if (S.assets) [p.audio, p.photo].filter(Boolean).forEach(id => S.assets.delete(id).catch(() => {})); }
+  for (const d of q.docs) { const p = d.data(); await tref(tid, 'posts', d.id).delete(); if (S.assets) mediaOf(p).forEach(id => S.assets.delete(id).catch(() => {})); }
   const qq = await S.db.collection('tribes/' + tid + '/quiz').where('by', '==', u).get();
   for (const d of qq.docs) await tref(tid, 'quiz', d.id).delete();
+  const nn = await S.db.collection('tribes/' + tid + '/notes').where('by', '==', u).get();
+  for (const d of nn.docs) { const ph = d.data().photo; await tref(tid, 'notes', d.id).delete(); if (ph && S.assets) S.assets.delete(ph).catch(() => {}); }
   await tref(tid, 'members', u).delete();
 }
 function wipeData() {
@@ -1801,9 +1933,9 @@ function wipeData() {
       for (const k of kids) await wipeMember(tid, k);
       for (const p of S.posts) {
         if (p.by === S.uid || kids.includes(p.by)) continue; const up = {};
-        const cm = Object.entries(p.comments || {}).filter(([, c]) => c && c.by === S.uid); if (cm.length) up.comments = Object.fromEntries(cm.map(([k]) => [k, null]));
+        const cm = Object.entries(p.comments || {}).filter(([, c]) => c && c.by === S.uid), cv = cm.map(([, c]) => c.a).filter(Boolean); if (cm.length) up.comments = Object.fromEntries(cm.map(([k]) => [k, null]));
         if (p.cheers?.[S.uid]) up.cheers = { [S.uid]: null }; if (p.reports?.[S.uid]) up.reports = { [S.uid]: null }; if (p.checks?.[S.uid]) up.checks = { [S.uid]: null };
-        if (Object.keys(up).length) await tref(tid, 'posts', p.id).update(up).catch(() => {});
+        if (Object.keys(up).length) await tref(tid, 'posts', p.id).update(up).then(() => cv.forEach(id => S.assets?.delete(id).catch(() => {})), () => {});
       }
       if (S.tribe.admins?.[S.uid]) await tref(tid).update({ admins: { [S.uid]: null } }).catch(() => {});
       await wipeMember(tid, S.uid);
@@ -1840,7 +1972,7 @@ function markSeen() {
 
 /* ---------- fenêtres ---------- */
 function sheet(title, body) { const fresh = !$('#sheet').firstElementChild; $('#sheet').innerHTML = `<div class="sheet${fresh ? ' in' : ''}" data-act="closebg"><div role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sh"><h2>${esc(title)}</h2><button class="x" data-act="close" aria-label="Fermer">${I.x}</button></div>${body}</div></div>`; const f = $('#sheet input:not([type=file]),#sheet select,#sheet textarea'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); }
-function closeSheet() { recKill(); $('#sheet').innerHTML = ''; clearMedia(); D = draft(); if (pending) render(); }
+function closeSheet() { if (NT?.busy) { NT.run++; } clearTimeout(GM?.to); GM = null; if (RC.on && !RC.tg.startsWith('c:')) recKill(); $('#sheet').innerHTML = ''; clearMedia(); D = draft(); if (pending) render(); }
 function ask(title, text, ok, fn) { sheet(title, `<p>${esc(text)}</p><div class="duo" style="margin-top:16px"><button class="btn line" data-act="close">Annuler</button><button class="btn pri" id="ask-ok">${esc(ok)}</button></div>`); $('#ask-ok').onclick = () => { closeSheet(); fn(); }; }
 const colorPick = sel => `<div class="chips">${MCOL.map((c, i) => `<button type="button" class="chip" data-act="scol" data-c="${c}" aria-pressed="${sel === c}" aria-label="Couleur ${i + 1}" style="width:44px;padding:0;justify-content:center;background:${c};border-color:${sel === c ? 'var(--ink)' : c}"></button>`).join('')}</div>`;
 const AGE = 'J’ai 15 ans ou plus (ou un parent est d’accord) et je respecte la charte : on encourage, on ne se moque jamais.';
@@ -1931,8 +2063,8 @@ async function doKid(form) {
   if (!name) return; const b = form.querySelector('button[type=submit]'); b.disabled = true;
   try {
     if (u) await tref(null, 'members', u).update({ pseudo: name, color: col, goal });
-    else { const id = 'k' + rid(); await tref(null, 'members', id).set({ pseudo: name, color: col, joinedAt: now(), consent: now(), kid: true, team: 'enfants', mb: S.uid, goal, nudges: {} }); S.who = id; }
-    closeSheet(); toast(u ? 'Profil enregistré.' : `Le profil de ${name} est prêt ! Pour publier sa séance, touche « + » puis choisis ${name}.`); buzz(18);
+    else { const id = 'k' + rid(); await tref(null, 'members', id).set({ pseudo: name, color: col, joinedAt: now(), consent: now(), kid: true, team: 'enfants', mb: S.uid, goal, nudges: {} }); S.who = id; setTimeout(() => { if (S.members[id] && !$('#sheet').firstElementChild) calSheet(id); }, 700); }
+    closeSheet(); toast(u ? 'Profil enregistré.' : `Le profil de ${name} est prêt !`); buzz(18);
   } catch (e) { b.disabled = false; err(e); }
 }
 function kidDel(u) {
@@ -2043,7 +2175,7 @@ function qzNew(u, cid, pid) {
   <p class="mute small">Recopie une phrase importante de ton livre ou de ton cours, puis touche le ou les mots à cacher. Pas à pas n’invente aucune question : il reprend seulement ta phrase.</p>
   <label class="f">Cours <span class="small mute" style="font-weight:600">(facultatif)</span><select id="q-c"><option value="">Aucun cours en particulier</option>${CS.map(c => `<option value="${esc(c.id)}" ${QZ.cid === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
   <label class="f">La phrase à retenir<textarea id="q-t" maxlength="300" dir="auto" placeholder="Recopie la phrase telle qu’elle est écrite.">${esc(QZ.t)}</textarea></label>
-  <p class="small mute" style="margin-top:-6px">${ic('cam', 16)} Astuce : sur la photo d’une page, Google Lens (Android) ou le texte en direct (iPhone) permettent de copier le texte.</p>
+  <button type="button" class="lnk" style="padding-left:0;justify-self:start" data-act="note" data-u="${esc(u)}" data-m="quiz">${ic('cam', 16)} Plutôt depuis une photo ou un texte entier</button>
   <div><p style="font-weight:800;font-size:15px;margin-bottom:6px">Touche le mot à cacher</p><div class="chips qzw" id="q-w"></div></div>
   <div class="qzp" id="q-p" aria-live="polite"></div>
   <button class="btn pri" type="submit">Enregistrer la question</button></form>`);
@@ -2126,9 +2258,9 @@ function customSheet() {
 }
 
 /* ---------- nouvelle séance ---------- */
-function draft() { return { act: 'lecture', who: S.uid, s: 0, a: 1, b: 1, rev: [], lt: [], cid: '', fin: true, min: 15, audio: null, atype: '', adur: 0, aurl: '', photo: null, purl: '', busy: false, mem: {} }; }
+function draft() { return { act: 'lecture', who: S.uid, s: 0, a: 1, b: 1, rev: [], lt: [], cid: '', fin: true, min: 15, audio: null, atype: '', adur: 0, aurl: '', voc: null, vtype: '', vdur: 0, vurl: '', photo: null, purl: '', busy: false, mem: {} }; }
 let D = draft(), F = {};
-function clearMedia() { if (D.aurl) URL.revokeObjectURL(D.aurl); if (D.purl) URL.revokeObjectURL(D.purl); Object.assign(D, { audio: null, atype: '', adur: 0, aurl: '', photo: null, purl: '' }); }
+function clearMedia() { [D.aurl, D.vurl, D.purl].forEach(u => u && URL.revokeObjectURL(u)); Object.assign(D, { audio: null, atype: '', adur: 0, aurl: '', voc: null, vtype: '', vdur: 0, vurl: '', photo: null, purl: '' }); }
 const lastOf = (u, act) => S.posts.find(p => p.by === u && isSess(p) && p.act === act);
 // valeurs proposées : on continue là où la personne s’est arrêtée
 function suggest(act, u, s) {
@@ -2188,9 +2320,9 @@ function drawCompose() {
     ${!isKid(S.uid) ? `<button type="button" class="lnk" style="margin-top:-8px;padding-left:0;justify-self:start" data-act="course">+ Ajouter un livre ou un cours</button>` : ''}
     ${pos}
     <label class="f">${a === 'arabe' ? 'Ce que j’ai travaillé' : 'Le thème de la leçon'}<input id="f-topic" maxlength="80" placeholder="${a === 'arabe' ? 'Ex. : les voyelles courtes, le vocabulaire de la maison…' : 'Ex. : chapitre 2, leçon du samedi…'}"></label>
-    ${a === 'arabe' ? `<details ${D.lt.length ? 'open' : ''}><summary>Lettres de l’alphabet apprises (facultatif)</summary><div class="alpha sm" style="margin-top:10px">${LETTERS.map((l, i) => { const had = lettersOf(u).includes(i); return `<button type="button" class="lt ${had ? 'had' : ''}" data-act="clt" data-i="${i}" aria-pressed="${D.lt.includes(i)}" aria-label="${esc(l[1])}${had ? ' (déjà apprise)' : ''}"><span class="ar">${l[0]}</span><small>${esc(l[1])}</small></button>`; }).join('')}</div></details>` : ''}
+    ${a === 'arabe' && exOn(u) ? `<details ${D.lt.length ? 'open' : ''}><summary>Lettres de l’alphabet apprises (facultatif)</summary><div class="alpha sm" style="margin-top:10px">${LETTERS.map((l, i) => { const had = lettersOf(u).includes(i); return `<button type="button" class="lt ${had ? 'had' : ''}" data-act="clt" data-i="${i}" aria-pressed="${D.lt.includes(i)}" aria-label="${esc(l[1])}${had ? ' (déjà apprise)' : ''}"><span class="ar">${l[0]}</span><small>${esc(l[1])}</small></button>`; }).join('')}</div></details>` : ''}
     <label class="f">Ce que j’ai retenu <span class="small mute" style="font-weight:600">(facultatif)</span><textarea id="f-note" maxlength="280" dir="auto" placeholder="Une phrase importante de la séance, recopiée de ton livre ou de tes notes."></textarea></label>
-    <p class="small mute" style="margin-top:-6px">Le cercle la voit, et tu pourras en faire une question de quiz.</p>`;
+    <p class="small mute" style="margin-top:-6px">Le cercle la voit${exOn(u) ? ', et tu pourras en faire une question de quiz' : ''}.</p>`;
   }
   const rec = RC.on;
   sheet('Nouvelle séance', `<form class="fgrid" data-act="publish">
@@ -2201,18 +2333,20 @@ function drawCompose() {
   <label class="f" style="margin-top:8px"><span class="vh">Durée en minutes</span><input type="number" id="f-min" inputmode="numeric" min="1" max="600" value="${D.min}" aria-label="Durée en minutes"></label></div>
   <div class="recb"><p style="font-weight:800;font-size:15px">Récitation <span class="small mute" style="font-weight:600">(facultatif)</span></p>
    ${D.audio ? `${apHtml({ id: 'draft', act: a, adur: D.adur, by: u }, D.aurl)}<button type="button" class="lnk" style="padding-left:0" data-act="arm">Supprimer l’enregistrement</button>`
-    : rec ? `<div class="recon"><span class="dot"></span><b id="rec-t">0:00</b><span class="grow small mute">Enregistrement… (10 minutes maximum)</span><button type="button" class="btn sm pri" data-act="recstop">${I.stop}Terminer</button></div>`
-    : `<p class="small mute" style="margin:2px 0 8px">Enregistre-toi pendant ta séance : ${u === S.uid ? 'tes proches pourront écouter et t’encourager' : 'les proches pourront écouter et encourager'}.</p>
-     <div class="duo">${S.assets && navigator.mediaDevices?.getUserMedia && window.MediaRecorder ? `<button type="button" class="btn grn" data-act="recgo">${I.mic}Enregistrer</button>` : ''}${S.assets ? `<label class="btn line">Choisir un fichier<input type="file" id="f-audio" accept="audio/*" hidden></label>` : ''}</div>
+    : recOn('audio') ? recUI()
+    : `<p class="small mute" style="margin:2px 0 8px">Enregistre-toi pendant ta séance : ${u === S.uid ? 'tes proches pourront écouter et t’encourager' : 'les proches pourront écouter et encourager'}. Tu peux mettre en pause.</p>
+     <div class="duo">${canRec() ? `<button type="button" class="btn grn" data-act="recgo" ${rec ? 'disabled' : ''}>${I.mic}Enregistrer</button>` : ''}${S.assets ? `<label class="btn line">Choisir un fichier<input type="file" id="f-audio" accept="audio/*" hidden></label>` : ''}</div>
      ${S.assets ? '' : '<p class="small mute">Les enregistrements ne sont pas disponibles ici.</p>'}`}</div>
   ${S.assets ? (D.photo ? `<div class="phb"><img src="${D.purl}" alt="Aperçu de la photo"><button type="button" class="lnk" data-act="prm">Retirer la photo</button></div>` : `<label class="lnk" style="padding-left:0">${ic('cam')} Ajouter une photo du cahier (facultatif)<input type="file" id="f-photo" accept="image/*" hidden></label>`) : ''}
-  <label class="f">Un mot (facultatif)<textarea id="f-text" maxlength="400" placeholder="${a === 'memo' ? 'Difficile au début, mais ça vient !' : 'Comment s’est passée la séance ?'}"></textarea></label>
+  <div class="recb"><label class="f">Un mot (facultatif)<textarea id="f-text" maxlength="400" placeholder="${a === 'memo' ? 'Difficile au début, mais ça vient !' : 'Comment s’est passée la séance ?'}"></textarea></label>
+   ${D.voc ? `${apHtml({ id: 'draftv', act: a, adur: D.vdur, by: u }, D.vurl, 'le vocal')}<button type="button" class="lnk" style="padding-left:0" data-act="arm" data-k="voc">Supprimer le vocal</button>`
+    : recOn('voc') ? recUI() : canRec() ? `<button type="button" class="lnk" style="padding-left:0;justify-self:start" data-act="recgo" data-k="voc" ${rec ? 'disabled' : ''}>${ic('mic')} Joindre un vocal à ce mot</button>` : ''}</div>
+  ${u !== S.uid && canCheck() ? `<label class="ck"><input type="checkbox" id="f-val">J’ai suivi cette séance avec ${esc(nm(u))} : je la valide${a === 'revision' ? ' (les mini-jeux du jour se débloquent)' : ''}.</label>` : ''}
   <button class="btn pri" type="submit" id="f-go" ${D.busy || rec ? 'disabled' : ''}>Publier la séance</button></form>`);
   $('#f-audio')?.addEventListener('change', onAudio); $('#f-photo')?.addEventListener('change', onPhoto);
   $('#f-s')?.addEventListener('change', ev => { keepForm(); D.s = +ev.target.value; Object.assign(D, suggest(D.act, D.who, D.s)); delete F['f-a']; delete F['f-b']; drawCompose(); restoreForm(); });
   $('#f-c')?.addEventListener('change', ev => { keepForm(); D.cid = ev.target.value; D.fin = true; ['f-les', 'f-pg', 'f-mm', 'f-ss', 'f-url'].forEach(k => delete F[k]); drawCompose(); restoreForm(); });
   $('#f-min')?.addEventListener('input', ev => { D.min = Math.round(+ev.target.value) || 0; document.querySelectorAll('#f-minq .chip').forEach(c => c.setAttribute('aria-pressed', +c.dataset.m === D.min)); });
-  if (rec) recTick();
 }
 function keepForm() { document.querySelectorAll('#sheet [id^="f-"]').forEach(el => { if (el.type !== 'file' && !el.id.startsWith('f-min')) F[el.id] = el.type === 'checkbox' ? el.checked : el.value; }); }
 function restoreForm() { for (const [id, v] of Object.entries(F)) { const el = document.getElementById(id); if (!el || ['f-s', 'f-c'].includes(id)) continue; if (el.type === 'checkbox') el.checked = v; else el.value = v; } }
@@ -2227,38 +2361,57 @@ async function onPhoto(e) {
   } catch (err) { toast('Cette photo n’a pas pu être lue. Essaie une photo au format JPEG ou PNG.'); }
 }
 const atypeOf = f => { const t = (f.type || '').split(';')[0]; if (AOK.includes(t)) return t === 'audio/x-m4a' ? 'audio/mp4' : t; const x = (f.name || '').toLowerCase().split('.').pop(); return { m4a: 'audio/mp4', mp3: 'audio/mpeg', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', webm: 'audio/webm', aac: 'audio/aac', wav: 'audio/wav' }[x] || ''; };
-async function setAudio(blob, type, known) {
+async function setAudio(blob, type, known, tg = 'audio') {
   if (blob.size > AMAX) return toast('Enregistrement trop lourd (10 Mo maximum) : fais-en un plus court.');
   const url = URL.createObjectURL(blob);
   let dur = known || 0;
   if (!dur) dur = await new Promise(res => { const a = new Audio(); a.preload = 'metadata'; const t = setTimeout(() => res(0), 4000); a.onloadedmetadata = () => { clearTimeout(t); res(isFinite(a.duration) ? a.duration : 0); }; a.onerror = () => { clearTimeout(t); res(-1); }; a.src = url; });
   if (dur < 0) { URL.revokeObjectURL(url); return toast('Ce fichier audio n’a pas pu être lu.'); }
   if (dur > ADUR + 5) { URL.revokeObjectURL(url); return toast('Enregistrement trop long : 10 minutes maximum.'); }
-  keepForm(); if (D.aurl) URL.revokeObjectURL(D.aurl);
-  Object.assign(D, { audio: blob, atype: type, adur: Math.round(dur), aurl: url }); drawCompose(); restoreForm();
+  if (tg.startsWith('c:')) { const c = cmOf(tg.slice(2)); if (c.vurl) URL.revokeObjectURL(c.vurl); Object.assign(c, { voc: blob, vtype: type, vdur: Math.round(dur), vurl: url }); return render(); }
+  if (!$('#sheet form[data-act=publish]')) return URL.revokeObjectURL(url);
+  keepForm();
+  if (tg === 'voc') { if (D.vurl) URL.revokeObjectURL(D.vurl); Object.assign(D, { voc: blob, vtype: type, vdur: Math.round(dur), vurl: url }); }
+  else { if (D.aurl) URL.revokeObjectURL(D.aurl); Object.assign(D, { audio: blob, atype: type, adur: Math.round(dur), aurl: url }); }
+  drawCompose(); restoreForm();
 }
 async function onAudio(e) {
   const f = e.target.files && e.target.files[0]; if (!f) return; const t = atypeOf(f);
   if (!t) return toast('Ce format audio n’est pas accepté. Choisis un fichier M4A, MP3, OGG ou WEBM.');
   setAudio(f, t);
 }
-/* enregistrer la récitation dans l’appli */
+/* enregistrer dans l’appli : la récitation (« audio »), le vocal joint au mot (« voc ») ou un vocal sous une séance (« c:séance »).
+   Un seul enregistrement à la fois, avec pause et reprise. */
 const RC = { on: false };
+const canRec = () => !!(S.assets && navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+const recOn = k => RC.on && RC.tg === k;
+const recSec = () => (RC.acc + (RC.pz ? 0 : Date.now() - RC.t0)) / 1000;
+const recDraw = tg => { if (String(tg).startsWith('c:')) render(); else if ($('#sheet form[data-act=publish]')) { drawCompose(); restoreForm(); } };
+const recUI = () => `<div class="recon ${RC.pz ? 'pz' : ''}"><span class="dot"></span><b id="rec-t">${fmtDur(recSec())}</b><span class="grow small mute">${RC.pz ? 'En pause' : 'Enregistrement…'}</span><span class="rcb">${RC.mr?.pause ? `<button type="button" class="btn sm line" data-act="recpause">${RC.pz ? I.mic + 'Reprendre' : I.pause + 'Pause'}</button>` : ''}<button type="button" class="btn sm pri" data-act="recstop">${I.stop}Terminer</button></span></div>`;
 function recMime() { for (const t of ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus']) if (MediaRecorder.isTypeSupported?.(t)) return t; return ''; }
-async function recGo() {
-  if (RC.on) return; keepForm();
+async function recGo(tg = 'audio') {
+  if (RC.on || RC.wait) return; if (!tg.startsWith('c:')) keepForm(); else document.activeElement?.blur?.();
+  RC.wait = true; AP.a?.pause();
   try {
     const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     const mt = recMime(), mr = mt ? new MediaRecorder(st, { mimeType: mt, audioBitsPerSecond: 32000 }) : new MediaRecorder(st);
-    Object.assign(RC, { on: true, st, mr, ch: [], t0: Date.now(), type: (mr.mimeType || mt || 'audio/webm').split(';')[0] });
+    Object.assign(RC, { on: true, tg, pz: false, acc: 0, st, mr, ch: [], t0: Date.now(), type: (mr.mimeType || mt || 'audio/webm').split(';')[0] });
     mr.ondataavailable = ev => { if (ev.data?.size) RC.ch.push(ev.data); };
-    mr.onstop = () => { const sec = (Date.now() - RC.t0) / 1000, blob = new Blob(RC.ch, { type: RC.type }), tp = RC.type; recKill(); if (blob.size > 800) setAudio(blob, AOK.includes(tp) ? tp : 'audio/webm', Math.min(ADUR, Math.round(sec))); else { drawCompose(); restoreForm(); } };
-    mr.start(1000); buzz(15); drawCompose(); restoreForm();
+    mr.onstop = () => { if (RC.mr !== mr || RC.drop) return; const sec = recSec(), blob = new Blob(RC.ch, { type: RC.type }), tp = RC.type; recKill(); if (blob.size > 800) setAudio(blob, AOK.includes(tp) ? tp : 'audio/webm', Math.max(1, Math.min(ADUR, Math.round(sec))), tg); else recDraw(tg); };
+    RC.drop = false; mr.start(1000); buzz(15); recDraw(tg); recTick();
   } catch (e) { recKill(); toast(e?.name === 'NotAllowedError' ? 'Le micro est bloqué : autorise-le dans les réglages du navigateur, ou choisis un fichier.' : 'Le micro n’a pas pu démarrer : choisis plutôt un fichier.'); }
+  finally { RC.wait = false; }
 }
-function recTick() { clearInterval(RC.tk); RC.tk = setInterval(() => { if (!RC.on) return clearInterval(RC.tk); const s = (Date.now() - RC.t0) / 1000, el = $('#rec-t'); if (el) el.textContent = fmtDur(s); if (s >= ADUR) recStop(); }, 250); }
-function recStop() { if (!RC.on) return; keepForm(); try { RC.mr.state !== 'inactive' ? RC.mr.stop() : recKill(); } catch (e) { recKill(); } buzz(10); }
-function recKill() { clearInterval(RC.tk); try { RC.st?.getTracks().forEach(t => t.stop()); } catch (e) {} RC.on = false; RC.st = null; }
+function recTick() { clearInterval(RC.tk); RC.tk = setInterval(() => { if (!RC.on) return clearInterval(RC.tk); const s = recSec(), el = $('#rec-t'); if (el) el.textContent = fmtDur(s); if (s >= ADUR) { toast('10 minutes : c’est le maximum pour un enregistrement.'); recStop(); } }, 250); }
+function recPause() {
+  if (!RC.on || !RC.mr?.pause) return; if (!RC.tg.startsWith('c:')) keepForm();
+  try {
+    if (RC.pz) { RC.mr.resume(); RC.t0 = Date.now(); RC.pz = false; }
+    else { RC.mr.pause(); RC.acc += Date.now() - RC.t0; RC.pz = true; }
+  } catch (e) { console.warn(e); } buzz(10); recDraw(RC.tg);
+}
+function recStop() { if (!RC.on) return; if (!RC.pz) { RC.acc += Date.now() - RC.t0; RC.pz = true; } if (!RC.tg.startsWith('c:')) keepForm(); try { RC.mr.state !== 'inactive' ? RC.mr.stop() : recKill(); } catch (e) { recKill(); } buzz(10); }
+function recKill() { clearInterval(RC.tk); RC.drop = true; try { if (RC.mr && RC.mr.state !== 'inactive') RC.mr.stop(); } catch (e) {} try { RC.st?.getTracks().forEach(t => t.stop()); } catch (e) {} RC.on = false; RC.pz = false; RC.st = null; RC.mr = null; }
 
 /* publier : la séance, puis le suivi de la personne */
 const weekWas = (u = S.uid) => { const C = compute(); return { u, week: !!C.per[u]?.weekOk, mis: C.mis.done.includes(u), bloom: C.bloom.on, bdg: [...(C.per[u]?.badges || [])], match: C.match.lead }; };
@@ -2330,16 +2483,335 @@ async function publish() {
     } else { const les = Math.max(0, Math.min(999, Math.round(+$('#f-les').value || 0))); if (les) base.les = les; }
     if (a === 'arabe' && D.lt.length) { base.lt = [...D.lt].sort((p, q) => p - q); upd.al = Object.fromEntries(D.lt.map(i => [i, (me.al || {})[i] || now()])); }
   }
-  D.busy = true; go.disabled = true; go.textContent = D.audio ? 'Envoi de la récitation…' : D.photo ? 'Envoi de la photo…' : 'Publication…';
+  const val = !!$('#f-val')?.checked && canCheck() && manages(u);
+  D.busy = true; go.disabled = true; go.textContent = D.audio ? 'Envoi de la récitation…' : D.voc ? 'Envoi du vocal…' : D.photo ? 'Envoi de la photo…' : 'Publication…';
   try {
     if (D.audio && S.assets) { const up = await S.assets.upload(D.audio, { type: D.atype }); base.audio = up.id; base.adur = D.adur; if (S.demo) demoUrls[up.id] = up.url; }
+    if (D.voc && S.assets) { const up = await S.assets.upload(D.voc, { type: D.vtype }); base.voc = up.id; base.vdur = D.vdur; if (S.demo) demoUrls[up.id] = up.url; }
     if (D.photo && S.assets) { const up = await S.assets.upload(D.photo, { type: 'image/jpeg' }); base.photo = up.id; if (S.demo) demoUrls[up.id] = up.url; }
-    await tcol('posts').add(base);
+    const pr = await tcol('posts').add(base);
+    if (val) await tref(null, 'posts', pr.id).update({ checks: { [S.uid]: now() } }).catch(e => console.warn(e));
     if (Object.keys(upd).length) await tref(null, 'members', u).update(upd).catch(e => console.warn(e));
     closeSheet(); S.tab = 'feed'; S.filter = 'all'; render(); window.scrollTo(0, 0); buzz(18);
     const who = u === S.uid ? '' : ' pour ' + nm(u);
-    toast(base.full ? `Sourate ${srName(base.ref.s)} acquise : bravo${u === S.uid ? '' : ' ' + nm(u)} !` : base.done ? `« ${S.tribe.courses[base.cid].name} » terminé : bravo${u === S.uid ? '' : ' ' + nm(u)} !` : base.audio ? `Séance publiée${who} : le cercle va pouvoir écouter !` : `Séance publiée${who}, bravo !`); cheerWeek(was);
+    toast(base.full ? `Sourate ${srName(base.ref.s)} acquise : bravo${u === S.uid ? '' : ' ' + nm(u)} !` : base.done ? `« ${S.tribe.courses[base.cid].name} » terminé : bravo${u === S.uid ? '' : ' ' + nm(u)} !` : base.audio ? `Séance publiée${who} : le cercle va pouvoir écouter !` : val && base.act === 'revision' ? `Révision validée : les mini-jeux sont débloqués pour ${nm(u)} aujourd’hui !` : `Séance publiée${who}, bravo !`); cheerWeek(was);
   } catch (e) { D.busy = false; go.disabled = false; go.textContent = 'Publier la séance'; if (e && e.code === 'unsupported_type') toast(e.message || 'Ce format n’est pas accepté.'); else if (e && e.code === 'too_large') toast('Fichier trop lourd : fais un enregistrement plus court.'); else err(e); }
+}
+
+/* ---------- exercices : chaque adulte peut couper les exercices « scolaires » (quiz, alphabet) ---------- */
+const exOn = u => !(S.members[u]?.noex && teamOf(u) === 'parents');
+
+/* ---------- bilan de départ : ce que la personne connaît déjà ---------- */
+let CAL = null;
+const calNeeded = u => { const m = S.members[u]; return !!m && canAct(u) && !m.cal && !Object.values(m.hz || {}).some(x => x?.st) && !Object.values(m.al || {}).some(Boolean); };
+function calCard(u) {
+  if (!S.canWrite || !calNeeded(u)) return '';
+  return `<section class="sec"><div class="card row calc"><span class="mic">${I.target}</span><div class="grow"><h3>${u === S.uid ? 'Ton bilan de départ' : 'Le bilan de départ de ' + esc(nm(u))}</h3><p class="small mute">Indique les sourates et les lettres déjà connues : le suivi part du bon endroit.</p></div><button class="btn sm pri" data-act="cal" data-u="${esc(u)}">Commencer</button></div></section>`;
+}
+function calSheet(u) {
+  if (!canAct(u) || !S.members[u]) return;
+  const H = hzOf(u); CAL = { u, step: 1, s: new Set(), l: new Set(), hs: new Set(Object.keys(H).filter(k => H[k]?.st === 'a').map(Number)), hl: new Set(lettersOf(u)), busy: false }; drawCal();
+}
+function drawCal() {
+  const u = CAL.u, who = u === S.uid ? 'Ton bilan' : 'Le bilan de ' + nm(u), has = (A, B, x) => A.has(x) || B.has(x);
+  const sp = s => `<button type="button" class="chip" data-act="calsr" data-s="${s}" aria-pressed="${has(CAL.s, CAL.hs, s)}" ${CAL.hs.has(s) ? 'disabled' : ''}>${s}. ${esc(srName(s))}</button>`;
+  const open = $('#cal-more')?.open, top = $('#sheet [role=dialog]')?.scrollTop, st0 = CAL.drawn;
+  if (CAL.step === 1) {
+    const last = Array.from({ length: 37 }, (_, i) => 114 - i), rest = Array.from({ length: 76 }, (_, i) => 77 - i), n = CAL.s.size + CAL.hs.size;
+    sheet(who, `<p class="small mute" style="margin-top:-6px">Étape 1 sur 2${CAL.hl.size + CAL.hs.size ? ' · ce qui est déjà noté reste coché' : ''}</p>
+    <h3>Quelles sourates ${u === S.uid ? 'connais-tu' : 'connaît ' + esc(nm(u))} par cœur ?</h3>
+    <div class="row wrap calq" style="margin:10px 0">${[[105, '105 à 114'], [93, '93 à 114'], [78, '78 à 114']].map(([a, l]) => `<button type="button" class="btn sm line" data-act="calrg" data-s="${a}">${l}</button>`).join('')}${CAL.s.size ? '<button type="button" class="lnk" data-act="calrg" data-s="0">Tout décocher</button>' : ''}</div>
+    <div class="chips">${sp(1)}${last.map(sp).join('')}</div>
+    <details id="cal-more" style="margin-top:12px" ${open ? 'open' : ''}><summary>Les autres sourates (2 à 77)</summary><div class="chips" style="margin-top:8px">${rest.map(sp).join('')}</div></details>
+    <div class="calf"><button class="btn pri" style="width:100%" data-act="calgo">${n ? `Continuer avec ${pl(n, 'sourate')}` : 'Aucune pour l’instant, continuer'}</button></div>`);
+  } else {
+    const n = CAL.l.size + CAL.hl.size;
+    sheet(who, `<p class="small mute" style="margin-top:-6px">Étape 2 sur 2</p>
+    <h3>Quelles lettres ${u === S.uid ? 'connais-tu' : 'connaît ' + esc(nm(u))} ?</h3>
+    <div class="row wrap calq" style="margin:10px 0"><button type="button" class="btn sm line" data-act="calla" data-v="1">Toutes</button><button type="button" class="btn sm line" data-act="calla" data-v="0">Aucune</button></div>
+    <div class="alpha">${LETTERS.map((x, i) => `<button type="button" class="lt" data-act="callt" data-i="${i}" aria-pressed="${has(CAL.l, CAL.hl, i)}" aria-label="${esc(x[1])}" ${CAL.hl.has(i) ? 'disabled' : ''}><span class="ar">${x[0]}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
+    <p class="small mute" style="margin-top:12px">Les sourates connues reviendront en révision petit à petit, pas toutes le même jour.</p>
+    <div class="calf duo"><button class="btn line" data-act="calback">Retour</button><button class="btn pri" data-act="calsave" id="cal-go">Enregistrer${n ? ` (${pl(n, 'lettre')})` : ''}</button></div>`);
+  }
+  if (st0 === CAL.step) { const d = $('#sheet [role=dialog]'); if (d && top) d.scrollTop = top; } CAL.drawn = CAL.step;
+}
+async function calSave() {
+  if (!CAL || CAL.busy) return; const { u } = CAL; CAL.busy = true; const b = $('#cal-go'); if (b) b.disabled = true;
+  const t = now(), K = [1, 2, 2, 3, 3, 4], hz = {}, al = {}; // première révision répartie : 3, 7, 14 ou 30 jours
+  [...CAL.s].sort((a, b2) => b2 - a).forEach((s, i) => { hz[s] = { st: 'a', c: [[1, SR[s][2]]], r: t, k: K[i % K.length], at: t }; });
+  CAL.l.forEach(i => { al[i] = t; });
+  const up = { cal: t }; if (Object.keys(hz).length) up.hz = hz; if (Object.keys(al).length) up.al = al;
+  try { await tref(null, 'members', u).update(up); closeSheet(); CAL = null; buzz(18); toast(`Bilan enregistré${u === S.uid ? '' : ' pour ' + nm(u)} : le suivi est à jour.`); } catch (e) { CAL.busy = false; if (b) b.disabled = false; err(e); }
+}
+
+/* ---------- lire une photo, sur l'appareil : aucune IA en ligne, la photo ne quitte pas le téléphone ---------- */
+const OCR = { w: null, lang: '', busy: false, pr: null };
+const ocrUrl = f => new URL('vendor/ocr/' + f, location.href.split(/[?#]/)[0]).href;
+const hasSimd = () => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { return false; } };
+const loadJs = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no({ code: 'unavailable' }); }; document.head.append(s); });
+async function ocrWorker(lang, prog) {
+  OCR.pr = prog;
+  if (!window.Tesseract) await loadJs(ocrUrl('tesseract.min.js'));
+  if (OCR.w && OCR.lang === lang) return OCR.w;
+  if (OCR.w) { await OCR.w.terminate().catch(() => {}); OCR.w = null; }
+  OCR.w = await Tesseract.createWorker(lang === 'mix' ? ['fra', 'ara'] : lang, 1, { workerPath: ocrUrl('worker.min.js'), workerBlobURL: false, corePath: ocrUrl(hasSimd() ? 'tesseract-core-simd-lstm.wasm.js' : 'tesseract-core-lstm.wasm.js'), langPath: ocrUrl('').replace(/\/$/, ''), gzip: true, cacheMethod: 'none', logger: m => OCR.pr?.(m), errorHandler: e => console.warn(e) });
+  OCR.lang = lang; return OCR.w;
+}
+// prépare la photo : taille raisonnable, lumière égalisée ; mesure la netteté et la lumière
+async function ocrPrep(file) {
+  const url = URL.createObjectURL(file), im = new Image(); im.src = url; await im.decode(); URL.revokeObjectURL(url);
+  const W = im.naturalWidth, H = im.naturalHeight, k = Math.min(2, 2200 / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+  const w = c.width, h = c.height, D2 = x.getImageData(0, 0, w, h), d = D2.data, g = new Uint8ClampedArray(w * h); let sum = 0;
+  for (let i = 0, j = 0; j < g.length; i += 4, j++) { g[j] = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; sum += g[j]; }
+  // le fond de la page : moyenne autour de chaque point
+  const I2 = new Float64Array((w + 1) * (h + 1)); for (let y = 0; y < h; y++) { let r = 0; for (let X = 0; X < w; X++) { r += g[y * w + X]; I2[(y + 1) * (w + 1) + X + 1] = I2[y * (w + 1) + X + 1] + r; } }
+  const R2 = Math.max(12, Math.round(Math.max(w, h) / 40)); let edges = 0, strong = 0;
+  for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - R2), y1 = Math.min(h, y + R2 + 1); for (let X = 0; X < w; X++) { const x0 = Math.max(0, X - R2), x1 = Math.min(w, X + R2 + 1), p = y * w + X;
+    const m = (I2[y1 * (w + 1) + x1] - I2[y0 * (w + 1) + x1] - I2[y1 * (w + 1) + x0] + I2[y0 * (w + 1) + x0]) / ((x1 - x0) * (y1 - y0));
+    const v = Math.max(0, Math.min(255, (g[p] / Math.max(1, m) - .45) / .5 * 255)); d[p * 4] = d[p * 4 + 1] = d[p * 4 + 2] = v;
+    if (X && X < w - 1) { const e = Math.abs(g[p + 1] - g[p - 1]) / Math.max(20, m); if (e > .12) { edges++; if (e > .3) strong++; } } } }
+  x.putImageData(D2, 0, 0);
+  return { c, light: sum / g.length, sharp: edges ? strong / edges : 0, small: Math.max(W, H) < 900 };
+}
+// met le texte au propre : lignes recollées, mots douteux repérés
+function ocrText(data) {
+  const out = [], bad = []; let n = 0, sum = 0;
+  for (const b of data.blocks || []) for (const p of b.paragraphs || []) {
+    let t = '';
+    for (const l of p.lines || []) {
+      const ws = (l.words || []).filter(w => w.text.trim()); if (!ws.length) continue;
+      for (const w of ws) { const k = w.text.replace(/[^\p{L}\p{N}]/gu, '').length; if (!k) continue; n += k; sum += w.confidence * k; if (w.confidence < 70) bad.push(w.text.trim()); }
+      const s = ws.map(w => w.text.trim()).join(' ');
+      t = !t ? s : /\p{L}[-‐]$/u.test(t) ? t.slice(0, -1) + s : t + (/[.!?؟:]$/.test(t) && s.length < 2 ? '' : ' ') + s;
+    }
+    t = t.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim(); if (t && /[\p{L}\p{N}]/u.test(t)) out.push(t);
+  }
+  return { text: out.join('\n'), bad: [...new Set(bad)], conf: n ? sum / n : 0, n };
+}
+
+/* ---------- les notes ---------- */
+let NT = null; // { u, id, title, t, cid, mode, rd: résultat de lecture, lang, busy, own }
+const notesOf = u => (S.notes || []).filter(n => n.by === u).sort((a, b) => b.at - a.at);
+function notesSec(u, act) {
+  const L = notesOf(u); if (!act && !L.length) return '';
+  return `<section class="sec"><h2><span class="ht">${u === S.uid ? 'Mes notes' : 'Ses notes'} ${hq('notes', 'Les notes et la lecture de photo')}</span><small>${L.length}</small></h2><div class="card">
+  ${L.length ? `<div class="slist" style="margin:-8px -6px 0">${L.slice(0, 40).map(n => { const c = n.cid && S.tribe.courses?.[n.cid]; return `<button class="crow" data-act="note" data-u="${esc(u)}" data-n="${esc(n.id)}"><span class="mic" style="--ac:#e8b04a">${I.note}</span><span class="grow"><b dir="auto">${esc(n.title || String(n.t).slice(0, 50))}</b><small>${esc((c ? c.name + ' · ' : '') + fmtShort(n.at))}</small></span><span class="go" aria-hidden="true">›</span></button>`; }).join('')}</div>` : '<p class="small">Écris ce que tu veux retenir d’un cours, ou prends en photo une page : le texte est lu directement sur ton téléphone.</p>'}
+  ${act ? `<div class="row wrap" style="margin-top:10px"><button class="btn sm pri" data-act="note" data-u="${esc(u)}">${I.plus}Écrire une note</button><button class="btn sm line" data-act="note" data-u="${esc(u)}" data-m="photo">${I.cam}Depuis une photo</button></div>` : ''}</div></section>`;
+}
+function noteSheet(u, id, mode) {
+  const n = id && (S.notes || []).find(x => x.id === id); if (id && !n) return; if (!n && !S.canWrite) return toast('Tu n’as pas encore le droit d’écrire dans ce cercle.');
+  u = n ? n.by : u && canAct(u) ? u : S.uid;
+  NT = { u, id: n?.id || '', title: n?.title || '', t: n?.t || '', cid: n?.cid || '', mode: mode || '', lang: LS.get('pap-ocr', 'fra'), rd: null, busy: '', own: canAct(u), run: 0 };
+  drawNote();
+}
+const noteKeep = () => { if (!NT || !$('#n-t')) return; NT.t = $('#n-t').value; NT.title = $('#n-title').value; NT.cid = $('#n-c').value; };
+function noteHint(t) {
+  const Q = qgSplit(t), ok = Q.filter(q => q.ok).length, long = Q.filter(q => q.long).length; if (!t.trim()) return '';
+  return `${pl(ok, 'phrase utilisable', 'phrases utilisables')} pour un questionnaire${long ? ` · ${pl(long, 'phrase trop longue', 'phrases trop longues')} (mets un point pour la couper)` : ''}`;
+}
+function drawNote() {
+  const N = NT, CS = courses(), ex = exOn(N.u);
+  if (!N.own) { const c = N.cid && S.tribe.courses?.[N.cid]; sheet(N.title || 'Une note de ' + nm(N.u), `<p class="small mute" style="margin-top:-6px">${esc(nm(N.u))}${c ? ' · ' + esc(c.name) : ''}</p><p class="ntx" dir="auto">${esc(N.t)}</p>`); return; }
+  const q = N.rd, lv = q ? (q.conf >= 82 ? 2 : q.conf >= 62 ? 1 : 0) : -1;
+  const res = !q ? '' : q.n < 8 ? `<div class="note ocrr bad"><b>Aucun texte lisible sur cette photo.</b><p class="small">${esc(q.tip || 'Cadre la page bien droite, de près, avec une bonne lumière, puis recommence.')}</p></div>`
+    : `<div class="note ocrr ${['bad', 'mid', 'good'][lv]}"><b>${['Difficile à lire', 'Lisible en partie', 'Bien lisible'][lv]}</b><p class="small">${lv === 2 ? 'Relis quand même le texte ci-dessous avant de l’enregistrer.' : lv === 1 ? 'Relis le texte et corrige les mots mal lus.' : esc('Beaucoup de mots sont sûrement faux. ' + (q.tip || 'Écris plus gros et bien détaché, ou recopie le texte à la main.'))}${N.lang !== 'fra' ? ' Pour un texte arabe, compare chaque mot et chaque signe avec la page.' : ''}</p>
+      ${q.bad.length ? `<p class="small" style="margin-top:8px"><b>À vérifier :</b></p><div class="chips">${q.bad.slice(0, 24).map(w => `<button type="button" class="chip" dir="auto" data-act="nbad" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div>` : ''}</div>`;
+  sheet(N.id ? 'Ma note' : N.mode === 'quiz' ? 'Un questionnaire à trous' : 'Nouvelle note', `<form class="fgrid" data-act="donote">
+  ${N.u !== S.uid ? `<p class="small mute" style="margin-top:-6px">Pour ${esc(nm(N.u))}</p>` : ''}
+  <div class="ocrb"><p><b>${I.cam}Lire une photo</b></p><p class="small mute">Une page de livre ou une note bien écrite. La lecture se fait sur ton téléphone : la photo n’est ni envoyée ni gardée.</p>
+   ${N.busy ? `<div class="ocrp" role="status"><div class="bar"><i id="ocr-b" style="width:4%"></i></div><p class="small" id="ocr-t">${esc(N.busy)}</p><button type="button" class="lnk small" data-act="ocrx">Annuler</button></div>`
+    : `<div class="seg s3" role="group" aria-label="Langue du texte">${[['fra', 'Français'], ['ara', 'Arabe'], ['mix', 'Les deux']].map(([k, l]) => `<button type="button" data-act="nlang" data-v="${k}" aria-pressed="${N.lang === k}">${l}</button>`).join('')}</div>
+     <label class="btn line">${I.cam}${q ? 'Lire une autre photo' : 'Choisir ou prendre une photo'}<input type="file" id="n-ph" accept="image/*" hidden></label>`}</div>
+  ${res}
+  <label class="f">${N.mode === 'quiz' ? 'Le texte' : 'Ma note'}<textarea id="n-t" maxlength="6000" dir="auto" rows="8" placeholder="Écris ici, ou lis une photo.">${esc(N.t)}</textarea></label>
+  <p class="small mute" id="n-h" style="margin-top:-6px" aria-live="polite">${ex ? esc(noteHint(N.t)) : ''}</p>
+  <label class="f">Titre <span class="small mute" style="font-weight:600">(facultatif)</span><input id="n-title" maxlength="80" dir="auto" value="${esc(N.title)}"></label>
+  <label class="f">Cours ou livre <span class="small mute" style="font-weight:600">(facultatif)</span><select id="n-c"><option value="">Aucun en particulier</option>${CS.map(c => `<option value="${esc(c.id)}" ${N.cid === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+  ${ex ? `<button type="button" class="btn ${N.mode === 'quiz' ? 'pri' : 'grn'}" data-act="qgen" ${N.busy ? 'disabled' : ''}>${I.spark}Créer un questionnaire à trous</button>` : ''}
+  <button class="btn ${N.mode === 'quiz' && ex ? 'line' : 'pri'}" type="submit" id="n-go" ${N.busy ? 'disabled' : ''}>Enregistrer la note</button>
+  <p class="small mute">Ton cercle peut lire tes notes.</p></form>
+  ${N.id ? `<button class="lnk" style="margin-top:12px;color:var(--late)" data-act="ndel">Supprimer cette note</button>` : ''}`);
+  $('#n-ph')?.addEventListener('change', e => { const f = e.target.files?.[0]; if (f) ocrRun(f); });
+  $('#n-t').addEventListener('input', () => { NT.t = $('#n-t').value; if (ex) $('#n-h').textContent = noteHint(NT.t); });
+}
+async function ocrRun(file) {
+  if (!NT || NT.busy) return; noteKeep(); const N = NT, run = ++N.run, alive = () => NT === N && N.run === run && !!$('#n-t');
+  N.busy = 'Je prépare la photo…'; N.rd = null; drawNote();
+  const show = (t, p) => { if (!alive()) return; N.busy = t; const b = $('#ocr-b'), x = $('#ocr-t'); if (b) b.style.width = Math.max(4, Math.round(p * 100)) + '%'; if (x) x.textContent = t; };
+  try {
+    const P = await ocrPrep(file); if (!alive()) return;
+    const tip = P.light < 70 ? 'La photo est sombre : reprends-la avec plus de lumière.' : P.small ? 'La photo est petite : rapproche-toi de la page.' : P.sharp < .12 ? 'La photo semble floue : tiens le téléphone bien immobile.' : '';
+    const w = await ocrWorker(N.lang, m => { if (m.status === 'recognizing text') show('Je lis le texte…', .35 + .65 * m.progress); else if (/loading|initiali/.test(m.status)) show('Je prépare la lecture (la première fois, c’est un peu plus long)…', .08 + .25 * (m.progress || 0)); });
+    if (!alive()) return;
+    const r = await w.recognize(P.c, {}, { text: true, blocks: true }); if (!alive()) return;
+    noteKeep(); const x = ocrText(r.data); N.rd = { ...x, tip }; N.busy = '';
+    if (x.n >= 8) { N.t = ((N.t.trim() ? N.t.trim() + '\n' : '') + x.text).slice(0, 6000); buzz(15); }
+    drawNote(); $('#sheet .ocrr')?.scrollIntoView({ block: 'nearest' });
+  } catch (e) {
+    console.warn(e); if (OCR.w) { OCR.w.terminate().catch(() => {}); OCR.w = null; }
+    if (!alive()) return; noteKeep(); N.busy = ''; drawNote(); toast(e?.code === 'unavailable' || !navigator.onLine ? 'La première lecture a besoin d’internet : réessaie avec une connexion.' : 'Cette photo n’a pas pu être lue. Essaie une photo au format JPEG ou PNG.');
+  }
+}
+function ocrStop() { if (!NT) return; noteKeep(); NT.run++; NT.busy = ''; if (OCR.w) { OCR.w.terminate().catch(() => {}); OCR.w = null; } drawNote(); }
+async function noteSave() {
+  if (!NT || NT.busy || NT.sav) return; noteKeep(); const N = NT, t = N.t.trim(); if (!t) { $('#n-t').focus(); return toast('Écris quelque chose d’abord.'); }
+  if (!canAct(N.u)) return; N.sav = true; $('#n-go').disabled = true; const d = { t, title: N.title.trim(), cid: N.cid || null };
+  try {
+    if (N.id) await tref(null, 'notes', N.id).update({ ...d, ed: now() });
+    else { if (notesOf(N.u).length >= 500) { N.sav = false; return toast('500 notes au maximum par personne.'); } const x = { by: N.u, at: now(), t, title: d.title }; if (d.cid) x.cid = d.cid; if (N.u !== S.uid) x.pb = S.uid; await tcol('notes').add(x); }
+    closeSheet(); NT = null; toast('Note enregistrée.');
+  } catch (e) { N.sav = false; const b = $('#n-go'); if (b) b.disabled = false; err(e); }
+}
+function noteDel() { const id = NT?.id; if (!id) return; ask('Supprimer cette note ?', 'Les questions déjà créées restent dans le quiz.', 'Supprimer', () => tref(null, 'notes', id).delete().then(() => toast('Note supprimée.'), err)); }
+
+/* ---------- questionnaire à trous : des phrases exactes du texte, un mot caché dans chacune ---------- */
+const STOPW = new Set('dans avec pour mais donc elle elles nous vous leur leurs cette cela sont était être avoir comme plus moins sans sous très tout tous toute toutes quand alors aussi chaque entre vers chez parce que quel quelle quels quelles dont puis ainsi même peut fait faut على إلى التي الذي هذا هذه ذلك كان'.split(' '));
+// découpe en phrases, sans changer un seul mot
+function qgSplit(text) {
+  return String(text || '').split(/\n+/).flatMap(l => l.replace(/\s+/g, ' ').trim().split(/(?<=[.!?؟…]["»”)]?)\s+(?=["«“(]?[\p{Lu}\p{N}\p{Script=Arabic}])/u)).map(s => s.trim()).filter(s => /\p{L}/u.test(s)).map(t => { const n = qzTok(t).length; return { t, long: t.length > 300, ok: n >= 4 && t.length <= 300 }; });
+}
+// le mot proposé : un nombre, sinon le mot le plus long (jamais le premier) ; la personne peut en choisir un autre
+function qgWord(t) {
+  let best = -1, sc = -1; qzTok(t).forEach((w, i) => { const c = qzCore(w)[1], n = [...c.replace(/[^\p{L}\p{N}]/gu, '')].length; if (!n) return; const num = /^\p{N}+$/u.test(c); if (!num && (n < 3 || STOPW.has(c.toLowerCase()))) return; const s = (num ? 20 : Math.min(12, n)) - (i ? 0 : 8); if (s > sc) { sc = s; best = i; } }); return best;
+}
+let QG = null;
+function qgSheet() {
+  if (!NT) return; noteKeep(); const u = NT.u, old = new Set(qzOf(u).map(q => q.t)), all = qgSplit(NT.t), L = all.filter(q => q.ok && !old.has(q.t)).slice(0, 40).map(q => ({ t: q.t, h: qgWord(q.t), on: true })).filter(q => q.h >= 0);
+  if (!L.length) return toast(all.some(q => q.ok) ? 'Ces phrases sont déjà dans le quiz.' : 'Il faut au moins une phrase complète de quatre mots.');
+  L.forEach((q, i) => { q.on = i < 12; }); QG = { u, cid: NT.cid, L, busy: false, back: NT }; drawQg();
+}
+function drawQg() {
+  const n = QG.L.filter(q => q.on).length, top = $('#sheet [role=dialog]')?.scrollTop || 0;
+  sheet('Choisis tes questions', `<p class="small mute" style="margin-top:-6px">Ce sont tes phrases, mot pour mot : rien n’est ajouté. Touche un autre mot pour le cacher à la place, et décoche les phrases que tu ne veux pas.</p>
+  <div class="qgl">${QG.L.map((q, i) => `<div class="qgi ${q.on ? '' : 'off'}"><label class="qgc"><input type="checkbox" data-qg="${i}" ${q.on ? 'checked' : ''} aria-label="Garder la question ${i + 1}"></label><p dir="auto">${qzTok(q.t).map((w, k) => `<button type="button" class="${k === q.h ? 'h' : ''}" data-act="qgw" data-i="${i}" data-k="${k}" aria-pressed="${k === q.h}">${esc(w)}</button>`).join(' ')}</p></div>`).join('')}</div>
+  <div class="calf duo"><button class="btn line" data-act="qgback">Retour</button><button class="btn pri" data-act="qgsave" id="qg-go" ${n ? '' : 'disabled'}>${n ? `Ajouter ${pl(n, 'question')}` : 'Choisis une phrase'}</button></div>`);
+  const d = $('#sheet [role=dialog]'); if (d) d.scrollTop = top;
+}
+async function qgSave() {
+  if (!QG || QG.busy || !canAct(QG.u)) return; const { u } = QG, L = QG.L.filter(q => q.on); if (!L.length) return;
+  if (qzOf(u).length + L.length > 500) return toast('500 questions au maximum par personne.');
+  QG.busy = true; const b = $('#qg-go'); if (b) b.disabled = true; const t = now(); let n = 0;
+  try { for (const q of L) { const d = { by: u, t: q.t, h: [q.h], at: t + n, lvl: 0, next: addDays(dayStart(t), 1), ok: 0, n: 0 }; if (QG.cid) d.cid = QG.cid; if (u !== S.uid) d.pb = S.uid; await tcol('quiz').add(d); n++; q.on = false; }
+    const N = QG.back; QG = null; NT = N.id ? null : N; buzz(18); toast(`${pl(n, 'question ajoutée', 'questions ajoutées')} au quiz${u === S.uid ? '' : ' de ' + nm(u)} : première révision demain.`);
+    if (NT) { sheet('C’est prêt !', `<div class="empty" style="padding:8px 0"><p class="big" style="color:var(--leaf)">${n}</p><p><b>${n > 1 ? 'questions ajoutées' : 'question ajoutée'} au quiz</b></p><p class="small mute">Veux-tu aussi garder le texte dans tes notes ?</p></div><div class="duo"><button class="btn line" data-act="close">Non, terminer</button><button class="btn grn" data-act="nkeep">Garder le texte</button></div>`); } else closeSheet();
+  } catch (e) { QG.busy = false; if (n) toast(`${n} sur ${L.length} ajoutées : réessaie pour les autres.`); else err(e); drawQg(); }
+}
+async function noteKeepIt() { if (!NT) return; const N = NT, x = { by: N.u, at: now(), t: N.t.trim().slice(0, 6000), title: (N.title || '').trim() }; if (N.cid) x.cid = N.cid; if (N.u !== S.uid) x.pb = S.uid; NT = null; closeSheet(); try { await tcol('notes').add(x); toast('Texte gardé dans tes notes.'); } catch (e) { err(e); } }
+
+/* ---------- mini-jeux des enfants : ouverts seulement quand un parent a validé la révision du jour ---------- */
+const gmPupil = u => teamOf(u) === 'enfants';
+// l'heure du serveur : changer l'heure du téléphone n'ouvre pas les jeux
+const SRV = { off: 0, ok: !SOLO, at: 0 };
+async function srvSync() {
+  if (!SOLO || S.demo) { SRV.ok = true; SRV.off = 0; return true; }
+  try { const t0 = Date.now(), r = await fetch('manifest.webmanifest?t=' + t0, { method: 'HEAD', cache: 'no-store' }), d = Date.parse(r.headers.get('date') || ''); if (!d) throw 0; SRV.off = Math.abs(d - Date.now()) > 90e3 ? d - Date.now() : 0; SRV.ok = true; SRV.at = Date.now(); return true; } catch (e) { SRV.ok = false; return false; }
+}
+const srvNow = () => now() + SRV.off;
+// la révision validée ; un enfant qui n'a encore aucune sourate acquise peut faire valider n'importe quelle séance
+const gmCounts = (p, u) => isSess(p) && p.by === u && (p.act === 'revision' || !hzStat(u).a);
+const gmVal = p => Math.max(0, ...Object.entries(p.checks || {}).filter(([v, t]) => typeof t === 'number' && v !== p.by && S.members[v] && !isKid(v) && teamOf(v) === 'parents').map(([, t]) => t));
+function gmState(u) {
+  const d0 = dayStart(srvNow()), L = S.posts.filter(p => gmCounts(p, u) && p.at > d0 - 7 * DAY);
+  const ok = L.find(p => { const t = gmVal(p); return t >= d0 && t < d0 + DAY; }); if (ok) return { open: true, p: ok };
+  return { open: false, pend: L.filter(p => !gmVal(p) && p.at > d0 - 3 * DAY)[0] || null };
+}
+const GAMES = { m: ['La mémoire des lettres', 'Retrouve les paires de lettres arabes.', 'alif'], o: ['Les sourates dans l’ordre', 'Remets les sourates dans le bon ordre.', 'book'] };
+const gmWhat = u => hzStat(u).a ? 'une révision' : 'une séance';
+function gameSec(u, act) {
+  if (!gmPupil(u) || !act) return ''; const g = gmState(u), me = u === S.uid, rec = S.members[u].gm || {};
+  const best = k => { const L = Object.entries(rec).filter(([x]) => x[0] === k); return L.reduce((n, [, v]) => n + (+v?.n || 0), 0); };
+  const top = g.open ? `<p class="gok">${I.check}Débloqués pour aujourd’hui grâce à ${g.p.act === 'revision' ? 'la révision validée' : 'la séance validée'}.</p>`
+    : g.pend ? `<p class="small">${canVal(g.pend) ? `<b>${esc(nm(u))} attend ta validation.</b> Écoute ou vérifie sa ${g.pend.act === 'revision' ? 'révision' : 'séance'}, puis valide-la pour ouvrir les jeux.` : `${me ? 'Ta' : 'Sa'} ${g.pend.act === 'revision' ? 'révision' : 'séance'} est envoyée. Dès qu’un parent la valide, les jeux s’ouvrent.`}</p>`
+    : `<p class="small">Pour ouvrir les jeux : ${gmWhat(u)}, puis la validation d’un parent. Un seul parent suffit.</p>`;
+  return `<section class="sec"><h2><span class="ht">${me ? 'Mes mini-jeux' : 'Ses mini-jeux'} ${hq('jeux', 'Les mini-jeux')}</span></h2><div class="card gms ${g.open ? 'open' : 'shut'}">${top}
+  <div class="gmg">${Object.entries(GAMES).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(u)}" aria-label="${esc(x[0])}${g.open ? '' : ' (verrouillé)'}"><i>${g.open ? I[x[2]] || I.spark : I.lock}</i><b>${x[0]}</b><small>${best(k) ? pl(best(k), 'partie jouée', 'parties jouées') : x[1]}</small></button>`).join('')}</div>
+  ${!g.open ? `<div class="row wrap" style="margin-top:12px">${g.pend ? `${canVal(g.pend) ? `<button class="btn sm grn" data-act="check" data-p="${esc(g.pend.id)}">${I.check}Je valide</button>` : ''}<button class="btn sm line" data-act="gopost" data-p="${esc(g.pend.id)}">Voir la séance</button>` : `<button class="btn sm pri" data-act="compose" data-a="${hzStat(u).a ? 'revision' : 'arabe'}" data-u="${esc(u)}">${I.plus}${hzStat(u).a ? 'Faire une révision' : 'Faire une séance'}</button>`}</div>` : ''}</div></section>`;
+}
+let GM = null;
+const shuf = L => { L = [...L]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+async function gameOpen(k, u, lv) {
+  if (!GAMES[k] || !S.members[u] || !canAct(u) || !gmPupil(u)) return;
+  if (SOLO && !S.demo && (!SRV.ok || Date.now() - SRV.at > 10 * 60e3) && !await srvSync()) return toast('Il faut une connexion internet pour ouvrir les jeux.');
+  const g = gmState(u); if (!g.open) { buzz(20); return toast(g.pend ? 'Encore verrouillé : un parent doit d’abord valider.' : `Verrouillé : fais ${gmWhat(u)}, puis demande à un parent de la valider.`); }
+  clearTimeout(GM?.to); GM = { k, u, lv: lv || 0 };
+  if (!lv) return gmMenu(); k === 'm' ? memNew() : ordNew();
+}
+const GLV = { m: [['Facile', '4 paires de lettres'], ['Moyen', '6 paires : la lettre et son nom'], ['Difficile', '8 paires : la lettre et son nom']], o: [['Facile', '4 sourates'], ['Moyen', '6 sourates'], ['Difficile', '8 sourates']] };
+function gmMenu() {
+  const { k, u } = GM, rec = S.members[u].gm || {};
+  sheet(GAMES[k][0], `<p class="mute">${k === 'm' ? 'Retourne deux cartes : si elles vont ensemble, elles restent visibles.' : 'Touche les sourates une par une, dans l’ordre où elles sont rangées, de la 1 à la 114.'}</p>
+  <div class="gml">${GLV[k].map(([a, b], i) => { const r = rec[k + (i + 1)]; return `<button data-act="glv" data-v="${i + 1}"><b>${a}</b><span class="grow small mute">${b}</span>${r ? `<span class="pill">${k === 'm' ? pl(+r.b, 'coup') : +r.b ? pl(+r.b, 'erreur') : 'Sans faute'}</span>` : ''}</button>`; }).join('')}</div>`);
+}
+function memNew() {
+  const n = [4, 6, 8][GM.lv - 1], kn = lettersOf(GM.u), pool = kn.length >= n ? shuf(kn) : [...shuf(kn), ...shuf(LETTERS.map((_, i) => i).filter(i => !kn.includes(i)))];
+  GM.C = shuf(pool.slice(0, n).flatMap(i => [{ i, f: 0 }, { i, f: GM.lv > 1 ? 1 : 0 }])); GM.up = []; GM.ok = new Set(); GM.n = 0; GM.lock = false; drawMem();
+}
+function drawMem() {
+  sheet(GAMES.m[0], `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${GLV.m[GM.lv - 1][0]}</span><b id="gm-n">${pl(GM.n, 'coup')}</b></div>
+  <div class="mem">${GM.C.map((c, i) => `<button data-act="mem" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mi"><span class="mb">${LOGO}</span><span class="mf">${c.f ? `<b>${esc(LETTERS[c.i][1])}</b>` : `<span class="ar">${LETTERS[c.i][0]}</span>`}</span></span></button>`).join('')}</div>`);
+}
+function memTap(i) {
+  if (!GM?.C || GM.lock || GM.up.includes(i) || GM.ok.has(i)) return; const B = $('#sheet').querySelectorAll('.mem button'), L = c => LETTERS[GM.C[c].i][1];
+  GM.up.push(i); B[i].classList.add('up'); B[i].setAttribute('aria-label', 'Carte ' + (i + 1) + ' : ' + L(i)); buzz(8); if (GM.up.length < 2) return;
+  const [a, b] = GM.up; GM.n++; $('#gm-n').textContent = pl(GM.n, 'coup');
+  if (GM.C[a].i === GM.C[b].i) { GM.ok.add(a); GM.ok.add(b); GM.up = []; B[a].classList.add('ok'); B[b].classList.add('ok'); buzz(18); if (GM.ok.size === GM.C.length) { GM.lock = true; GM.to = setTimeout(() => gmEnd(GM.n), 800); } return; }
+  GM.lock = true; const g = GM; GM.to = setTimeout(() => { if (GM !== g) return; [a, b].forEach(x => { B[x]?.classList.remove('up'); B[x]?.setAttribute('aria-label', 'Carte ' + (x + 1)); }); GM.up = []; GM.lock = false; }, 1100);
+}
+function ordNew() {
+  const n = [4, 6, 8][GM.lv - 1], kn = Object.keys(hzOf(GM.u)).map(Number).filter(s => SR[s] && hzOf(GM.u)[s]?.st), L = [1, ...Array.from({ length: 37 }, (_, i) => 78 + i)];
+  const P = kn.length >= n ? shuf(kn) : [...shuf(kn), ...shuf(L.filter(s => !kn.includes(s)))];
+  GM.G = P.slice(0, n).sort((a, b) => a - b); GM.M = shuf(GM.G); if (GM.M.every((s, i) => s === GM.G[i])) GM.M.reverse(); GM.d = 0; GM.n = 0; GM.lock = false; drawOrd();
+}
+function drawOrd(bad) {
+  const nx = GM.G[GM.d];
+  sheet(GAMES.o[0], `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${GLV.o[GM.lv - 1][0]}</span><b>${GM.n ? pl(GM.n, 'erreur') : 'Sans faute'}</b></div>
+  <ol class="orl">${GM.G.map((s, i) => i < GM.d ? `<li class="ok"><i>${s}</i><b>${esc(srName(s))}</b><span class="ar">${esc(srAr(s))}</span></li>` : `<li class="${i === GM.d ? 'nx' : ''}"><i>?</i>${i === GM.d ? '<span class="small">Laquelle vient maintenant ?</span>' : ''}</li>`).join('')}</ol>
+  <div class="orc">${GM.M.filter(s => !GM.G.slice(0, GM.d).includes(s)).map(s => `<button data-act="ord" data-s="${s}" class="${s === bad ? 'ko' : ''}"><span class="ar">${esc(srAr(s))}</span><small>${esc(srName(s))}</small></button>`).join('')}</div>`);
+  return nx;
+}
+function ordTap(s) {
+  if (!GM?.G || GM.lock) return;
+  if (s === GM.G[GM.d]) { GM.d++; buzz(12); drawOrd(); if (GM.d === GM.G.length) { GM.lock = true; GM.to = setTimeout(() => gmEnd(GM.n), 900); } }
+  else { GM.n++; buzz(30); drawOrd(s); }
+}
+function gmEnd(v) {
+  if (!GM || !$('#sheet').firstElementChild) { GM = null; return; } const { k, u, lv } = GM, key = k + lv, r = S.members[u]?.gm?.[key], rec = !r || v < +r.b; GM.lock = true;
+  tref(null, 'members', u).update({ gm: { [key]: { n: (+r?.n || 0) + 1, b: rec ? v : +r.b, at: now() } } }).catch(e => console.warn(e)); buzz(40);
+  const perfect = k === 'm' ? v <= [4, 6, 8][lv - 1] + 2 : v === 0;
+  sheet(GAMES[k][0], `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= (perfect ? 3 : v <= (k === 'm' ? [4, 6, 8][lv - 1] * 2 : 2) ? 2 : 1) ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${k === 'm' ? pl(v, 'coup') : v ? pl(v, 'erreur') : 'Sans faute'}</p><p><b>${perfect ? 'Magnifique !' : 'Bravo !'}</b>${rec && r ? ' Nouveau record.' : ''}</p></div>
+  <div class="duo" style="margin-top:14px"><button class="btn line" data-act="game" data-g="${k}" data-u="${esc(u)}">Changer de niveau</button><button class="btn pri" data-act="glv" data-v="${lv}">${I.loop}Rejouer</button></div>`);
+}
+document.addEventListener('change', e => {
+  const i = e.target?.dataset?.qg; if (i !== undefined && QG) { QG.L[+i].on = e.target.checked; drawQg(); }
+  if (e.target?.id === 'p-noex') { const on = e.target.checked; tref(null, 'members', S.uid).update({ noex: on ? null : true }).then(() => toast(on ? 'Exercices affichés.' : 'Exercices masqués pour toi.'), x => { e.target.checked = !on; err(x); }); }
+});
+function plusAct(a, t) {
+  switch (a) {
+    case 'cal': calSheet(t.dataset.u || S.uid); return true;
+    case 'calsr': { const s = +t.dataset.s; CAL.s.has(s) ? CAL.s.delete(s) : CAL.s.add(s); drawCal(); return true; }
+    case 'calrg': { const a0 = +t.dataset.s; if (!a0) CAL.s.clear(); else { if (!CAL.hs.has(1)) CAL.s.add(1); for (let s = a0; s <= 114; s++) if (!CAL.hs.has(s)) CAL.s.add(s); } drawCal(); return true; }
+    case 'calgo': CAL.step = 2; drawCal(); return true;
+    case 'calback': CAL.step = 1; drawCal(); return true;
+    case 'callt': { const i = +t.dataset.i; CAL.l.has(i) ? CAL.l.delete(i) : CAL.l.add(i); drawCal(); return true; }
+    case 'calla': CAL.l.clear(); if (t.dataset.v === '1') LETTERS.forEach((_, i) => { if (!CAL.hl.has(i)) CAL.l.add(i); }); drawCal(); return true;
+    case 'calsave': calSave(); return true;
+    case 'note': noteSheet(t.dataset.u, t.dataset.n, t.dataset.m); return true;
+    case 'nlang': noteKeep(); NT.lang = t.dataset.v; LS.set('pap-ocr', NT.lang); drawNote(); return true;
+    case 'nbad': { const x = $('#n-t'), i = x.value.indexOf(t.dataset.w); if (i >= 0) { x.focus(); x.setSelectionRange(i, i + t.dataset.w.length); x.scrollTop = Math.max(0, x.scrollHeight * i / x.value.length - 60); } else t.remove(); return true; }
+    case 'ocrx': ocrStop(); return true;
+    case 'ndel': noteDel(); return true;
+    case 'nkeep': noteKeepIt(); return true;
+    case 'qgen': qgSheet(); return true;
+    case 'qgw': QG.L[+t.dataset.i].h = +t.dataset.k; drawQg(); return true;
+    case 'qgback': NT = QG.back; QG = null; drawNote(); return true;
+    case 'qgsave': qgSave(); return true;
+    case 'game': gameOpen(t.dataset.g, t.dataset.u); return true;
+    case 'glv': if (GM) gameOpen(GM.k, GM.u, +t.dataset.v); return true;
+    case 'mem': memTap(+t.dataset.i); return true;
+    case 'ord': ordTap(+t.dataset.s); return true;
+  }
+  return false;
 }
 
 /* ---------- écritures ---------- */
@@ -2387,22 +2859,44 @@ async function react(pid, k) {
   catch (e) { err(e); } finally { busyDoc.delete(key); }
 }
 async function check(pid) {
-  const key = 'k' + pid; if (busyDoc.has(key) || !canCheck()) return; const p = S.posts.find(x => x.id === pid); if (!p || p.by === S.uid || p.pb === S.uid) return;
+  const key = 'k' + pid; if (busyDoc.has(key) || !canCheck()) return; const p = S.posts.find(x => x.id === pid); if (!p || !canVal(p)) return;
   const on = !!p.checks?.[S.uid], was = weekWas();
   busyDoc.add(key);
-  try { await tref(null, 'posts', pid).update({ checks: { [S.uid]: on ? null : now() } }); if (!on) { toast(`Séance de ${nm(p.by)} validée : +2 points pour l’arbre !`); buzz(15); cheerWeek(was); } }
+  try { await tref(null, 'posts', pid).update({ checks: { [S.uid]: on ? null : now() } }); if (!on) { toast(gmPupil(p.by) && gmCounts(p, p.by) && p.at > dayStart(srvNow()) - 7 * DAY ? `${p.act === 'revision' ? 'Révision' : 'Séance'} validée : les mini-jeux de ${nm(p.by)} sont débloqués pour aujourd’hui !` : `Séance de ${nm(p.by)} validée : +2 points pour l’arbre !`); buzz(15); cheerWeek(was); } }
   catch (e) { err(e); } finally { busyDoc.delete(key); }
 }
 async function comment(pid, input) {
-  const t = input.value.trim(), key = 'w' + pid; if (!t || busyDoc.has(key)) return;
-  busyDoc.add(key); const was = weekWas(); input.value = ''; input.blur();
-  try { await tref(null, 'posts', pid).update({ comments: { ['c' + rid()]: { by: S.uid, t: t.slice(0, 300), at: now() } } }); if (S.posts.find(x => x.id === pid)?.by !== S.uid) cheerWeek(was); }
-  catch (e) { err(e); if (!input.value) input.value = t; } finally { busyDoc.delete(key); }
+  const c = cmOf(pid), t = input.value.trim().slice(0, 300), key = 'w' + pid, p = S.posts.find(x => x.id === pid); if ((!t && !c.voc) || busyDoc.has(key) || !p || recOn('c:' + pid)) return;
+  if (c.ed) { // corriger son mot
+    const old = p.comments?.[c.ed]; if (!old || old.t === t || !t) { cmClear(pid); return render(); }
+    busyDoc.add(key); const id = c.ed; input.blur(); cmClear(pid);
+    try { await tref(null, 'posts', pid).update({ comments: { [id]: { t, ed: now() } } }); toast('Mot modifié.'); }
+    catch (e) { err(e); Object.assign(cmOf(pid), { t, ed: id }); } finally { busyDoc.delete(key); render(); }
+    return;
+  }
+  busyDoc.add(key); const was = weekWas(), x = { by: S.uid, t, at: now() }, keep = { ...c, t }; if (c.re && p.comments?.[c.re]) x.re = c.re;
+  input.value = ''; input.blur(); c.t = ''; c.busy = true;
+  try {
+    if (keep.voc) { render(); toast('Envoi du vocal…'); const up = await S.assets.upload(keep.voc, { type: keep.vtype }); x.a = up.id; x.ad = keep.vdur; if (S.demo) demoUrls[up.id] = up.url; }
+    await tref(null, 'posts', pid).update({ comments: { ['c' + rid()]: x } }); cmClear(pid); render();
+    if (x.a) toast('Vocal envoyé.'); if (p.by !== S.uid) cheerWeek(was);
+  } catch (e) { CM[pid] = { ...keep, busy: false }; err(e); render(); } finally { busyDoc.delete(key); }
 }
+function cmDel(pid, id) {
+  const p = S.posts.find(x => x.id === pid), c = p?.comments?.[id]; if (!c) return;
+  ask('Supprimer ce mot ?', c.by === S.uid ? 'Il disparaîtra pour tout le cercle.' : `Le mot de ${nm(c.by)} disparaîtra pour tout le cercle.`, 'Supprimer', async () => {
+    try { if (AP.k === pid + ':' + id) AP.a?.pause(); await tref(null, 'posts', pid).update({ comments: { [id]: null } }); if (c.a && S.assets && !S.demo) S.assets.delete(c.a).catch(() => {}); if (CM[pid]?.ed === id || CM[pid]?.re === id) cmClear(pid); toast('Mot supprimé.'); render(); } catch (e) { err(e); }
+  });
+}
+const cmFocus = pid => { render(); const i = document.getElementById('c-' + pid); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange?.(i.value.length, i.value.length); i.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+// tous les fichiers d'une séance : récitation, vocaux, photo
+const mediaOf = p => [p.audio, p.voc, p.photo, ...Object.values(p.comments || {}).map(c => c?.a)].filter(Boolean);
+// qui peut valider : un parent, jamais sa propre séance ; un seul parent suffit, même s'il a publié pour son enfant
+const canVal = p => canCheck() && p.by !== S.uid && (p.pb !== S.uid || manages(p.by));
 async function delPost(pid) {
   const p = S.posts.find(x => x.id === pid); if (!p) return;
   ask('Supprimer la séance ?', p.by === S.uid || p.pb === S.uid || manages(p.by) ? 'Elle disparaîtra pour tout le cercle. Le suivi (sourates, lecture…) ne change pas : modifie-le dans l’onglet Suivi si besoin.' : `En tant qu’organisateur, tu supprimes la séance de ${nm(p.by)} pour tout le cercle.`, 'Supprimer', async () => {
-    try { await tref(null, 'posts', pid).delete(); if (AP.k === pid) AP.a?.pause(); if (S.assets && !S.demo) [p.audio, p.photo].filter(Boolean).forEach(id => S.assets.delete(id).catch(() => {})); toast('Séance supprimée.'); } catch (e) { err(e); }
+    try { await tref(null, 'posts', pid).delete(); if (String(AP.k || '').startsWith(pid)) AP.a?.pause(); if (S.assets && !S.demo) mediaOf(p).forEach(id => S.assets.delete(id).catch(() => {})); toast('Séance supprimée.'); } catch (e) { err(e); }
   });
 }
 async function doJoker() {
@@ -2474,6 +2968,7 @@ document.addEventListener('click', e => {
   const a = t.dataset.act;
   if (a === 'closebg') { if (e.target === t) closeSheet(); return; }
   if (a === 'tab' && t.dataset.t === 'cercle') loadUsage();
+  if (plusAct(a, t)) return;
   switch (a) {
     case 'close': closeSheet(); break;
     case 'demo': startDemo(); break;
@@ -2491,9 +2986,16 @@ document.addEventListener('click', e => {
     case 'crev': { const s = +t.dataset.s, i = D.rev.indexOf(s); i < 0 ? D.rev.push(s) : D.rev.splice(i, 1); t.setAttribute('aria-pressed', i < 0); break; }
     case 'addrev': { const s = +$('#f-rs').value; if (!SR[s]) return toast('Choisis une sourate dans la liste.'); keepForm(); if (!D.rev.includes(s)) D.rev.push(s); delete F['f-rs']; drawCompose(); restoreForm(); break; }
     case 'clt': { const i = +t.dataset.i, k = D.lt.indexOf(i); k < 0 ? D.lt.push(i) : D.lt.splice(k, 1); t.setAttribute('aria-pressed', k < 0); break; }
-    case 'recgo': recGo(); break;
+    case 'recgo': recGo(t.dataset.k || 'audio'); break;
+    case 'recpause': recPause(); break;
+    case 'cmre': { const c = cmOf(t.dataset.p); c.re = t.dataset.c; if (c.ed) { c.ed = ''; c.t = ''; } cmFocus(t.dataset.p); break; }
+    case 'cmed': { cmClear(t.dataset.p); const c = cmOf(t.dataset.p); c.ed = t.dataset.c; c.t = S.posts.find(x => x.id === t.dataset.p)?.comments?.[c.ed]?.t || ''; cmFocus(t.dataset.p); break; }
+    case 'cmx': if (recOn('c:' + t.dataset.p)) recKill(); cmClear(t.dataset.p); render(); break;
+    case 'cmdel': cmDel(t.dataset.p, t.dataset.c); break;
     case 'recstop': recStop(); break;
-    case 'arm': keepForm(); if (AP.k === 'draft') AP.a?.pause(); if (D.aurl) URL.revokeObjectURL(D.aurl); Object.assign(D, { audio: null, atype: '', adur: 0, aurl: '' }); drawCompose(); restoreForm(); break;
+    case 'arm': { const k = t.dataset.k || 'audio'; if (/^draft/.test(AP.k || '')) AP.a?.pause();
+      if (k.startsWith('c:')) { const c = cmOf(k.slice(2)); if (c.vurl) URL.revokeObjectURL(c.vurl); Object.assign(c, { voc: null, vurl: '', vdur: 0 }); render(); break; }
+      keepForm(); if (k === 'voc') { if (D.vurl) URL.revokeObjectURL(D.vurl); Object.assign(D, { voc: null, vtype: '', vdur: 0, vurl: '' }); } else { if (D.aurl) URL.revokeObjectURL(D.aurl); Object.assign(D, { audio: null, atype: '', adur: 0, aurl: '' }); } drawCompose(); restoreForm(); break; }
     case 'prm': keepForm(); if (D.purl) URL.revokeObjectURL(D.purl); Object.assign(D, { photo: null, purl: '' }); drawCompose(); restoreForm(); break;
     case 'apl': apToggle(t.closest('.ap')); break;
     case 'apseek': apSeek(t, e); break;
@@ -2596,6 +3098,7 @@ document.addEventListener('submit', e => {
     case 'dopage': savePage(f); break;
     case 'dodue': saveDue(f); break;
     case 'doqz': qzSave(); break;
+    case 'donote': noteSave(); break;
     case 'docustom': { const tg = Math.round(+$('#c-target').value); if (!(tg > 0)) return toast('Indique un objectif.'); startChallenge({ title: $('#c-title').value.trim(), kind: $('#c-kind').value, target: tg, days: +$('#c-days').value, reward: $('#c-reward').value.trim() }); break; }
     case 'rules': if (isAdmin()) saveRules(); break;
     case 'doreport': doReport(f.dataset.p); break;
@@ -2608,7 +3111,7 @@ document.addEventListener('change', e => {
   const k = $('#c-kind').value, d = +$('#c-days').value, tg = $('#c-target'), h = $('#c-hint');
   if (h) h.textContent = cHint(k, d); if (tg && !tg.dataset.touched) tg.value = sugTarget(k, d);
 });
-document.addEventListener('input', e => { if (e.target.id === 'c-target') e.target.dataset.touched = 1; });
+document.addEventListener('input', e => { if (e.target.id === 'c-target') e.target.dataset.touched = 1; const f = e.target.closest?.('form.cmf'); if (f) cmOf(f.dataset.p).t = e.target.value; });
 document.addEventListener('keydown', e => {
   if ($('#intro').innerHTML) {
     if (e.key === 'Escape') closeIntro(); else if (e.key === 'ArrowRight') introGo(1); else if (e.key === 'ArrowLeft') introGo(-1);
@@ -2625,7 +3128,7 @@ function setLastSeen() { try { localStorage.setItem(lsKey(), now()); } catch (e)
 
 /* ---------- données en direct ---------- */
 function openTribe(tid) {
-  subs.forEach(f => f()); subs = []; S.tid = tid; S.tribe = null; S.members = {}; S.posts = []; S.trophies = []; S.quiz = []; S.who = null; S.sf = '';
+  subs.forEach(f => f()); subs = []; S.tid = tid; S.tribe = null; S.members = {}; S.posts = []; S.trophies = []; S.quiz = []; S.notes = []; S.who = null; S.sf = '';
   if (!tid) { S.loading = false; render(); return; }
   S.loading = true; S.stale = false; render();
   const timer = setTimeout(() => { S.stale = true; render(); }, 10000);
@@ -2636,6 +3139,7 @@ function openTribe(tid) {
   subs.push(S.db.collection('tribes/' + tid + '/members').onSnapshot(q => { const m = {}; q.docs.forEach(d => m[d.id] = d.data()); S.members = m; done('m', q); }, fail));
   subs.push(S.db.collection('tribes/' + tid + '/posts').orderBy('at', 'desc').limit(500).onSnapshot(q => { S.posts = q.docs.map(d => ({ ...d.data(), id: d.id })); done('p', q); }, fail));
   subs.push(S.db.collection('tribes/' + tid + '/quiz').limit(3000).onSnapshot(q => { S.quiz = q.docs.map(d => ({ ...d.data(), id: d.id })); render(); }, fail));
+  subs.push(S.db.collection('tribes/' + tid + '/notes').limit(2000).onSnapshot(q => { S.notes = q.docs.map(d => ({ ...d.data(), id: d.id })); render(); }, fail));
   subs.push(S.db.collection('tribes/' + tid + '/trophies').orderBy('doneAt', 'desc').limit(60).onSnapshot(q => { S.trophies = q.docs.map(d => ({ ...d.data(), id: d.id })); render(); }, fail));
 }
 function watchPrefs() {
@@ -2663,7 +3167,7 @@ async function boot() {
   const q = new URLSearchParams(location.search), code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
   if (code) history.replaceState(null, '', location.pathname);
   if (code) setTimeout(() => { if ((S.prefs?.tribes || []).length && S.tribe?.code === code) return toast('Tu fais déjà partie de ce cercle.'); joinSheet(code); }, S.uid ? 1600 : 300);
-  setTimeout(() => pushRefresh().catch(() => {}), 900);
+  setTimeout(() => { pushRefresh().catch(() => {}); srvSync(); }, 900);
 }
 
 /* ---------- version en ligne : compte, invitation, appareils des enfants ---------- */
@@ -2799,7 +3303,7 @@ if (SOLO) {
     if (d.pap === 'resub' && S.push.on) PUSH.enable(S.push.prefs).catch(() => {});
   });
   { const t = new URLSearchParams(location.search).get('tab'); if (t) { history.replaceState(null, '', location.pathname); if (TABS.includes(t)) S.tab = t; } }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.tid) pushRefresh(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.tid) { pushRefresh(); if (Date.now() - SRV.at > 10 * 60e3) srvSync(); } });
   const net = () => { let b = document.getElementById('offl'); if (navigator.onLine) { b?.remove(); return; } if (!b) { b = document.createElement('div'); b.id = 'offl'; b.setAttribute('role', 'status'); b.textContent = 'Pas de connexion : tes proches ne verront ta séance qu’au retour du réseau.'; document.body.append(b); } };
   addEventListener('online', () => { net(); toast('De retour en ligne !'); }); addEventListener('offline', net); addEventListener('load', net);
 }
@@ -2897,7 +3401,8 @@ async function startDemo() {
   LS.set('pap-notif-moi-' + tid, t - 30 * H);
   const P = [
     ['yasmine', 2 * H, { act: 'memo', min: 15, ref: { s: 112, a: 1, b: 2 }, nv: 2, audio: 'demo:a1', adur: 48, pb: 'moi', text: 'Les deux premiers versets !', ch: { maman: 'bravo', ines: 'fier' }, ck: ['maman'] }],
-    ['ines', 5 * H, { act: 'memo', min: 30, ref: { s: 87, a: 6, b: 10 }, nv: 5, audio: 'demo:a2', adur: 95, ch: { maman: 'continue', yasmine: 'bravo' }, cm: [['moi', 'Très belle récitation, continue comme ça !']], ck: ['moi'] }],
+    ['yasmine', 3 * H, { act: 'revision', min: 10, rev: [1, 114], ch: { ines: 'bravo' } }],
+    ['ines', 5 * H, { act: 'memo', min: 30, ref: { s: 87, a: 6, b: 10 }, nv: 5, audio: 'demo:a2', adur: 95, ch: { maman: 'continue', yasmine: 'bravo' }, cm: [['moi', 'Très belle récitation, continue comme ça !'], ['ines', 'Merci Papa ! Je refais le dernier passage demain.', 'c0']], ck: ['moi'] }],
     ['maman', 9 * H, { act: 'revision', min: 20, rev: [108, 110], ch: { ines: 'bravo', moi: 'fier' } }],
     ['adam', 26 * H, { act: 'arabe', min: 15, cid: 'c1', p0: 12, pg: 18, topic: 'Les lettres attachées', lt: [3, 4, 5], pb: 'maman', ch: { moi: 'bravo', yasmine: 'fier' } }],
     ['moi', 30 * H, { act: 'lecture', min: 30, ref: { s: 2, a: 100, b: 141 }, text: '', ch: { maman: 'bravo' } }],
@@ -2911,7 +3416,7 @@ async function startDemo() {
   ];
   for (const [by, ago_, x] of P) {
     const at = t - ago_, cheers = {}; for (const [u, k] of Object.entries(x.ch || {})) cheers[u] = { t: k, at: at + H };
-    const comments = {}; (x.cm || []).forEach(([u, tx], i) => comments['c' + i] = { by: u, t: tx, at: at + 2 * H });
+    const comments = {}; (x.cm || []).forEach(([u, tx, re], i) => comments['c' + i] = { by: u, t: tx, at: at + (2 + i / 4) * H, ...(re ? { re } : {}) });
     const checks = Object.fromEntries((x.ck || []).map(u => [u, at + 30 * 60e3]));
     if (x.joker) { await db.collection(`tribes/${tid}/posts`).add({ by, at, kind: 'joker', text: x.joker, cheers: {}, comments: {} }); continue; }
     const { ch, cm, ck, ...rest } = x;
@@ -2929,6 +3434,8 @@ async function startDemo() {
     { by: 'yasmine', pb: 'moi', cid: 'c1', t: 'En arabe, on écrit de droite à gauche.', h: [5, 7], lvl: 2, n: 1, ok: 1, at: t - 54 * H, next: d0 + 5 * DAY },
     { by: 'moi', t: 'En arabe, on écrit de droite à gauche.', h: [5, 7], lvl: 0, n: 0, ok: 0, at: d0 - 2 * DAY, next: d0 - DAY }
   ]) await db.collection(`tribes/${tid}/quiz`).add(q);
+  await db.collection(`tribes/${tid}/notes`).add({ by: 'moi', at: t - 30 * H, title: 'Notes du cours du samedi', cid: 'c2', t: 'L’alphabet arabe compte 28 lettres. Il s’écrit de droite à gauche. La plupart des lettres s’attachent à la lettre suivante.' });
+  await db.collection(`tribes/${tid}/notes`).add({ by: 'ines', at: t - 50 * H, title: 'Mes notes', cid: 'c2', t: 'Revoir la troisième partie avant samedi.' });
   await db.collection(`tribes/${tid}/trophies`).add({ title: 'Les leçons avancent', reward: 'Un livre au choix pour chacun', kind: 'lessons', target: 20, doneAt: d0 - 10 * DAY });
   await db.doc('tribes/' + tid + '/members/yasmine').update({ badgeAt: { al10: t - 54 * H + 60e3 }, bcheers: { al10: { maman: t - 50 * H, ines: t - 40 * H } } });
   await db.doc('tribes/' + tid + '/members/ines').update({ badgeAt: { v100: t - 5 * H + 60e3 } });
