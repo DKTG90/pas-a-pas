@@ -2713,6 +2713,12 @@ function gmPick(i) { if (!GM || GM.lock) return; ({ j: twinTap, p: twinTap, a: s
 /* ---------- nouveautés : un petit message à chacun, dans la cloche ---------- */
 // La plus récente en premier. at : date de mise en ligne ; items : [icône, titre, explication, sujet du guide (sa vidéo), pour les adultes seulement ?]
 const NEWS = [
+  { id: '2027-01-01-portes', at: 1798792201739, t: 'Pas à pas a un nouvel accueil', s: 'des portes à faire coulisser et la fréquence des révisions', items: [
+    ['book', 'Un accueil en portes', 'Fais coulisser Lecture, Mémorisation, Révision, Langue arabe et Cours. Chaque porte montre où tu en es.'],
+    ['star', 'Des signets de couleur', 'Au-dessus des portes, touche un signet pour aller tout de suite à une activité.'],
+    ['spark', 'Une lanterne par jour', 'Dans « Ma semaine », une lanterne s’allume pour chaque jour où tu as fait une séance.'],
+    ['loop', 'La fréquence des révisions', 'Sur la porte Révision, touche « Régler la fréquence ». Si tu ne changes rien, tout reste comme avant.'],
+  ] },
   { id: '2027-01-01-jeux', at: 1798780931885, t: 'Pas à pas a été mise à jour', s: 'sept nouveaux mini-jeux', items: [
     ['alif', 'Trois nouveaux jeux de lettres', 'Les lettres jumelles, l’alphabet dans l’ordre et la lettre qui manque.', 'jeux'],
     ['target', 'Quatre jeux de chiffres arabes', 'La mémoire, les chiffres jumeaux, les chiffres dans l’ordre et le chiffre qui manque.'],
