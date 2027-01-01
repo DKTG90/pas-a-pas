@@ -1,9 +1,9 @@
 /* Pas à pas : ouverture immédiate depuis le téléphone, et appli installable.
    La page et les polices viennent du téléphone ; une nouvelle version se télécharge en arrière-plan. */
-const V = 'pap-2589410699', VER = '2589410699';
+const V = 'pap-4ca0ed33c7', VER = '4ca0ed33c7';
 const OCR = 'pap-ocr-7'; // la lecture de photo : gardée à part, pour ne pas la retélécharger à chaque mise à jour
 const FONT = 'pap-polices-1'; // les polices aussi (changer le numéro si un fichier change)
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "config.js", "sb.js", "vendor/supabase.js"];
+const SHELL = ["univers.json", "./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "config.js", "sb.js", "vendor/supabase.js"];
 const POLICES = ["vendor/fonts/nunito-latin.woff2", "vendor/fonts/montserrat-latin.woff2", "vendor/fonts/montserrat-i-latin.woff2", "vendor/fonts/caveat-latin.woff2", "vendor/fonts/amiri-400-latin.woff2", "vendor/fonts/amiri-700-latin.woff2", "vendor/fonts/amiri-400-arabic.woff2", "vendor/fonts/amiri-700-arabic.woff2", "vendor/fonts/nunito-latin-ext.woff2", "vendor/fonts/montserrat-latin-ext.woff2"];
 const KEEP = [V, OCR, FONT], root = new URL('./', self.location).pathname;
 self.addEventListener('install', e => e.waitUntil((async () => {

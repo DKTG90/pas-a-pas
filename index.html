@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="pap-v" content="2589410699">
+<meta name="pap-v" content="4ca0ed33c7">
 <title>Pas à pas</title>
 <meta name="claude:search" content="Pas à pas est une appli d’entraide familiale pour apprendre l’arabe, la lecture et la mémorisation, et suivre des cours. Parents et enfants publient leurs séances, s’encouragent, se valident et suivent leurs progrès, avec un défi parents contre enfants et un arbre commun qui grandit. Aperçu avec un exemple de famille, aux couleurs vert sarcelle et or.">
 <meta name="description" content="Pas à pas : l’appli d’entraide en famille pour la langue arabe, la lecture et la mémorisation du Coran, et les cours. Chacun avance à son rythme, on s’écoute, on s’encourage, et les enfants peuvent défier les parents.">
@@ -220,6 +220,8 @@ nav.tabs .plus svg{width:30px;height:30px}
 .drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .drop svg{width:34px;height:34px}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop.pick{cursor:default;gap:12px;padding:18px 14px}
+.drop.pick p{margin:0}
 .drop .lnk input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .lnk,.drop .lnk{position:relative;background:none;border:0;padding:6px 6px;color:var(--tom);font-weight:800;font-size:14px;line-height:1.3;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:32px}
 #rec{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;color:#fff}
@@ -734,6 +736,36 @@ textarea[dir=auto]{line-height:1.55}
 .frb{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.frb small{display:block;color:var(--mute)}
 .frl{display:grid;gap:8px;margin-top:12px}.fro{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:8px 14px;border:2px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .fro small{display:block;color:var(--mute);line-height:1.3}.fro svg{width:22px;height:22px;flex:none;visibility:hidden;color:var(--leaf)}.fro[aria-pressed=true]{border-color:var(--leaf)}.fro[aria-pressed=true] svg{visibility:visible}
+
+/* ---------- les univers des mots ---------- */
+.mts{margin-top:14px;display:block}
+.mtu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mtw{position:relative;display:grid;justify-items:start;align-content:start;gap:4px;text-align:left;border:0;border-radius:22px;padding:12px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:inherit;cursor:pointer;transition:transform .14s var(--ease)}
+.mtw:active,.mtc:active{transform:scale(.97)}
+.mtw .mtv{width:100%;height:104px;border-radius:16px;display:grid;place-items:center;margin-bottom:6px;background:light-dark(#e3f1ee,#1c3a36)}
+.mtw.g1 .mtv{background:light-dark(#fdf0dc,#3a2f1a)}.mtw.g2 .mtv{background:light-dark(#ebe7f7,#2a2740)}
+.mtw .mtv svg{width:80px;height:80px}.mtw b{font:700 15px/1.25 Montserrat,sans-serif;text-wrap:balance}.mtw small{color:var(--mute);font-weight:700;font-size:13px}
+.mtw .bar{width:100%;height:7px;margin-top:auto}.mtw em{position:absolute;top:18px;right:18px;font:800 12px Nunito,sans-serif;background:#b3382a;color:#fff;border-radius:99px;padding:3px 9px}
+.mtsc{border-radius:22px;overflow:hidden;box-shadow:var(--sh);margin-top:12px;background:#dfeeea}.mtsc>svg{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none}
+.mtsc .o{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}.mtsc .o:focus-visible>rect:first-child{stroke:#0f3d3a;stroke-width:3}.mtsc .o:active{opacity:.7}
+.mtsc.fini .o{pointer-events:none;opacity:.3}.mtsc .o.ok,.mtsc .o.ko{opacity:1!important}.mtsc .o.ok>rect:first-child{stroke:#1f8a4c;stroke-width:5;fill:#c9f2d6;fill-opacity:.8}.mtsc .o.ko>rect:first-child{stroke:#c8452f;stroke-width:5;fill:#fbd9d2;fill-opacity:.8}
+.mtb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding:14px}.mtb .btn{padding-left:8px;padding-right:8px;font-size:15px}.mtb .btn.grn,.mtb .btn:last-child:nth-child(odd){grid-column:1/-1}
+.mtl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}.mtl span{display:inline-flex;align-items:center;gap:5px}.mtl svg{width:16px;height:16px}.mtl .ok{color:light-dark(#17703d,#74d79d)}.mtl .ko{color:light-dark(#b3382a,#ff9d8c)}.mtl u{width:10px;height:10px;border-radius:50%;background:#8a96a8}
+.mtg{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
+.mtc{position:relative;display:grid;justify-items:center;align-content:start;gap:2px;border:2px solid transparent;border-radius:18px;padding:10px 6px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-width:0}
+.mtc .mta{height:64px;width:100%;display:grid;place-items:center}.mtc .mta svg{width:60px;height:60px}.mtc .ar{font-size:22px;line-height:1.55}.mtc .mta .ar{font-size:27px;line-height:1.5}.mtc .mta .ar.sm{font-size:19px;line-height:1.4}
+.mtc small{color:var(--mute);font-weight:700;font-size:13px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mtc>i{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff}.mtc>i svg{width:14px;height:14px}.mtc.ok>i{background:#1f8a4c}.mtc.ko>i{background:#b3382a}.mtc.vu>i{background:#8a96a8;width:10px;height:10px;top:9px;right:9px}.mtc.ok{border-color:color-mix(in srgb,#1f8a4c 45%,transparent)}
+.mtk,.mtq{display:grid;justify-items:center;text-align:center;gap:4px}.mtk .mtp,.mtq .mtp{width:170px;height:150px;border-radius:24px;background:light-dark(#eef6f4,#16302d);display:grid;place-items:center;margin-bottom:4px}.mtp svg{width:128px;height:128px}
+.ar.xl{font-size:46px;line-height:1.9;margin-bottom:-4px}.ar.xl.sm{font-size:31px}.mtk .fr{font:700 21px/1.3 Montserrat,sans-serif;margin:0}.mtk .pl{display:flex;align-items:center;gap:10px;margin:6px 0 0;background:var(--soft);border-radius:99px;padding:3px 16px}.mtk .pl small{color:var(--mute);font-weight:700}.mtk .pl .ar{font-size:25px;line-height:1.6}
+.mtq p{margin:0;color:var(--mute);font-weight:700}.mtq .fr{font:800 26px/1.25 Montserrat,sans-serif;padding:16px 0}
+.mtd{display:flex;gap:5px;margin-bottom:14px}.mtd i{flex:1;height:7px;border-radius:9px;background:var(--line)}.mtd .f{background:var(--leaf)}.mtd .c{background:#e9a53a}
+.mto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.mto button,.mt2 button{border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);min-height:74px;padding:6px 8px;font:700 16px/1.25 Nunito,sans-serif;overflow-wrap:anywhere}
+.mto .ar,.mt2 .ar{font-size:28px;line-height:1.5}.mto button.ok,.mt2 button.ok{border-color:#1f8a4c;background:color-mix(in srgb,#1f8a4c 18%,var(--card))}.mto button.ko,.mt2 button.ko{border-color:#c8452f;background:color-mix(in srgb,#c8452f 16%,var(--card))}.mto .no{opacity:.45}
+.mtr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;border-radius:18px;padding:12px 14px;background:color-mix(in srgb,#1f8a4c 14%,var(--card))}.mtr.ko{background:color-mix(in srgb,#c8452f 13%,var(--card))}.mtr p{margin:0}.mtr .ar{font-size:24px;line-height:1.4}.mtr .btn{flex:none}
+.mt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.mt2>div{display:grid;gap:8px;grid-auto-rows:1fr}.mt2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px}.mt2 button svg{width:42px;height:42px;flex:none}.mt2 button[aria-pressed=true]{border-color:#e08a2a;background:color-mix(in srgb,#e08a2a 18%,var(--card))}.mt2 button.ok{opacity:.55}
+.mte{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mte li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:6px 14px;min-height:50px}.mte svg{width:34px;height:34px;flex:none}.mte span:not(.ar){flex:1;font-weight:700}.mte .ar{font-size:24px;line-height:1.5}
+@media(min-width:620px){.mtu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -1446,7 +1478,7 @@ function portesHtml() {
   return `<section class="portail">${PMOTIF}<h1>Que veux-tu apprendre aujourd’hui ?</h1>
   <div class="signets" role="group" aria-label="Aller à une activité">${ACTS.map((a, i) => `<button data-act="pgo" data-i="${i}" style="background:${PAR[a[0]][2]}" aria-label="${a[1]}" aria-pressed="${i === PT.i}">${I[a[2]]}</button>`).join('')}</div>
   <div class="portes" id="portes" tabindex="0" role="group" aria-label="Les activités, à faire coulisser">${ACTS.map((a, i) => { const [d, ar, col] = PAR[a[0]], [txt, pc, btn, cid] = porteInfo(a[0]); return `<article class="porte ${i === PT.i ? 'ici' : ''}" data-i="${i}">${PARC(col)}<div class="pd"><svg class="pill2" viewBox="0 0 128 104" aria-hidden="true">${PILL[d]}</svg><span class="ar" lang="ar" dir="rtl">${ar}</span><h2>${a[1]}</h2><p dir="auto">${esc(txt)}</p>${pc == null ? '' : `<div class="pjauge"><i style="width:${Math.max(0, Math.min(100, pc)).toFixed(0)}%"></i></div>`}
-   <button class="btn pbtn" data-act="compose" data-a="${a[0]}" ${cid ? `data-c="${esc(cid)}"` : ''}>${btn}</button>${a[0] === 'revision' ? '<button class="pfr" data-act="frsheet">Régler la fréquence</button>' : ''}</div></article>`; }).join('')}</div></section>`;
+   <button class="btn pbtn" data-act="compose" data-a="${a[0]}" ${cid ? `data-c="${esc(cid)}"` : ''}>${btn}</button>${a[0] === 'revision' ? '<button class="pfr" data-act="frsheet">Régler la fréquence</button>' : a[0] === 'arabe' ? '<button class="pfr" data-act="mtopen">Les univers des mots</button>' : ''}</div></article>`; }).join('')}</div></section>`;
 }
 const ptX = (P, i) => { const e = P.children[i]; return e.offsetLeft - (P.clientWidth - e.offsetWidth) / 2; };
 function ptMark(P, i) { PT.i = i; [...P.children].forEach((e, k) => e.classList.toggle('ici', k === i)); document.querySelectorAll('.signets button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
@@ -1510,7 +1542,7 @@ function renderView() {
   $('#bell').classList.toggle('hidden', !member); $('#help').classList.toggle('hidden', !member);
   $('#tsw').classList.toggle('hidden', !S.prefs || !(S.prefs.tribes || []).length);
   $('#tswn').textContent = S.tribe?.name || 'Mes cercles';
-  document.querySelectorAll('nav.tabs [data-tab]').forEach(b => b.toggleAttribute('aria-current', false) || ((b.dataset.tab === S.tab || (S.tab === 'defis' && b.dataset.tab === 'home')) && b.setAttribute('aria-current', 'page')));
+  document.querySelectorAll('nav.tabs [data-tab]').forEach(b => b.toggleAttribute('aria-current', false) || ((b.dataset.tab === S.tab || (['defis', 'mots'].includes(S.tab) && b.dataset.tab === 'home')) && b.setAttribute('aria-current', 'page')));
   if (S.noHost && !S.demo) { view.innerHTML = welcome('nohost'); autoIntro(); return; }
   if (S.loading) { view.innerHTML = `<div class="empty"><p class="mute">Chargement de ton cercle…</p>${S.stale ? '<p class="note">La connexion est lente : les données ne sont pas encore arrivées.</p>' : ''}</div>`; return; }
   if (!inTribe) { view.innerHTML = welcome(S.tid ? 'gone' : 'start'); autoIntro(); return; }
@@ -1521,7 +1553,7 @@ function renderView() {
   $('#bell').setAttribute('aria-label', bc ? `Notifications : ${bc} nouvelle${bc > 1 ? 's' : ''}` : 'Notifications');
   const newCount = S.posts.filter(p => p.by !== S.uid && p.pb !== S.uid && p.at > lastSeen()).length;
   const nb = $('#nb'); nb.textContent = newCount; nb.classList.toggle('hidden', !newCount || S.tab === 'feed');
-  view.innerHTML = ({ home, feed, suivi, cercle, defis }[S.tab] || home)(C);
+  view.innerHTML = ({ home, feed, suivi, cercle, defis, mots }[S.tab] || home)(C);
   apSync(); ptSync();
   if (S.tab !== renderView.lt) { renderView.lt = S.tab; view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); clearTimeout(renderView.et); renderView.et = setTimeout(() => view.classList.remove('enter'), 600); }
 }
@@ -1780,6 +1812,7 @@ function suivi(C) {
    ${rdv >= NV ? `<p class="coach pop" style="margin-top:12px">Lecture complète terminée : bravo${u === S.uid ? '' : ' ' + esc(nm(u))} !</p>${act ? '<button class="btn sm pri" style="margin-top:10px" data-act="rdnew" data-u="' + esc(u) + '">Commencer une nouvelle lecture</button>' : ''}` : `<p class="small mute" style="margin-top:6px">Chaque séance de lecture fait avancer la barre.</p>`}</div></section>
   ${!exOn(u) ? '' : `<section class="sec"><h2>Alphabet arabe <small>${L.size} / 28</small></h2><div class="card"><div class="alpha">${LETTERS.map((x, i) => `<button class="lt ${L.has(i) ? 'on' : ''}" data-act="letter" data-u="${esc(u)}" data-i="${i}" aria-pressed="${L.has(i)}" aria-label="${esc(x[1])}" ${act ? '' : 'disabled'}><span class="ar">${x[0]}</span><small>${esc(x[1])}</small></button>`).join('')}</div>
    <p class="small mute" style="margin-top:10px">${act ? 'Touche une lettre quand elle est apprise.' : 'Les lettres apprises sont en couleur.'}</p></div></section>`}
+  ${mtSuivi(u)}
   <section class="sec"><h2><span class="ht">Livres et cours ${hq('cours', 'Les cours et les livres')}</span><small>${CS.length}</small></h2><div class="card slist">${CS.length ? crsSorted(u).map(x => crsRow(u, x, act)).join('') : '<p class="mute" style="padding:8px">Aucun livre ni cours pour l’instant. Ajoutez ceux que vous étudiez : chacun y notera sa page ou ses cours.</p>'}</div>
    <div class="row wrap" style="margin-top:10px">${CS.length ? `<button class="btn line" data-act="lib">${I.book}La bibliothèque du cercle</button>` : ''}${!isKid(S.uid) ? `<button class="btn grn" data-act="course">${I.plus}Ajouter</button>` : ''}</div></section>
   ${notesSec(u, act)}
@@ -2149,7 +2182,7 @@ function markSeen() {
 
 /* ---------- fenêtres ---------- */
 function sheet(title, body) { const fresh = !$('#sheet').firstElementChild; $('#sheet').innerHTML = `<div class="sheet${fresh ? ' in' : ''}" data-act="closebg"><div role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sh"><h2>${esc(title)}</h2><button class="x" data-act="close" aria-label="Fermer">${I.x}</button></div>${body}</div></div>`; const f = $('#sheet input:not([type=file]),#sheet select,#sheet textarea'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); }
-function closeSheet() { if (NT?.busy) { NT.run++; } clearTimeout(GM?.to); GM = null; if (RC.on && !RC.tg.startsWith('c:')) recKill(); $('#sheet').innerHTML = ''; clearMedia(); D = draft(); if (pending) render(); }
+function closeSheet() { if (NT?.busy) { NT.run++; } clearTimeout(GM?.to); GM = null; clearTimeout(MQ?.to); MQ = null; if (RC.on && !RC.tg.startsWith('c:')) recKill(); $('#sheet').innerHTML = ''; clearMedia(); D = draft(); if (pending || S.tab === 'mots') render(); }
 function ask(title, text, ok, fn) { sheet(title, `<p>${esc(text)}</p><div class="duo" style="margin-top:16px"><button class="btn line" data-act="close">Annuler</button><button class="btn pri" id="ask-ok">${esc(ok)}</button></div>`); $('#ask-ok').onclick = () => { closeSheet(); fn(); }; }
 const colorPick = sel => `<div class="chips">${MCOL.map((c, i) => `<button type="button" class="chip" data-act="scol" data-c="${c}" aria-pressed="${sel === c}" aria-label="Couleur ${i + 1}" style="width:44px;padding:0;justify-content:center;background:${c};border-color:${sel === c ? 'var(--ink)' : c}"></button>`).join('')}</div>`;
 const AGE = 'J’ai 15 ans ou plus (ou un parent est d’accord) et je respecte la charte : on encourage, on ne se moque jamais.';
@@ -2745,6 +2778,182 @@ function trouTap(i) {
 const gmStart = { m: () => memNew(), n: () => memNew(), o: () => ordNew(), j: twinNew, p: twinNew, a: sufNew, q: sufNew, t: trouNew, r: trouNew };
 function gmPick(i) { if (!GM || GM.lock) return; ({ j: twinTap, p: twinTap, a: sufTap, q: sufTap, t: trouTap, r: trouTap })[GM.k]?.(i); }
 
+/* ---------- les univers des mots : tout le vocabulaire des feuilles, un monde par thème ---------- */
+// Les mots, les dessins et les décors sont dans univers.json (fabriqué par contenu/langue-arabe/univers.py), chargé seulement quand on en a besoin.
+// Les progrès : members/<u>.mt = { numéro du mot : niveau × 100000 + jour }. Niveau 9 = découvert, 0 = oublié, 1 à 5 = connu.
+const MT = { d: null, p: null, w: '', u: '', q: '', err: false }, MTI = [0, 1, 3, 7, 14, 30];
+let MQ = null; // l'exercice en cours
+const mtToday = () => Math.round((dayStart(now()) + 12 * 36e5) / DAY);
+const mtkey = u => 'pap-mt-' + S.tid + '-' + u, mtWait = u => S.demo ? {} : LS.get(mtkey(u), {});
+const mtRec = u => ({ ...(S.members[u]?.mt || {}), ...mtWait(u) });
+const mtK = v => v == null ? -1 : Math.floor(v / 1e5);
+const mtKnown = v => { const k = mtK(v); return k >= 1 && k <= 5; };
+const mtDue = v => { const k = mtK(v); return k === 0 || (k >= 1 && k <= 5 && v % 1e5 + MTI[k] <= mtToday()); };
+function mtLoad() {
+  if (MT.d) return Promise.resolve(MT.d);
+  return MT.p ||= fetch('univers.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { d.by = Object.fromEntries(d.mots.map(m => [m[0], m])); d.th = {}; d.mots.forEach(m => (d.th[m[1]] ||= []).push(m)); MT.err = false; return MT.d = d; }).catch(e => { MT.p = null; MT.err = true; throw e; });
+}
+const mtArt = (i, cls = '') => i < 0 ? '' : `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true">${MT.d.img[i]}</svg>`;
+const mtAr = (t, cls = '') => `<span class="ar ${cls}" lang="ar" dir="rtl">${esc(t)}</span>`;
+const mtWho = () => S.members[MT.u] && canAct(MT.u) ? MT.u : S.uid;
+const mtCount = (u, L) => { const r = mtRec(u); return { n: L.filter(m => mtKnown(r[m[0]])).length, vu: L.filter(m => r[m[0]] != null).length, due: L.filter(m => r[m[0]] != null && mtDue(r[m[0]])) }; };
+// un essai : les progrès restent sur le téléphone tant qu'ils ne sont pas enregistrés (pas de réseau, appli fermée…)
+function mtSet(u, id, v) { if (!canAct(u)) return; if (S.demo) { tref(null, 'members', u).update({ mt: { [id]: v } }).catch(() => {}); return; } LS.set(mtkey(u), { ...mtWait(u), [id]: v }); clearTimeout(mtSet.t); mtSet.t = setTimeout(mtPush, 1500); }
+async function mtPush() {
+  if (S.demo || !S.tid) return; if (mtPush.on) { mtPush.more = true; return; } mtPush.on = true; mtPush.more = false; let ko = false;
+  try { for (const u of [S.uid, ...myKids()]) { const k = mtkey(u), w = LS.get(k, {}); if (!Object.keys(w).length) continue; await tref(null, 'members', u).update({ mt: w }); const c = LS.get(k, {}); for (const i in w) if (c[i] === w[i]) delete c[i]; LS.set(k, c); } mtPush.n = 0; } catch (e) { ko = true; console.warn(e); } finally { mtPush.on = false; }
+  // pas de réseau : on réessaie, de moins en moins souvent
+  if (ko || mtPush.more) { mtPush.n = (mtPush.n || 0) + 1; clearTimeout(mtPush.t); if (mtPush.n < 12) mtPush.t = setTimeout(mtPush, mtPush.more ? 800 : Math.min(120, 5 * mtPush.n) * 1000); }
+}
+function mtSeen(u, id) { if (mtRec(u)[id] == null) mtSet(u, id, 9e5 + mtToday()); }
+function mtMark(u, id, ok) {
+  const v = mtRec(u)[id], k = mtK(v), t = mtToday();
+  if (!ok) return mtSet(u, id, t);
+  if (k < 1 || k === 9) mtSet(u, id, 1e5 + t); else if (mtDue(v)) mtSet(u, id, Math.min(5, k + 1) * 1e5 + t);
+}
+addEventListener('online', () => { mtPush.n = 0; setTimeout(mtPush, 1500); });
+setTimeout(mtPush, 8000); // ce qui n'avait pas pu partir la dernière fois
+
+/* ---------- les pages ---------- */
+function mtOpen(u, w) { MT.u = u || ''; MT.w = w || ''; MT.q = ''; S.tab = 'mots'; closeSheet(); render(); window.scrollTo(0, 0); mtPush(); if (!MT.d) mtLoad().catch(() => {}).then(() => S.tab === 'mots' && render()); }
+const mtWhoBar = u => { const L = [S.uid, ...myKids()]; return L.length < 2 ? '' : `<div class="filters who">${L.map(x => `<button class="chip" data-act="mtwho" data-u="${esc(x)}" aria-pressed="${x === u}">${av(x, 'tiny')}${esc(x === S.uid ? 'Moi' : nm(x))}</button>`).join('')}</div>`; };
+const mtPlain = t => t.normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').replace(/œ/gi, 'oe').replace(/ٱ/g, 'ا').toLowerCase();
+function mtCell(m, r) { const v = r[m[0]], st = v == null ? '' : mtKnown(v) ? 'ok' : mtK(v) === 0 ? 'ko' : 'vu'; return `<button class="mtc ${st}" data-act="mtcard" data-i="${m[0]}"><span class="mta">${m[6] >= 0 ? mtArt(m[6]) : mtAr(m[2], m[2].length > 14 ? 'sm' : '')}</span>${m[6] >= 0 ? mtAr(m[2]) : ''}<small>${esc(m[4])}</small>${st ? `<i>${st === 'ok' ? I.check : st === 'ko' ? I.loop : ''}<span class="vh">${{ ok: 'connu', ko: 'à revoir', vu: 'découvert' }[st]}</span></i>` : ''}</button>`; }
+function mtFound() {
+  const q = mtPlain(MT.q.trim()); if (q.length < 2) return ''; const r = mtRec(mtWho()), L = MT.d.mots.filter(m => mtPlain(m[4]).includes(q) || mtPlain(m[2] + ' ' + m[3]).includes(q));
+  return `<section class="sec"><h2>${L.length ? pl(L.length, 'mot trouvé', 'mots trouvés') : 'Aucun mot trouvé'}</h2><div class="mtg">${L.slice(0, 60).map(m => mtCell(m, r)).join('')}</div></section>`;
+}
+function mots() {
+  const back = (l, a) => `<section class="sec"><button class="lnk" style="padding-left:0" data-act="${a}" data-t="home">‹ ${l}</button></section>`;
+  if (!MT.d) return back('Accueil', 'tab') + `<div class="empty"><p class="mute">${MT.err ? 'Les univers n’ont pas pu se charger. Vérifie ta connexion.' : 'Ouverture des univers…'}</p>${MT.err ? '<button class="btn pri" data-act="mtopen">Réessayer</button>' : ''}</div>`;
+  const D = MT.d, u = mtWho(), r = mtRec(u);
+  if (!D.themes[MT.w]) {
+    const all = mtCount(u, D.mots);
+    return back('Accueil', 'tab') + `<section class="sec"><h2>Les univers des mots</h2>${mtWhoBar(u)}<div class="card"><div class="row" style="justify-content:space-between"><b>${pl(all.n, 'mot connu', 'mots connus')}</b><span class="small mute">sur ${D.mots.length}</span></div><div class="bar" style="margin-top:6px"><i style="width:${all.n / D.mots.length * 100}%"></i></div>
+    ${all.due.length ? `<button class="btn pri" style="width:100%;margin-top:14px" data-act="mtrev">${I.loop}Réviser ${pl(Math.min(all.due.length, 10), 'mot')}</button>${all.due.length > 10 ? `<p class="small mute" style="margin-top:6px">${all.due.length} mots à revoir en tout, par petites séries.</p>` : ''}` : `<p class="small mute" style="margin-top:10px">${all.vu ? 'Rien à revoir pour l’instant. Choisis un univers pour apprendre d’autres mots.' : 'Choisis un univers, découvre ses mots, puis entraîne-toi.'}</p>`}</div>
+    <label class="f mts"><span class="vh">Chercher un mot</span><input type="search" id="mt-q" placeholder="Chercher un mot, en français ou en arabe" value="${esc(MT.q)}" autocomplete="off"></label></section><div id="mt-f">${mtFound()}</div>
+    ${D.groupes.map(([t, L], g) => `<section class="sec"><h2>${esc(t)}</h2><div class="mtu">${L.map(c => { const W = D.th[c], x = mtCount(u, W); return `<button class="mtw g${g}" data-act="mtworld" data-w="${c}"><span class="mtv">${mtArt(D.couv[c])}</span><b>${esc(D.themes[c])}</b><small>${x.n ? `${x.n} sur ${W.length} connus` : pl(W.length, 'mot')}</small><span class="bar"><i style="width:${x.n / W.length * 100}%"></i></span>${x.due.length ? `<em>${x.due.length} à revoir</em>` : ''}</button>`; }).join('')}</div></section>`).join('')}<div style="height:8px"></div>`;
+  }
+  const w = MT.w, W = D.th[w], x = mtCount(u, W), neuf = W.length - x.vu, sc = D.sc[w];
+  return back('Tous les univers', 'mtback') + `<section class="sec"><h2>${esc(D.themes[w])} <small>${x.n} / ${W.length}</small></h2>${mtWhoBar(u)}
+  ${sc ? `<div class="mtsc">${mtScene(w, r)}</div><p class="small mute" style="margin-top:8px">Touche les objets pour découvrir leur nom en arabe.</p>` : ''}
+  <div class="card mtb"><button class="btn ${neuf ? 'pri' : 'line'}" data-act="mtlearn">${I.book}${neuf ? 'Je découvre' : 'Revoir les cartes'}</button><button class="btn ${neuf ? 'line' : 'pri'}" data-act="mtquiz">${I.target}Je m’entraîne</button><button class="btn line" data-act="mtpair">${I.link}Les paires</button>${sc ? `<button class="btn line" data-act="mtfind">${I.spark}Trouve l’objet</button>` : ''}${x.due.length ? `<button class="btn grn" data-act="mtrev" data-w="${w}">${I.loop}Réviser ${pl(Math.min(10, x.due.length), 'mot')}</button>` : ''}</div></section>
+  <section class="sec"><h2>Tous les mots <small>${W.length}</small></h2><p class="small mute mtl"><span class="ok">${I.check}connu</span><span class="ko">${I.loop}à revoir</span><span class="vu"><u></u>découvert</span></p><div class="mtg">${W.map(m => mtCell(m, r)).join('')}</div></section><div style="height:8px"></div>`;
+}
+// un décor : chaque objet est un bouton
+function mtScene(w, r, act = 'mtcard') {
+  const [h, fond, O] = MT.d.sc[w];
+  return `<svg viewBox="0 0 360 ${h}" role="group" aria-label="${act === 'mtcard' ? esc(MT.d.themes[w]) : 'Le décor'}">${fond}${O.map(([id, x, y, l, k, raw], n) => { const m = MT.d.by[id], v = r?.[id]; return `<g class="o" tabindex="0" role="button" data-act="${act}" data-i="${id}" aria-label="${act === 'mtcard' ? esc(m[4]) : 'Objet ' + (n + 1)}"><rect x="${x}" y="${y}" width="${l}" height="${k}" rx="8" fill="#fff" fill-opacity="0"/>${raw || `<svg x="${x}" y="${y}" width="${l}" height="${k}" viewBox="0 0 32 32">${MT.d.img[m[6]]}</svg>`}${v != null ? `<g transform="translate(${x + l - 9} ${y + 9})"><circle r="8" fill="${mtKnown(v) ? '#1f8a4c' : mtK(v) === 0 ? '#c8452f' : '#8a96a8'}" stroke="#fff" stroke-width="2"/>${mtKnown(v) ? '<path d="m-4 0 3 3 5-6" stroke="#fff" stroke-width="2.200" fill="none"/>' : ''}</g>` : ''}</g>`; }).join('')}</svg>`;
+}
+const mtFormL = m => m[1] === 'VE' ? 'Au présent' : m[3].includes('،') ? 'Pluriels' : 'Pluriel';
+const mtFace = m => `<div class="mtk">${m[6] >= 0 ? `<div class="mtp">${mtArt(m[6])}</div>` : ''}${mtAr(m[2], 'xl' + (m[2].length > 16 ? ' sm' : ''))}<p class="fr">${esc(m[4])}</p>${m[3] ? `<p class="pl"><small>${mtFormL(m)}</small>${mtAr(m[3])}</p>` : ''}${m[5] ? `<p class="small mute">${esc(m[5])}</p>` : ''}</div>`;
+function mtCard(id) { const m = MT.d?.by[id]; if (!m) return; const u = mtWho(); mtSeen(u, id); buzz(8); sheet(MT.d.themes[m[1]], mtFace(m) + '<button class="btn pri" style="width:100%;margin-top:14px" data-act="close">Fermer</button>'); mtDraw(); }
+// la page derrière se met à jour tout de suite
+function mtDraw() { if (S.tab === 'mots') render(); }
+
+/* ---------- je découvre : huit cartes à la fois ---------- */
+function mtLearn() {
+  const u = mtWho(), r = mtRec(u), W = MT.d.th[MT.w]; if (!W) return; const N = W.filter(m => r[m[0]] == null), K = W.filter(m => r[m[0]] != null && !mtKnown(r[m[0]]));
+  MQ = { t: 'learn', u, w: MT.w, L: (N.length ? N : K.length ? K : shuf(W)).slice(0, 8), i: 0 }; mtLearnDraw();
+}
+function mtLearnDraw() {
+  const q = MQ, m = q.L[q.i]; mtSeen(q.u, m[0]);
+  sheet('Je découvre', `<div id="mq">${mtDots(q.L.length, q.i)}${mtFace(m)}<div class="duo" style="margin-top:14px"><button class="btn line" data-act="mtprev" ${q.i ? '' : 'disabled'}>Avant</button>${q.i < q.L.length - 1 ? '<button class="btn pri" data-act="mtnext">Suivant</button>' : '<button class="btn grn" data-act="mtsame">M’entraîner sur ces mots</button>'}</div></div>`);
+}
+const mtDots = (n, i) => `<div class="mtd" role="img" aria-label="${i + 1} sur ${n}">${Array.from({ length: n }, (_, k) => `<i class="${k < i ? 'f' : k === i ? 'c' : ''}"></i>`).join('')}</div>`;
+
+/* ---------- je m'entraîne ---------- */
+// deux mots de même sens ou de même image ne sont jamais proposés ensemble
+const mtSens = m => mtPlain(m[4]).replace(/^\(/, '').split(/[,;(:…)?]/)[0].trim();
+const mtIn = (a, b) => (' ' + mtPlain(b[4]).replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + mtSens(a).replace(/[^a-z0-9]+/g, ' ').trim() + ' ');
+const mtDiff = (a, b) => a[0] !== b[0] && mtSens(a) !== mtSens(b) && !mtIn(a, b) && !mtIn(b, a) && (a[6] < 0 || a[6] !== b[6]) && mtPlain(a[2]) !== mtPlain(b[2]);
+function mtPick(u, w, n) { const r = mtRec(u), W = MT.d.th[w], g = m => { const v = r[m[0]]; return v == null ? 2 : mtDue(v) || !mtKnown(v) ? 0 : 1; }; const L = shuf(W).sort((a, b) => g(a) - g(b)); const S0 = L.filter(m => g(m) < 2); return shuf((S0.length >= 4 ? S0 : L).slice(0, n)); }
+function mtQuiz(L, w) {
+  const u = mtWho(); L = L || mtPick(u, MT.w, 10); if (!L.length) return;
+  MQ = { t: 'quiz', u, w: w === undefined ? MT.w : w, i: 0, bad: [], n: 0, Q: L.map((m, i) => mtQ(m, i)) }; mtQDraw();
+}
+function mtQ(m, i) {
+  const k = m[6] >= 0 && !m[7] && i % 3 === 0 ? 'img' : i % 2 ? 'ar' : 'fr', C = [m];
+  for (const x of shuf(MT.d.th[m[1]])) { if (C.length > 3) break; if (C.every(c => mtDiff(c, x))) C.push(x); }
+  return { m, k, C: shuf(C) };
+}
+function mtQDraw(pick) {
+  const q = MQ, { m, k, C } = q.Q[q.i], done = pick !== undefined, ok = pick === m[0];
+  sheet('Je m’entraîne', `<div id="mq">${mtDots(q.Q.length, q.i)}<div class="mtq">${k === 'img' ? `<p>Comment dit-on en arabe ?</p><div class="mtp">${mtArt(m[6])}</div>` : k === 'ar' ? `<p>Que veut dire ce mot ?</p>${mtAr(m[2], 'xl' + (m[2].length > 16 ? ' sm' : ''))}` : `<p>Comment dit-on en arabe ?</p><b class="fr">${esc(m[4])}</b>`}</div>
+  <div class="mto ${k === 'ar' ? 'fr' : ''}">${C.map(c => `<button data-act="mtans" data-i="${c[0]}" ${done ? 'disabled' : ''} class="${done ? c[0] === m[0] ? 'ok' : c[0] === pick ? 'ko' : 'no' : ''}">${k === 'ar' ? esc(c[4]) : mtAr(c[2])}</button>`).join('')}</div>
+  ${done ? `<div class="mtr ${ok ? 'ok' : 'ko'}" role="status"><p><b>${ok ? 'Bravo !' : 'C’était :'}</b> ${mtAr(m[2])} ${esc(m[4])}</p><button class="btn ${ok ? 'grn' : 'pri'}" data-act="mtnextq">Continuer</button></div>` : ''}</div>`);
+}
+function mtAns(id) { const q = MQ; if (q?.t !== 'quiz' || q.lock) return; q.lock = true; const m = q.Q[q.i].m, ok = id === m[0]; mtMark(q.u, m[0], ok); if (ok) q.n++; else q.bad.push(m); buzz(ok ? 14 : 30); mtQDraw(id); }
+function mtNextQ() { const q = MQ; if (!q?.lock) return; q.lock = false; if (++q.i < q.Q.length) mtQDraw(); else mtEnd(q.n, q.Q.length); }
+function mtEnd(n, tot) {
+  const q = MQ, B = [...new Set(q.bad)]; q.t = 'end'; buzz(40); const s = n >= tot ? 3 : n >= tot * .6 ? 2 : 1;
+  sheet('Bravo !', `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= s ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${n} sur ${tot}</p><p>${B.length ? 'Ces mots reviendront dans tes révisions :' : '<b>Sans faute, magnifique !</b>'}</p></div>
+  ${B.length ? `<ul class="mte">${B.map(m => `<li>${mtArt(m[6])}<span>${esc(m[4])}</span>${mtAr(m[2])}</li>`).join('')}</ul>` : ''}
+  <div class="duo" style="margin-top:14px"><button class="btn line" data-act="close">Terminer</button><button class="btn pri" data-act="mtagain">${I.loop}Encore</button></div><button class="btn line" style="width:100%;margin-top:10px" data-act="mtpost">${I.plus}Publier une séance de langue arabe</button>`);
+}
+/* ---------- les paires ---------- */
+function mtPair() {
+  const u = mtWho(), L = []; for (const m of mtPick(u, MT.w, 40)) { if (L.length > 4) break; if (L.every(x => mtDiff(x, m))) L.push(m); }
+  MQ = { t: 'pair', u, w: MT.w, L, A: shuf(L), B: shuf(L), ok: new Set(), miss: new Set(), bad: [], a: 0, b: 0 }; mtPairDraw();
+}
+function mtPairDraw(ko) {
+  const q = MQ, im = m => m[6] >= 0 && !m[7], b = (m, s) => `<button data-act="mttap" data-s="${s}" data-i="${m[0]}" aria-pressed="${q[s] === m[0]}" class="${q.ok.has(m[0]) ? 'ok' : ko && ko.includes(s + m[0]) ? 'ko' : ''}" ${q.ok.has(m[0]) ? 'disabled' : ''}>${s === 'a' ? mtAr(m[2]) : (im(m) ? mtArt(m[6]) : '') + `<span>${esc(m[4])}</span>`}</button>`;
+  sheet('Les paires', `<div id="mq"><p class="mute" style="text-align:center">Touche un mot arabe, puis ce qu’il veut dire.</p><div class="mt2"><div>${q.B.map(m => b(m, 'b')).join('')}</div><div>${q.A.map(m => b(m, 'a')).join('')}</div></div></div>`);
+}
+function mtTap(s, id) {
+  const q = MQ; if (q?.t !== 'pair' || q.ok.has(id)) return; q[s] = q[s] === id ? 0 : id; buzz(8); if (!q.a || !q.b) return mtPairDraw();
+  const { a, b } = q; q.a = q.b = 0;
+  if (a === b) { q.ok.add(a); if (!q.miss.has(a)) mtMark(q.u, a, true); buzz(18); mtPairDraw(); if (q.ok.size === q.L.length) { q.bad = q.L.filter(m => q.miss.has(m[0])); q.to = setTimeout(() => { if (MQ === q && $('#mq')) mtEnd(q.L.length - q.bad.length, q.L.length); }, 700); } }
+  else { if (!q.miss.has(a)) { q.miss.add(a); mtMark(q.u, a, false); } buzz(30); mtPairDraw(['a' + a, 'b' + b]); }
+}
+/* ---------- trouve l'objet dans le décor ---------- */
+function mtFind() { const sc = MT.d.sc[MT.w]; if (!sc) return; MQ = { t: 'find', u: mtWho(), w: MT.w, L: shuf(sc[2].map(o => MT.d.by[o[0]])).slice(0, 8), i: 0, n: 0, bad: [] }; mtFindDraw(); }
+function mtFindDraw(pick) {
+  const q = MQ, m = q.L[q.i], done = pick !== undefined, ok = pick === m[0];
+  sheet('Trouve l’objet', `<div id="mq">${mtDots(q.L.length, q.i)}<div class="mtq"><p>Touche dans le décor :</p>${mtAr(m[2], 'xl')}</div><div class="mtsc ${done ? 'fini' : ''}">${mtScene(q.w, null, 'mtobj')}</div>${done ? `<div class="mtr ${ok ? 'ok' : 'ko'}" role="status"><p><b>${ok ? 'Bravo !' : 'C’était :'}</b> ${mtAr(m[2])} ${esc(m[4])}</p><button class="btn ${ok ? 'grn' : 'pri'}" data-act="mtnextf">Continuer</button></div>` : ''}</div>`);
+  if (done) { const g = i => $('#mq').querySelector(`.o[data-i="${i}"]`); g(m[0])?.classList.add('ok'); if (!ok) g(pick)?.classList.add('ko'); }
+}
+function mtObj(id) { const q = MQ; if (q?.t !== 'find' || q.lock) return; q.lock = true; const m = q.L[q.i], ok = id === m[0]; mtMark(q.u, m[0], ok); if (ok) q.n++; else q.bad.push(m); buzz(ok ? 14 : 30); mtFindDraw(id); }
+
+/* ---------- révision, et branchements ---------- */
+function mtReview(w) { const u = mtWho(), L = shuf(mtCount(u, w ? MT.d.th[w] : MT.d.mots).due).slice(0, 10); if (L.length) mtQuiz(L, w || ''); else toast('Rien à revoir pour l’instant.'); }
+function mtAgain() { const q = MQ; if (!q) return; const w = q.w; if (!w) { closeSheet(); return mtCount(mtWho(), MT.d.mots).due.length ? mtReview('') : toast('Tout est revu, bravo !'); } q.L && q.ok ? mtPair() : q.L ? mtFind() : mtQuiz(); }
+function mtPost() { const u = mtWho(), w = MQ?.w || MT.w, t = 'Vocabulaire' + (MT.d.themes[w] ? ' : ' + MT.d.themes[w] : ''); closeSheet(); compose('arabe', u); const i = $('#f-topic'); if (i) { i.value = t; } }
+// la carte dans le Suivi : les mots connus de la personne affichée
+function mtSuivi(u) {
+  if (!exOn(u) && u !== S.uid) return ''; const r = mtRec(u), n = Object.values(r).filter(mtKnown).length, d = Object.values(r).filter(mtDue).length, act = canAct(u); if (!act && !n) return '';
+  return `<section class="sec"><h2>Les mots d’arabe <small>${pl(n, 'connu')}</small></h2><div class="card row mts2"><span class="mic">${I.alif}</span><div class="grow"><h3>Les univers des mots</h3><p class="small mute">${d && act ? pl(d, 'mot') + ' à revoir aujourd’hui' : 'La maison, la cuisine, l’école, les animaux…'}</p></div>${act ? `<button class="btn sm pri" data-act="mtopen" data-u="${esc(u)}">Ouvrir</button>` : ''}</div></section>`;
+}
+function motAct(a, t) {
+  if (!a.startsWith('mt')) return false; const i = +t.dataset.i;
+  if (a === 'mtopen') { mtOpen(t.dataset.u); return true; }
+  if (!MT.d) return true;
+  switch (a) {
+    case 'mtback': { const e = MT.w; MT.w = ''; render(); window.scrollTo(0, 0); document.querySelector(`.mtw[data-w="${e}"]`)?.scrollIntoView({ block: 'center' }); break; }
+    case 'mtwho': MT.u = t.dataset.u; render(); break;
+    case 'mtworld': MT.w = t.dataset.w; render(); window.scrollTo(0, 0); break;
+    case 'mtcard': mtCard(i); break;
+    case 'mtlearn': mtLearn(); break;
+    case 'mtprev': if (MQ?.i) { MQ.i--; mtLearnDraw(); } break;
+    case 'mtnext': if (MQ?.t === 'learn' && MQ.i < MQ.L.length - 1) { MQ.i++; mtLearnDraw(); } break;
+    case 'mtsame': mtQuiz(shuf(MQ.L)); break;
+    case 'mtquiz': mtQuiz(); break;
+    case 'mtans': mtAns(i); break;
+    case 'mtnextq': mtNextQ(); break;
+    case 'mtpair': mtPair(); break;
+    case 'mttap': mtTap(t.dataset.s, i); break;
+    case 'mtfind': mtFind(); break;
+    case 'mtobj': mtObj(i); break;
+    case 'mtnextf': { const q = MQ; if (!q?.lock) break; q.lock = false; if (++q.i < q.L.length) mtFindDraw(); else mtEnd(q.n, q.L.length); break; }
+    case 'mtrev': mtReview(t.dataset.w); break;
+    case 'mtagain': mtAgain(); break;
+    case 'mtpost': mtPost(); break;
+  }
+  return true;
+}
+document.addEventListener('input', e => { if (e.target?.id === 'mt-q') { MT.q = e.target.value; $('#mt-f').innerHTML = mtFound(); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('.mtsc .o')) { e.preventDefault(); e.target.closest('.o').dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+
 /* ---------- nouveautés : un petit message à chacun, dans la cloche ---------- */
 // La plus récente en premier. at : date de mise en ligne ; items : [icône, titre, explication, sujet du guide (sa vidéo), pour les adultes seulement ?]
 const NEWS = [
@@ -3283,7 +3492,7 @@ document.addEventListener('click', e => {
   const a = t.dataset.act;
   if (a === 'closebg') { if (e.target === t) closeSheet(); return; }
   if (a === 'tab' && t.dataset.t === 'cercle') loadUsage();
-  if (plusAct(a, t)) return;
+  if (motAct(a, t) || plusAct(a, t)) return;
   switch (a) {
     case 'close': closeSheet(); break;
     case 'demo': startDemo(); break;
@@ -3683,7 +3892,7 @@ function memDB() {
   const merge = (a, b) => { for (const k in b) { const v = b[k]; if (v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) merge(a[k], v); else a[k] = v === undefined ? v : cl(v); } return a; };
   const meta = { fromCache: false, hasPendingWrites: false };
   const snap = path => { const d = store.get(path); return { id: path.split('/').pop(), exists: !!d, data: () => d ? cl(d) : undefined, metadata: meta }; };
-  const fire = () => setTimeout(() => ls.forEach(f => f()), 0);
+  let due = 0; const fire = () => { due ||= setTimeout(() => { due = 0; ls.forEach(f => f()); }, 30); }; // plusieurs écritures à la suite : un seul affichage
   const listen = f => { ls.add(f); setTimeout(f, 0); return () => ls.delete(f); };
   const docRef = path => ({ id: path.split('/').pop(), path, get: async () => snap(path), set: async d => { store.set(path, cl(d)); fire(); },
     update: async d => { if (!store.has(path)) throw { code: 'invalid_argument' }; store.set(path, merge(store.get(path), d)); fire(); },
