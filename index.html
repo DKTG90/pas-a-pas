@@ -648,6 +648,23 @@ textarea[dir=auto]{line-height:1.55}
 .mf{align-content:center;gap:2px}
 .mf .ar{font-size:clamp(30px,10vw,48px);line-height:1.75;margin-top:-.25em}.mf small{font-size:12px;font-weight:700;color:var(--mute);line-height:1.1}
 .mem .ok .mf{background:color-mix(in srgb,var(--leaf) 22%,var(--card));border-color:var(--leaf)}
+.mf.fr b{font:800 clamp(28px,9vw,44px)/1 Montserrat,sans-serif}.mf.fr{border-color:#0b7a86}
+.gtb{margin-top:12px}
+.gmg button:nth-child(3){background:color-mix(in srgb,#e08a00 15%,var(--soft))}.gmg button:nth-child(3) i{background:#b45f00}
+.gmg button:nth-child(4){background:color-mix(in srgb,#2c8a3f 14%,var(--soft))}.gmg button:nth-child(4) i{background:#2c7a3c}
+.gtm{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.gtm i{display:block;height:100%;border-radius:9px;background:var(--tom);transform-origin:left;animation:gtm linear forwards}
+@keyframes gtm{to{transform:scaleX(0)}}
+.gask{display:grid;justify-items:center;text-align:center;gap:2px;padding:14px 0 4px}.gask p{margin:0;color:var(--mute);font-weight:700}.gask .ar{font-size:72px;line-height:1.7;margin-top:-.2em}.gask b{font:700 17px Montserrat,sans-serif}.gask b.xl{font-size:32px;padding:14px 0}
+.gpk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.gpk.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.gpk.n6{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gpk.tiny{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gpk.n3 button,.gpk.n4 button{min-height:104px}
+.gpk button{border:2px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);min-height:84px;display:grid;place-items:center;align-content:center;padding:4px 2px 8px}
+.gpk .ar{font-size:38px;line-height:1.65;margin-top:-.15em}.gpk.n3 .ar,.gpk.n4 .ar{font-size:50px}.gpk small{font-weight:700;color:var(--mute);font-size:12px}
+.gpk.tiny button{min-height:54px;border-radius:12px;padding:0 0 4px}.gpk.tiny .ar{font-size:25px}
+.gpk .ok{background:color-mix(in srgb,var(--leaf) 24%,var(--card));border-color:var(--leaf)}.gpk .ko{animation:ko .4s;background:color-mix(in srgb,var(--late) 18%,var(--soft));border-color:var(--late)}
+.gsq{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:6px}.gsq.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gsq span{display:grid;place-items:center;min-height:50px;border-radius:12px;border:2px dashed var(--line);font-weight:800;font-size:22px;color:var(--mute)}
+.gsq span.ar{font-size:26px;line-height:1.5;padding-bottom:4px;color:var(--ink)}.gsq .nx{border-color:var(--tom);color:var(--ink)}.gsq .st{border:0;background:var(--soft)}.gsq .ok{border:2px solid transparent;background:color-mix(in srgb,var(--leaf) 20%,var(--card))}
+.gsq.five span{min-height:72px}.gsq.five .ar{font-size:36px}.gsq.big span{min-height:38px}.gsq.big span.ar{font-size:20px;padding-bottom:2px}
 .orl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .orl li{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:14px;padding:4px 12px;border:2px dashed var(--line);color:var(--mute)}
 .orl li i{font:700 14px Montserrat,sans-serif;width:30px;text-align:center;flex:none}
@@ -660,7 +677,7 @@ textarea[dir=auto]{line-height:1.55}
 .orc .ko{animation:ko .4s;background:color-mix(in srgb,var(--late) 18%,var(--soft))}
 @keyframes ko{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 .gst{display:flex;justify-content:center;gap:6px;color:var(--line)}.gst svg{width:44px;height:44px}.gst .on{color:#f0a92e}
-@media (prefers-reduced-motion:reduce){.mi{transition:none}.orc .ko{animation:none}}
+@media (prefers-reduced-motion:reduce){.mi{transition:none}.orc .ko,.gpk .ko{animation:none}}
 .alpha .lt .ar{line-height:1.75;margin-top:-.3em}
 .nws{display:grid;gap:14px;margin-top:14px}
 .nws>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
@@ -668,6 +685,8 @@ textarea[dir=auto]{line-height:1.55}
 .nws i svg{width:22px;height:22px}
 .nws b{display:block;font-size:15px}
 .nws .lnk{display:flex;width:fit-content;align-items:center;gap:6px;padding:4px 0;min-height:36px}.nws .lnk svg{width:16px;height:16px}
+/* un message de passage ne bloque jamais les appuis (cartes des jeux, boutons) */
+#toast{pointer-events:none}
 
 </style>
 </head>
@@ -1790,7 +1809,7 @@ const HELP = [
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
   ['notes', 'Les notes et la lecture de photo', ['Dans Suivi, « Mes notes » garde ce que tu veux retenir d’un cours ou d’un livre.', '« Lire une photo » transforme une page en texte, directement sur ton téléphone : la photo n’est ni envoyée ni gardée. La première fois demande internet et quelques secondes de plus.', 'Pas à pas te dit si c’est bien lisible et montre les mots à vérifier : relis toujours avant d’enregistrer, surtout un texte arabe. Les textes imprimés se lisent bien ; une écriture à la main doit être grosse et détachée.', '« Créer un questionnaire à trous » propose tes phrases, mot pour mot, avec un mot caché dans chacune : tu choisis celles que tu gardes.']],
-  ['jeux', 'Les mini-jeux des enfants', ['La mémoire des lettres et les sourates dans l’ordre, avec trois niveaux.', 'Ils sont verrouillés au départ. L’enfant fait une révision, puis un parent la valide : les jeux s’ouvrent jusqu’à la fin de la journée.', 'Un seul parent suffit. Sans validation, ils restent fermés : le joker ne les ouvre pas.', 'Si l’enfant n’a encore aucune sourate acquise, n’importe quelle séance validée ouvre les jeux.', 'Pas de téléphone pour l’enfant ? Dans Suivi, un parent touche son prénom : il peut jouer sur le téléphone du parent.']],
+  ['jeux', 'Les mini-jeux des enfants', ['Neuf petits jeux : les lettres, les chiffres arabes et les sourates dans l’ordre. Chacun a trois niveaux.', 'Ils sont verrouillés au départ. L’enfant fait une révision, puis un parent la valide : les jeux s’ouvrent jusqu’à la fin de la journée.', 'Un seul parent suffit. Sans validation, ils restent fermés : le joker ne les ouvre pas.', 'Si l’enfant n’a encore aucune sourate acquise, n’importe quelle séance validée ouvre les jeux.', 'Pas de téléphone pour l’enfant ? Dans Suivi, un parent touche son prénom : il peut jouer sur le téléphone du parent.']],
   ['bilan', 'Le bilan de départ', ['Quand tu ajoutes un profil, indique les sourates et les lettres déjà connues.', 'Le suivi part du bon endroit, et les révisions sont réparties sur plusieurs jours.', 'Tu peux le compléter plus tard, en bas de l’onglet Suivi.']],
   ['rythme', 'Le rythme, la semaine et le joker', ['Le cercle choisit son rythme : par exemple, une séance au moins tous les 2 jours.', 'Le cercle de couleur montre combien de jours il te reste avant ta prochaine séance.', '« Ma semaine », ce sont tes objectifs jusqu’à dimanche soir : un nombre de séances et des minutes. Réussis-les, et ta série grandit.', 'Malade ou en voyage ? Pose un joker : ton rythme se met en pause sans casser ta série.']],
   ['arbre', 'L’arbre, la floraison et la mission du jour', ['Chaque séance, encouragement et validation fait gagner des points à l’arbre du cercle.', 'Quand au moins la moitié du cercle participe le même jour, l’arbre fleurit et gagne des points en plus.', 'La mission du jour est la même pour tous : elle se valide toute seule.']],
@@ -2511,6 +2530,76 @@ async function publish() {
   } catch (e) { D.busy = false; go.disabled = false; go.textContent = 'Publier la séance'; if (e && e.code === 'unsupported_type') toast(e.message || 'Ce format n’est pas accepté.'); else if (e && e.code === 'too_large') toast('Fichier trop lourd : fais un enregistrement plus court.'); else err(e); }
 }
 
+/* ---------- mini-jeux des lettres et des chiffres arabes : jumelles, dans l'ordre, celle qui manque ---------- */
+// les chiffres arabes : [signe, nom en français, valeur]
+const CHIFFRES = [['٠', 'Zéro'], ['١', 'Un'], ['٢', 'Deux'], ['٣', 'Trois'], ['٤', 'Quatre'], ['٥', 'Cinq'], ['٦', 'Six'], ['٧', 'Sept'], ['٨', 'Huit'], ['٩', 'Neuf']].map((x, i) => [...x, String(i)]);
+const GFAM = { l: [[1, 2, 3, 24], [4, 5, 6], [7, 8], [9, 10], [11, 12], [13, 14], [15, 16], [17, 18], [19, 20]], c: [[1, 6, 9], [2, 3, 4], [7, 8], [0, 5]] };
+const GTABS = [['l', 'Lettres', 'mjat'], ['c', 'Chiffres', 'npqr'], ['s', 'Sourates', 'o']];
+const gmNum = k => 'npqr'.includes(k), gmSet = k => gmNum(k) ? CHIFFRES : LETTERS, gmLbl = (k, i) => gmNum(k) ? CHIFFRES[i][2] : LETTERS[i][1];
+const gmWord = k => gmNum(k) ? 'chiffre' : 'lettre', gmHead = (a, b) => `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${esc(a)}</span><b id="gm-e">${b}</b></div>`;
+const gmErr = () => GM.n ? pl(GM.n, 'erreur') : 'Sans faute';
+const gmPad = (k, L, n) => { const all = shuf(gmSet(k).map((_, i) => i).filter(i => !L.includes(i))); return [...L, ...all].slice(0, n); };
+const gmTile = (k, i, nom) => `<button data-act="gpick" data-i="${i}" aria-label="${esc(gmSet(k)[i][1])}"><span class="ar">${gmSet(k)[i][0]}</span>${nom ? `<small>${esc(gmLbl(k, i))}</small>` : ''}</button>`;
+function gmLater(f, ms) { const g = GM; clearTimeout(GM.to); GM.to = setTimeout(() => { if (GM === g) f(); }, ms); }
+
+/* jumelles : dix signes à retrouver parmi ceux qui leur ressemblent, avant la fin du temps */
+const TWN = 10, TWT = [12, 8, 5];
+function twinNew() {
+  const F = GFAM[gmNum(GM.k) ? 'c' : 'l'], all = F.flat(); let L = shuf(all); while (L.length < TWN) L = [...L, ...shuf(all).filter(i => i !== L[L.length - 1])];
+  GM.Q = L.slice(0, TWN).map(i => { const f = F.find(x => x.includes(i)), n = [3, 4, 6][GM.lv - 1]; return { i, c: shuf(gmPad(GM.k, [i, ...shuf(f.filter(x => x !== i))], n)) }; }); GM.d = 0; GM.n = 0; twinAsk();
+}
+function twinAsk() {
+  const { k, lv } = GM, q = GM.Q[GM.d], s = TWT[lv - 1]; GM.lock = false;
+  sheet(GAMES[k][0], `${gmHead(`${GM.d + 1} / ${TWN}`, gmErr())}<div class="gtm" aria-hidden="true"><i style="animation-duration:${s}s"></i></div>
+  <div class="gask"><p>${lv === 1 ? `Retrouve ${gmNum(k) ? 'ce chiffre' : 'cette lettre'}` : `Touche ${gmNum(k) ? 'le chiffre' : 'la lettre'}`}</p>${lv === 1 ? `<span class="ar">${gmSet(k)[q.i][0]}</span>` : ''}<b class="${lv === 1 ? '' : 'xl'}">${gmNum(k) ? `${CHIFFRES[q.i][2]} · ${esc(CHIFFRES[q.i][1])}` : esc(LETTERS[q.i][1])}</b></div>
+  <div class="gpk n${q.c.length}">${q.c.map(i => gmTile(k, i)).join('')}</div>`);
+  gmLater(() => twinTap(-1), s * 1000);
+}
+function twinTap(i) {
+  const q = GM.Q[GM.d]; GM.lock = true; const ok = i === q.i; if (!ok) { GM.n++; $('#gm-e').textContent = gmErr(); } buzz(ok ? 12 : 30);
+  const T = $('#sheet .gtm i'); if (T) T.style.animationPlayState = 'paused';
+  $('#sheet').querySelectorAll('.gpk button').forEach(b => { const x = +b.dataset.i; if (x === q.i) b.classList.add('ok'); else if (x === i) b.classList.add('ko'); });
+  if (i < 0) $('#sheet .gask p').textContent = `Temps écoulé : ${gmNum(GM.k) ? 'le' : 'la'} voici`;
+  gmLater(() => { GM.d++; GM.d < TWN ? twinAsk() : gmEnd(GM.n); }, ok ? 550 : 1500);
+}
+
+/* dans l'ordre : on lit de droite à gauche */
+function sufNew() {
+  const N = gmSet(GM.k).length, n = (gmNum(GM.k) ? [4, 6, 10] : [7, 14, 28])[GM.lv - 1], st = gmNum(GM.k) ? Math.floor(Math.random() * (N - n + 1)) : n * Math.floor(Math.random() * (N / n));
+  GM.G = Array.from({ length: n }, (_, i) => st + i); GM.M = shuf(GM.G); GM.d = 0; GM.n = 0; GM.lock = false; drawSuf();
+}
+function drawSuf(bad) {
+  const { k, G, d } = GM, big = G.length > 14;
+  sheet(GAMES[k][0], `${gmHead(GLV[k][GM.lv - 1][0], gmErr())}<p class="small mute" style="margin:0 0 8px">${d < G.length ? `${gmNum(k) ? 'Quel chiffre vient' : 'Quelle lettre vient'} maintenant ? On lit de droite à gauche.` : 'Tout est dans l’ordre !'}</p>
+  <div class="gsq ${big ? 'big' : ''}" style="--n:${G.length === 10 ? 5 : Math.min(7, G.length)}" dir="rtl">${G.map((x, i) => i < d ? `<span class="ok ar">${gmSet(k)[x][0]}</span>` : `<span class="${i === d ? 'nx' : ''}">${i === d ? '?' : ''}</span>`).join('')}</div>
+  <div class="gpk ${big ? 'tiny' : 'n6'}">${GM.M.filter(x => !G.slice(0, d).includes(x)).map(x => gmTile(k, x, GM.lv < 3)).join('')}</div>`);
+  if (bad !== undefined) $('#sheet').querySelector(`.gpk [data-i="${bad}"]`)?.classList.add('ko');
+}
+function sufTap(i) {
+  if (i === GM.G[GM.d]) { GM.d++; buzz(12); drawSuf(); if (GM.d === GM.G.length) { GM.lock = true; gmLater(() => gmEnd(GM.n), 900); } }
+  else { GM.n++; buzz(30); drawSuf(i); }
+}
+
+/* celle qui manque : huit suites de cinq, avec un trou */
+const TRN = 8;
+function trouNew() {
+  const N = gmSet(GM.k).length, n = [3, 4, 6][GM.lv - 1], S0 = shuf(Array.from({ length: N - 4 }, (_, i) => i)); while (S0.length < TRN) S0.push(...shuf(S0.slice(0, TRN - S0.length)));
+  GM.Q = S0.slice(0, TRN).map(st => { const G = Array.from({ length: 5 }, (_, i) => st + i), h = 1 + Math.floor(Math.random() * 4), near = shuf([st - 2, st - 1, st + 5, st + 6].filter(x => x >= 0 && x < N)); return { G, h, i: G[h], c: shuf([G[h], ...gmPad(GM.k, [...G, ...near], 99).slice(5)].slice(0, n)) }; });
+  GM.d = 0; GM.n = 0; trouAsk();
+}
+function trouAsk(done) {
+  const { k, lv } = GM, q = GM.Q[GM.d]; if (!done) GM.lock = false;
+  sheet(GAMES[k][0], `${gmHead(`${GM.d + 1} / ${TRN}`, gmErr())}<p class="small mute" style="margin:0 0 8px">${gmNum(k) ? 'Quel chiffre manque' : 'Quelle lettre manque'} ? On lit de droite à gauche.</p>
+  <div class="gsq five" dir="rtl">${q.G.map((x, i) => i === q.h && !done ? '<span class="nx">?</span>' : `<span class="ar ${i === q.h ? 'ok' : 'st'}">${gmSet(k)[x][0]}</span>`).join('')}</div>
+  <div class="gpk n${q.c.length}">${q.c.map(i => gmTile(k, i, lv < 3)).join('')}</div>`);
+}
+function trouTap(i) {
+  const q = GM.Q[GM.d]; if (i !== q.i) { GM.n++; buzz(30); trouAsk(); $('#sheet').querySelector(`.gpk [data-i="${i}"]`)?.classList.add('ko'); return; }
+  GM.lock = true; buzz(12); trouAsk(true); $('#sheet').querySelector(`.gpk [data-i="${i}"]`)?.classList.add('ok'); gmLater(() => { GM.d++; GM.d < TRN ? trouAsk() : gmEnd(GM.n); }, 800);
+}
+const gmStart = { m: () => memNew(), n: () => memNew(), o: () => ordNew(), j: twinNew, p: twinNew, a: sufNew, q: sufNew, t: trouNew, r: trouNew };
+function gmPick(i) { if (!GM || GM.lock) return; ({ j: twinTap, p: twinTap, a: sufTap, q: sufTap, t: trouTap, r: trouTap })[GM.k]?.(i); }
+
 /* ---------- nouveautés : un petit message à chacun, dans la cloche ---------- */
 // La plus récente en premier. at : date de mise en ligne ; items : [icône, titre, explication, sujet du guide (sa vidéo), pour les adultes seulement ?]
 const NEWS = [
@@ -2761,7 +2850,10 @@ function gmState(u) {
   const ok = L.find(p => { const t = gmVal(p); return t >= d0 && t < d0 + DAY; }); if (ok) return { open: true, p: ok };
   return { open: false, pend: L.filter(p => !gmVal(p) && p.at > d0 - 3 * DAY)[0] || null };
 }
-const GAMES = { m: ['La mémoire des lettres', 'Retrouve les paires de lettres arabes.', 'alif'], o: ['Les sourates dans l’ordre', 'Remets les sourates dans le bon ordre.', 'book'] };
+const GAMES = { m: ['La mémoire des lettres', 'Retrouve les paires de lettres arabes.', 'alif'],
+  j: ['Les lettres jumelles', 'Elles se ressemblent : trouve la bonne, vite !', 'clock'], a: ['L’alphabet dans l’ordre', 'Range les lettres, de la première à la dernière.', 'target'], t: ['La lettre qui manque', 'Trouve la lettre cachée dans la suite.', 'spark'],
+  n: ['La mémoire des chiffres', 'Relie chaque chiffre arabe au nôtre.', 'alif'], p: ['Les chiffres jumeaux', 'Ils se ressemblent : trouve le bon, vite !', 'clock'], q: ['Les chiffres dans l’ordre', 'Range les chiffres, du plus petit au plus grand.', 'target'], r: ['Le chiffre qui manque', 'Trouve le chiffre caché dans la suite.', 'spark'],
+  o: ['Les sourates dans l’ordre', 'Remets les sourates dans le bon ordre.', 'book'] };
 const gmWhat = u => hzStat(u).a ? 'une révision' : 'une séance';
 function gameSec(u) {
   if (!gmPlay(u)) return ''; const g = gmState(u), me = u === S.uid, act = canAct(u), rec = gmRec(u);
@@ -2770,7 +2862,8 @@ function gameSec(u) {
     : g.pend ? `<p class="small">${canVal(g.pend) ? `<b>${esc(nm(u))} attend ta validation.</b> Écoute ou vérifie sa ${g.pend.act === 'revision' ? 'révision' : 'séance'}, puis valide-la pour ouvrir les jeux.` : `${me ? 'Ta' : 'Sa'} ${g.pend.act === 'revision' ? 'révision' : 'séance'} est envoyée. Dès qu’un parent la valide, les jeux s’ouvrent.`}</p>`
     : `<p class="small">Pour ouvrir les jeux : ${gmWhat(u)}, puis la validation d’un parent. Un seul parent suffit.${act ? '' : ` ${esc(nm(u))} publie depuis son propre compte.`}</p>`;
   return `<section class="sec"><h2><span class="ht">${me ? 'Mes mini-jeux' : 'Ses mini-jeux'} ${hq('jeux', 'Les mini-jeux')}</span></h2><div class="card gms ${g.open ? 'open' : 'shut'}">${top}
-  <div class="gmg">${Object.entries(GAMES).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(u)}" aria-label="${esc(x[0])}${g.open ? '' : ' (verrouillé)'}"><i>${g.open ? I[x[2]] || I.spark : I.lock}</i><b>${x[0]}</b><small>${best(k) ? pl(best(k), 'partie jouée', 'parties jouées') : x[1]}</small></button>`).join('')}</div>
+  <div class="filters gtb">${GTABS.map(([k, l]) => `<button class="chip" data-act="gtab" data-v="${k}" aria-pressed="${k === (S.gtab || 'l')}">${l}</button>`).join('')}</div>
+  <div class="gmg">${Object.entries(GAMES).filter(([k]) => GTABS.find(x => x[0] === (S.gtab || 'l'))[2].includes(k)).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(u)}" aria-label="${esc(x[0])}${g.open ? '' : ' (verrouillé)'}"><i>${g.open ? I[x[2]] || I.spark : I.lock}</i><b>${x[0]}</b><small>${best(k) ? pl(best(k), 'partie jouée', 'parties jouées') : x[1]}</small></button>`).join('')}</div>
   ${!g.open ? `<div class="row wrap" style="margin-top:12px">${g.pend ? `${canVal(g.pend) ? `<button class="btn sm grn" data-act="check" data-p="${esc(g.pend.id)}">${I.check}Je valide</button>` : ''}<button class="btn sm line" data-act="gopost" data-p="${esc(g.pend.id)}">Voir la séance</button>` : !act ? '' : `<button class="btn sm pri" data-act="compose" data-a="${hzStat(u).a ? 'revision' : 'arabe'}" data-u="${esc(u)}">${I.plus}${hzStat(u).a ? 'Faire une révision' : 'Faire une séance'}</button>`}</div>` : ''}</div></section>`;
 }
 let GM = null;
@@ -2780,24 +2873,28 @@ async function gameOpen(k, u, lv) {
   if (SOLO && !S.demo && (!SRV.ok || Date.now() - SRV.at > 10 * 60e3) && !await srvSync()) return toast('Il faut une connexion internet pour ouvrir les jeux.');
   const g = gmState(u); if (!g.open) { buzz(20); return toast(g.pend ? 'Encore verrouillé : un parent doit d’abord valider.' : `Verrouillé : fais ${gmWhat(u)}, puis demande à un parent de la valider.`); }
   clearTimeout(GM?.to); GM = { k, u, lv: lv || 0 };
-  if (!lv) return gmMenu(); k === 'm' ? memNew() : ordNew();
+  if (!lv) return gmMenu(); gmStart[k]();
 }
-const GLV = { m: [['Facile', '4 paires de lettres'], ['Moyen', '6 paires de lettres'], ['Difficile', '8 paires, sans le nom des lettres']], o: [['Facile', '4 sourates'], ['Moyen', '6 sourates'], ['Difficile', '8 sourates']] };
+const GLV = { m: [['Facile', '4 paires de lettres'], ['Moyen', '6 paires de lettres'], ['Difficile', '8 paires, sans le nom des lettres']], n: [['Facile', '4 paires'], ['Moyen', '6 paires'], ['Difficile', '8 paires, sans le nom des chiffres']],
+  j: [['Facile', 'La lettre est montrée, 12 secondes'], ['Moyen', 'Seulement son nom, 8 secondes'], ['Difficile', '6 choix, 5 secondes']], p: [['Facile', 'Le chiffre est montré, 12 secondes'], ['Moyen', 'Seulement son nom, 8 secondes'], ['Difficile', '6 choix, 5 secondes']],
+  a: [['Facile', '7 lettres'], ['Moyen', '14 lettres'], ['Difficile', 'Les 28 lettres, sans leur nom']], q: [['Facile', '4 chiffres'], ['Moyen', '6 chiffres'], ['Difficile', 'De 0 à 9, sans aide']],
+  t: [['Facile', '3 choix'], ['Moyen', '4 choix'], ['Difficile', '6 choix, sans le nom des lettres']], r: [['Facile', '3 choix'], ['Moyen', '4 choix'], ['Difficile', '6 choix, sans aide']], o: [['Facile', '4 sourates'], ['Moyen', '6 sourates'], ['Difficile', '8 sourates']] };
 function gmMenu() {
   const { k, u } = GM, rec = gmRec(u);
-  sheet(GAMES[k][0], `<p class="mute">${k === 'm' ? 'Retourne deux cartes : si elles vont ensemble, elles restent visibles.' : 'Touche les sourates une par une, dans l’ordre où elles sont rangées, de la 1 à la 114.'}</p>
-  <div class="gml">${GLV[k].map(([a, b], i) => { const r = rec[k + (i + 1)]; return `<button data-act="glv" data-v="${i + 1}"><b>${a}</b><span class="grow small mute">${b}</span>${r ? `<span class="pill">${k === 'm' ? pl(+r.b, 'coup') : +r.b ? pl(+r.b, 'erreur') : 'Sans faute'}</span>` : ''}</button>`; }).join('')}</div>`);
+  sheet(GAMES[k][0], `<p class="mute">${{ m: 'Retourne deux cartes : si elles vont ensemble, elles restent visibles.', n: 'Retourne deux cartes : le chiffre arabe et le nôtre vont ensemble.', o: 'Touche les sourates une par une, dans l’ordre où elles sont rangées, de la 1 à la 114.', j: 'Certaines lettres se ressemblent beaucoup : seuls les points changent. Touche la bonne avant la fin du temps.', p: 'Certains chiffres arabes se ressemblent. Touche le bon avant la fin du temps.', a: 'Touche les lettres une par une, dans l’ordre de l’alphabet.', q: 'Touche les chiffres un par un, du plus petit au plus grand.', t: 'Cinq lettres se suivent, mais une est cachée. Trouve-la.', r: 'Cinq chiffres se suivent, mais un est caché. Trouve-le.' }[k]}</p>
+  <div class="gml">${GLV[k].map(([a, b], i) => { const r = rec[k + (i + 1)]; return `<button data-act="glv" data-v="${i + 1}"><b>${a}</b><span class="grow small mute">${b}</span>${r ? `<span class="pill">${'mn'.includes(k) ? pl(+r.b, 'coup') : +r.b ? pl(+r.b, 'erreur') : 'Sans faute'}</span>` : ''}</button>`; }).join('')}</div>`);
 }
 function memNew() {
-  const n = [4, 6, 8][GM.lv - 1], kn = lettersOf(GM.u), pool = kn.length >= n ? shuf(kn) : [...shuf(kn), ...shuf(LETTERS.map((_, i) => i).filter(i => !kn.includes(i)))];
+  const n = [4, 6, 8][GM.lv - 1]; if (GM.k === 'n') { GM.C = shuf(shuf(CHIFFRES.map((_, i) => i)).slice(0, n).flatMap(i => [{ i }, { i, f: 1 }])); GM.up = []; GM.ok = new Set(); GM.n = 0; GM.lock = false; return drawMem(); }
+  const kn = lettersOf(GM.u), pool = kn.length >= n ? shuf(kn) : [...shuf(kn), ...shuf(LETTERS.map((_, i) => i).filter(i => !kn.includes(i)))];
   GM.C = shuf(pool.slice(0, n).flatMap(i => [{ i }, { i }])); GM.up = []; GM.ok = new Set(); GM.n = 0; GM.lock = false; drawMem();
 }
 function drawMem() {
-  sheet(GAMES.m[0], `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${GLV.m[GM.lv - 1][0]}</span><b id="gm-n">${pl(GM.n, 'coup')}</b></div>
-  <div class="mem">${GM.C.map((c, i) => `<button data-act="mem" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mi"><span class="mb">${LOGO}</span><span class="mf"><span class="ar">${LETTERS[c.i][0]}</span>${GM.lv < 3 ? `<small>${esc(LETTERS[c.i][1])}</small>` : ''}</span></span></button>`).join('')}</div>`);
+  sheet(GAMES[GM.k][0], `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${GLV[GM.k][GM.lv - 1][0]}</span><b id="gm-n">${pl(GM.n, 'coup')}</b></div>
+  <div class="mem">${GM.C.map((c, i) => `<button data-act="mem" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mi"><span class="mb">${LOGO}</span><span class="mf ${c.f ? 'fr' : ''}">${c.f ? `<b>${c.i}</b>` : `<span class="ar">${gmSet(GM.k)[c.i][0]}</span>${GM.lv < 3 ? `<small>${esc(gmSet(GM.k)[c.i][1])}</small>` : ''}`}</span></span></button>`).join('')}</div>`);
 }
 function memTap(i) {
-  if (!GM?.C || GM.lock || GM.up.includes(i) || GM.ok.has(i)) return; const B = $('#sheet').querySelectorAll('.mem button'), L = c => LETTERS[GM.C[c].i][1];
+  if (!GM?.C || GM.lock || GM.up.includes(i) || GM.ok.has(i)) return; const B = $('#sheet').querySelectorAll('.mem button'), L = c => gmSet(GM.k)[GM.C[c].i][1] + (GM.C[c].f ? ' (' + GM.C[c].i + ')' : '');
   GM.up.push(i); B[i].classList.add('up'); B[i].setAttribute('aria-label', 'Carte ' + (i + 1) + ' : ' + L(i)); buzz(8); if (GM.up.length < 2) return;
   const [a, b] = GM.up; GM.n++; $('#gm-n').textContent = pl(GM.n, 'coup');
   if (GM.C[a].i === GM.C[b].i) { GM.ok.add(a); GM.ok.add(b); GM.up = []; B[a].classList.add('ok'); B[b].classList.add('ok'); buzz(18); if (GM.ok.size === GM.C.length) { GM.lock = true; GM.to = setTimeout(() => gmEnd(GM.n), 800); } return; }
@@ -2821,11 +2918,11 @@ function ordTap(s) {
   else { GM.n++; buzz(30); drawOrd(s); }
 }
 function gmEnd(v) {
-  if (!GM || !$('#sheet').firstElementChild) { GM = null; return; } const { k, u, lv } = GM, key = k + lv, r = gmRec(u)[key], rec = !r || v < +r.b; GM.lock = true;
+  if (!GM || !$('#sheet').firstElementChild) { GM = null; return; } const { k, u, lv } = GM, key = k + lv, r = gmRec(u)[key], rec = !r || v < +r.b, mem = 'mn'.includes(k); GM.lock = true;
   const x = { n: (+r?.n || 0) + 1, b: rec ? v : +r.b, at: now() };
   if (canAct(u)) tref(null, 'members', u).update({ gm: { [key]: x } }).catch(e => console.warn(e)); else { LS.set('pap-gm-' + u, { ...gmRec(u), [key]: x }); render(); } buzz(40);
-  const perfect = k === 'm' ? v <= [4, 6, 8][lv - 1] + 2 : v === 0;
-  sheet(GAMES[k][0], `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= (perfect ? 3 : v <= (k === 'm' ? [4, 6, 8][lv - 1] * 2 : 2) ? 2 : 1) ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${k === 'm' ? pl(v, 'coup') : v ? pl(v, 'erreur') : 'Sans faute'}</p><p><b>${perfect ? 'Magnifique !' : 'Bravo !'}</b>${rec && r ? ' Nouveau record.' : ''}</p></div>
+  const perfect = mem ? v <= [4, 6, 8][lv - 1] + 2 : v === 0;
+  sheet(GAMES[k][0], `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= (perfect ? 3 : v <= (mem ? [4, 6, 8][lv - 1] * 2 : 2) ? 2 : 1) ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${mem ? pl(v, 'coup') : v ? pl(v, 'erreur') : 'Sans faute'}</p><p><b>${perfect ? 'Magnifique !' : 'Bravo !'}</b>${rec && r ? ' Nouveau record.' : ''}</p></div>
   <div class="duo" style="margin-top:14px"><button class="btn line" data-act="game" data-g="${k}" data-u="${esc(u)}">Changer de niveau</button><button class="btn pri" data-act="glv" data-v="${lv}">${I.loop}Rejouer</button></div>`);
 }
 document.addEventListener('change', e => {
@@ -2854,6 +2951,8 @@ function plusAct(a, t) {
     case 'qgsave': qgSave(); return true;
     case 'game': gameOpen(t.dataset.g, t.dataset.u); return true;
     case 'glv': if (GM) gameOpen(GM.k, GM.u, +t.dataset.v); return true;
+    case 'gtab': S.gtab = t.dataset.v; render(); return true;
+    case 'gpick': gmPick(+t.dataset.i); return true;
     case 'mem': memTap(+t.dataset.i); return true;
     case 'ord': ordTap(+t.dataset.s); return true;
   }
