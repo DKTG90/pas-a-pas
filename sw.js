@@ -1,5 +1,5 @@
 /* Pas à pas : ouverture rapide et appli installable. Les données du cercle restent toujours en direct. */
-const V = 'pap-81ca7de48d';
+const V = 'pap-0d43e6478c';
 const OCR = 'pap-ocr-7'; // la lecture de photo : gardée à part, pour ne pas la retélécharger à chaque mise à jour
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "config.js", "sb.js", "vendor/supabase.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

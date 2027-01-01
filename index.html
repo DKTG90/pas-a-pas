@@ -1817,7 +1817,7 @@ const HELP = [
   ['defis', 'Les défis', ['Choisissez un objectif commun : des séances, des minutes, des versets, des révisions, des encouragements…', 'L’objectif s’adapte au nombre de membres du cercle.', 'Décidez de votre récompense : quand l’objectif est atteint, elle est débloquée !', 'En retard ? La mission de rattrapage fait compter double pendant 24 heures, une fois par défi.']]
 ];
 // les petites vidéos tuto (voix off et sous-titres), une par sujet
-const TUTO = { inviter: 32, enfants: 35, publier: 25, ecouter: 30, suivi: 22, cours: 34, quiz: 26, arbre: 18, match: 19, defis: 22, jeux: 34, mots: 28, notes: 28, bilan: 28 };
+const TUTO = { inviter: 32, enfants: 35, publier: 25, ecouter: 30, suivi: 22, cours: 34, quiz: 26, arbre: 18, match: 19, defis: 22, jeux: 43, mots: 28, notes: 28, bilan: 28 };
 const tutoVid = id => TUTO[id] ? `<video class="tv" src="media/tuto/${id}.mp4" poster="media/tuto/${id}.jpg" controls playsinline preload="none" aria-label="Vidéo tuto : ${esc((HELP.find(h => h[0] === id) || [])[1] || '')}"></video>` : '';
 function helpSheet(id) {
   sheet('Comment ça marche', `<p class="small mute" style="margin-top:-4px">Touche un sujet : une petite vidéo et les étapes.</p><div class="guide">${HELP.map(h => `<details data-id="${h[0]}" ${h[0] === id ? 'open' : ''}><summary><span>${esc(h[1])}${TUTO[h[0]] ? `<small class="tvb">${I.play}vidéo ${TUTO[h[0]]} s</small>` : ''}</span></summary>${tutoVid(h[0])}<ol class="tl">${h[2].map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`).join('')}</div>
@@ -2603,6 +2603,12 @@ function gmPick(i) { if (!GM || GM.lock) return; ({ j: twinTap, p: twinTap, a: s
 /* ---------- nouveautés : un petit message à chacun, dans la cloche ---------- */
 // La plus récente en premier. at : date de mise en ligne ; items : [icône, titre, explication, sujet du guide (sa vidéo), pour les adultes seulement ?]
 const NEWS = [
+  { id: '2027-01-01-jeux', at: 1798780931885, t: 'Pas à pas a été mise à jour', s: 'sept nouveaux mini-jeux', items: [
+    ['alif', 'Trois nouveaux jeux de lettres', 'Les lettres jumelles, l’alphabet dans l’ordre et la lettre qui manque.', 'jeux'],
+    ['target', 'Quatre jeux de chiffres arabes', 'La mémoire, les chiffres jumeaux, les chiffres dans l’ordre et le chiffre qui manque.'],
+    ['kid', 'Jouer sur ton téléphone', 'Dans Suivi, touche le prénom d’un enfant : tu vois ses mini-jeux, et il peut y jouer chez toi.', '', true],
+    ['lock', 'La même règle', 'Les jeux s’ouvrent pour la journée quand un parent valide la révision.'],
+  ] },
   { id: '2027-01-01', at: 1798776813000, t: 'Pas à pas a été mise à jour', s: 'mini-jeux, vocaux, notes et réponses aux petits mots', items: [
     ['star', 'Deux mini-jeux pour les enfants', 'La mémoire des lettres arabes et les sourates dans l’ordre. Ils s’ouvrent quand un parent valide la révision du jour.', 'jeux'],
     ['mic', 'Des vocaux dans le fil', 'Ajoute un vocal à ta séance ou à un petit mot. Tu peux faire pause, puis reprendre.', 'mots'],
