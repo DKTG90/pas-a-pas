@@ -9,8 +9,29 @@
   });
   const clone = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
   const rid = () => (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 20);
-  const meta = { fromCache: false, hasPendingWrites: false };
-  let uid = null;
+  const meta = { fromCache: false, hasPendingWrites: false }, metaC = { fromCache: true, hasPendingWrites: false };
+  let uid = null, authed = false;
+
+  /* ---------- copie du cercle sur le téléphone : elle s'affiche tout de suite, puis le serveur la remplace ---------- */
+  const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const KV = (() => {
+    let p = null; const P = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+    const st = async m => { p = p || P((() => { const r = indexedDB.open('pap-copie', 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); return r; })()); return (await p).transaction('s', m).objectStore('s'); };
+    return {
+      async get(k) { try { return await P((await st('readonly')).get(k)); } catch (e) { return undefined; } },
+      async put(k, v) { try { await P((await st('readwrite')).put(v, k)); } catch (e) {} },
+      async drop(pre) { try { const s = await st('readwrite'); await P(pre ? s.delete(IDBKeyRange.bound(pre, pre + '\uffff')) : s.clear()); } catch (e) {} }
+    };
+  })();
+  const keyD = path => uid + '|' + path, keyQ = q => uid + '|' + q.parent + '?' + JSON.stringify([q.w, q.o, q.l]);
+  let saveT = 0;
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveAll, 900); }
+  function saveAll() {
+    clearTimeout(saveT); if (!uid) return;
+    for (const [path, s] of docL) for (const l of s) if (l.net && l.data != null && !pend.has(path)) { KV.put(keyD(path), clone(l.data)); break; }
+    for (const q of colL) if (q.net && ![...pend.keys()].some(p => q.map.has(p))) KV.put(keyQ(q), runQ(q).map(x => clone(x)));
+  }
+  function forget() { clearTimeout(saveT); ls.set('pap-uid', null); return KV.drop(''); }
 
   /* ---------- erreurs ---------- */
   function fail(e) {
@@ -47,8 +68,8 @@
     return undefined;
   }
 
-  function snap(path, data) { return { id: path.split('/').pop(), exists: data != null, data: () => clone(data == null ? undefined : data), metadata: meta, ref: docRef(path) }; }
-  function qsnap(list) { const docs = list.map(([p, d]) => snap(p, d)); return { docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: meta }; }
+  function snap(path, data, m) { return { id: path.split('/').pop(), exists: data != null, data: () => clone(data == null ? undefined : data), metadata: m || meta, ref: docRef(path) }; }
+  function qsnap(list, m) { const docs = list.map(([p, d]) => snap(p, d)); return { docs, size: docs.length, empty: !docs.length, docChanges: () => [], metadata: m || meta }; }
   function runQ(q) {
     let l = [...q.map.entries()];
     for (const [f, , v] of q.w) l = l.filter(([, d]) => d && d[f] === v);
@@ -56,7 +77,7 @@
     if (q.l) l = l.slice(0, q.l);
     return l;
   }
-  const emitQ = q => { try { q.next(qsnap(runQ(q))); } catch (e) { console.warn(e); } };
+  const emitQ = q => { try { q.next(qsnap(runQ(q), q.net ? meta : metaC)); } catch (e) { console.warn(e); } };
   function applyLocal(path, data) { // data null = supprimé
     const parent = path.replace(/\/[^/]+$/, '');
     bump(path); bump(parent);
@@ -67,9 +88,10 @@
       else q.map.set(path, data);
       emitQ(q);
     }
+    saveSoon();
   }
   function ensureChannel() {
-    if (channel || !uid) return;
+    if (channel || !uid || !authed) return;
     channel = sb.channel('pap-docs').on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, ev => {
       if (ev.eventType === 'DELETE') { const p = ev.old && ev.old.path; if (p) applyLocal(p, null); }
       else if (ev.new && ev.new.path) applyLocal(ev.new.path, withPend(ev.new.path, ev.new.data));
@@ -88,17 +110,19 @@
   }
   async function refetchQ(q) {
     const v0 = vers.get(q.parent);
-    try { const rows = await fetchQ(q); if (vers.get(q.parent) !== v0) return refetchQ(q); q.map = new Map(rows.map(x => [x.path, x.data])); q.full = !!q.l && rows.length >= q.l; emitQ(q); }
-    catch (e) { q.err && q.err(e); }
+    try { const rows = await fetchQ(q); if (vers.get(q.parent) !== v0) return refetchQ(q); q.map = new Map(rows.map(x => [x.path, x.data])); q.full = !!q.l && rows.length >= q.l; q.net = true; emitQ(q); saveSoon(); }
+    catch (e) { q.err && q.err(e); again(e, () => colL.has(q) && refetchQ(q)); }
   }
+  // connexion coupée au démarrage : on réessaie tout seul
+  const again = (e, f) => { if (fail(e).code === 'unavailable' || e?.code === 'unavailable') setTimeout(f, 5000); };
   async function refetchDoc(path) {
     const v0 = vers.get(path);
-    try { const d = await fetchDoc(path); if (vers.get(path) !== v0) return; const ls = docL.get(path); if (ls) ls.forEach(l => { l.data = d; l.next(snap(path, d)); }); } catch (e) { console.warn(e); }
+    try { const d = await fetchDoc(path); if (vers.get(path) !== v0) return; const ls = docL.get(path); if (ls) ls.forEach(l => { l.data = d; l.net = true; l.next(snap(path, d)); }); saveSoon(); } catch (e) { console.warn(e); again(e, () => docL.has(path) && refetchDoc(path)); }
   }
   function refetchAll() { for (const p of docL.keys()) refetchDoc(p); for (const q of colL) refetchQ(q); }
   let lastHide = 0;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { lastHide = Date.now(); return; }
+    if (document.hidden) { lastHide = Date.now(); saveAll(); return; }
     if (Date.now() - lastHide > 15000) refetchAll(); // retour sur l'appli : on rafraîchit
   });
   window.addEventListener('online', () => refetchAll());
@@ -114,7 +138,9 @@
       id: path.split('/').pop(), path,
       collection: p => colRef(path + '/' + p),
       async get() { return snap(path, await fetchDoc(path)); },
-      async set(d) { const r = ok(await sb.rpc('doc_set', { p_path: path, p_data: clone(d) })); applyLocal(path, r); },
+      async set(d) { const was = cached(path)?.tribes || [], r = ok(await sb.rpc('doc_set', { p_path: path, p_data: clone(d) })); applyLocal(path, r);
+        // cercle quitté : sa copie s'efface du téléphone
+        if (/\/prefs$/.test(path) && d.tribes) was.filter(t => !d.tribes.some(x => x.id === t.id)).forEach(t => KV.drop(uid + '|tribes/' + t.id)); },
       async update(d) {
         const p = clone(d), list = pend.get(path) || []; list.push(p); pend.set(path, list);
         const done = () => { const i = list.indexOf(p); if (i >= 0) list.splice(i, 1); if (!list.length && pend.get(path) === list) pend.delete(path); };
@@ -125,11 +151,16 @@
       async delete() { ok(await sb.from('docs').delete().eq('path', path)); applyLocal(path, null); },
       onSnapshot(next, err) {
         ensureChannel();
-        const l = { next, err, data: undefined };
+        const l = { next, err, data: undefined, net: false };
         if (!docL.has(path)) docL.set(path, new Set());
         docL.get(path).add(l);
         const v0 = vers.get(path);
-        fetchDoc(path).then(d => { if (!docL.get(path)?.has(l)) return; if (vers.get(path) !== v0) { if (l.data !== undefined) return; return refetchDoc(path); } l.data = d; next(snap(path, d)); }, e => err && err(e));
+        KV.get(keyD(path)).then(d => { if (d == null || l.net || !docL.get(path)?.has(l) || vers.get(path) !== v0) return; l.data = d; next(snap(path, d, metaC)); });
+        fetchDoc(path).then(d => {
+          if (!docL.get(path)?.has(l)) return; if (vers.get(path) !== v0) return refetchDoc(path);
+          l.data = d; l.net = true; next(snap(path, d)); saveSoon();
+          if (d == null && /^tribes\/[^/]+$/.test(path)) KV.drop(keyD(path)); // plus membre : on efface la copie
+        }, e => { err && err(e); again(e, () => docL.get(path)?.has(l) && refetchDoc(path)); });
         return () => { const s = docL.get(path); if (s) { s.delete(l); if (!s.size) docL.delete(path); } };
       }
     };
@@ -148,10 +179,11 @@
       },
       onSnapshot(next, err) {
         ensureChannel();
-        const q = { parent, ...q0, map: new Map(), next, err, full: false };
+        const q = { parent, ...q0, map: new Map(), next, err, full: false, net: false };
         colL.add(q);
         const v0 = vers.get(parent);
-        fetchQ(q).then(rows => { if (!colL.has(q)) return; if (vers.get(parent) !== v0) return refetchQ(q); q.map = new Map(rows.map(x => [x.path, x.data])); q.full = !!q.l && rows.length >= q.l; emitQ(q); }, e => err && err(e));
+        KV.get(keyQ(q)).then(rows => { if (!rows || q.net || !colL.has(q) || vers.get(parent) !== v0) return; q.map = new Map(rows); emitQ(q); });
+        fetchQ(q).then(rows => { if (!colL.has(q)) return; if (vers.get(parent) !== v0) return refetchQ(q); q.map = new Map(rows.map(x => [x.path, x.data])); q.full = !!q.l && rows.length >= q.l; q.net = true; emitQ(q); saveSoon(); }, e => { err && err(e); again(e, () => colL.has(q) && refetchQ(q)); });
         return () => colL.delete(q);
       }
     };
@@ -163,9 +195,26 @@
   async function loadUid() {
     const { data } = await sb.auth.getSession();
     if (!data.session) { uid = null; return null; }
-    const r = await sb.rpc('pap_uid');
-    uid = r.error ? data.session.user.id : r.data;
-    ensureChannel();
+    const a = data.session.user.id, r = await sb.rpc('pap_uid'), k = ls.get('pap-uid');
+    if (r.error && k && k.a === a) uid = k.u; else uid = r.error ? a : r.data;
+    if (!r.error) { if (k && (k.a !== a || k.u !== uid)) await forget(); ls.set('pap-uid', { a, u: uid }); }
+    authed = true; ensureChannel();
+    return uid;
+  }
+  // déjà venu sur ce téléphone : on ouvre tout de suite, et on vérifie le compte pendant ce temps
+  async function quickUid() {
+    const k = ls.get('pap-uid'), s = ls.get('pap-auth');
+    if (!k || !k.u || !s || !s.user || s.user.id !== k.a) return loadUid();
+    uid = k.u;
+    const check = async () => {
+      const { data, error } = await sb.auth.getSession();
+      if (!data.session) { if (error || ls.get('pap-auth')) return setTimeout(check, 5000); await forget(); return location.reload(); }
+      const r = await sb.rpc('pap_uid');
+      if (r.error) { authed = true; ensureChannel(); return; }
+      if (r.data !== k.u) { await forget(); return location.reload(); }
+      authed = true; ensureChannel();
+    };
+    check().catch(e => console.warn(e));
     return uid;
   }
   async function ensureAuth() {
@@ -248,7 +297,7 @@
     async linkUse(code, label) {
       await ensureAuth();
       const r = ok(await sb.rpc('link_use', { p_code: code, p_label: label || null }));
-      await loadUid(); URLS.clear(); refetchAll();
+      await forget(); await loadUid(); URLS.clear(); refetchAll();
       return r;
     },
     async account() { const { data } = await sb.auth.getUser(); const u = data && data.user; return u ? { email: u.email || '', anonymous: !!u.is_anonymous } : null; },
@@ -262,7 +311,7 @@
       if (r.error) throw { code: /invalid/i.test(r.error.message) ? 'bad_login' : 'unknown', message: r.error.message };
       await loadUid(); return uid;
     },
-    async logout() { try { await Solo.push.disable(); } catch (e) {} await sb.auth.signOut(); uid = null; URLS.clear(); if (channel) { sb.removeChannel(channel); channel = null; } },
+    async logout() { try { await Solo.push.disable(); } catch (e) {} await sb.auth.signOut(); uid = null; authed = false; await forget(); URLS.clear(); if (channel) { sb.removeChannel(channel); channel = null; } },
     async deleteMe() { try { await Solo.push.disable(); } catch (e) {} ok(await sb.rpc('delete_me')); await Solo.logout(); },
     /* notifications sur le téléphone */
     push: {
@@ -306,7 +355,7 @@
   /* ---------- interface utilisée par l'appli ---------- */
   window.claude = {
     async use(name) {
-      if (name === 'db') { await loadUid().catch(() => null); return db; }
+      if (name === 'db') { await quickUid().catch(() => null); return db; }
       if (name === 'user') return user;
       if (name === 'assets') return assets;
       if (name === 'downloads') return downloads;
