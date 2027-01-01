@@ -641,7 +641,8 @@ textarea[dir=auto]{line-height:1.55}
 .mb,.mf{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .mb{background:#0f3d3a}.mb svg{width:44%;height:44%;opacity:.8}
 .mf{transform:rotateY(180deg);background:var(--soft);border:2px solid #e08a00;color:var(--ink);overflow:hidden}
-.mf .ar{font-size:clamp(30px,10vw,46px)}.mf b{font:700 clamp(13px,4vw,18px) Montserrat,sans-serif}
+.mf{align-content:center;gap:2px}
+.mf .ar{font-size:clamp(30px,10vw,48px);line-height:1.75;margin-top:-.25em}.mf small{font-size:12px;font-weight:700;color:var(--mute);line-height:1.1}
 .mem .ok .mf{background:color-mix(in srgb,var(--leaf) 22%,var(--card));border-color:var(--leaf)}
 .orl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .orl li{display:flex;align-items:center;gap:10px;min-height:46px;border-radius:14px;padding:4px 12px;border:2px dashed var(--line);color:var(--mute)}
@@ -656,6 +657,7 @@ textarea[dir=auto]{line-height:1.55}
 @keyframes ko{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 .gst{display:flex;justify-content:center;gap:6px;color:var(--line)}.gst svg{width:44px;height:44px}.gst .on{color:#f0a92e}
 @media (prefers-reduced-motion:reduce){.mi{transition:none}.orc .ko{animation:none}}
+.alpha .lt .ar{line-height:1.75;margin-top:-.3em}
 
 </style>
 </head>
@@ -2737,7 +2739,7 @@ async function gameOpen(k, u, lv) {
   clearTimeout(GM?.to); GM = { k, u, lv: lv || 0 };
   if (!lv) return gmMenu(); k === 'm' ? memNew() : ordNew();
 }
-const GLV = { m: [['Facile', '4 paires de lettres'], ['Moyen', '6 paires : la lettre et son nom'], ['Difficile', '8 paires : la lettre et son nom']], o: [['Facile', '4 sourates'], ['Moyen', '6 sourates'], ['Difficile', '8 sourates']] };
+const GLV = { m: [['Facile', '4 paires de lettres'], ['Moyen', '6 paires de lettres'], ['Difficile', '8 paires, sans le nom des lettres']], o: [['Facile', '4 sourates'], ['Moyen', '6 sourates'], ['Difficile', '8 sourates']] };
 function gmMenu() {
   const { k, u } = GM, rec = S.members[u].gm || {};
   sheet(GAMES[k][0], `<p class="mute">${k === 'm' ? 'Retourne deux cartes : si elles vont ensemble, elles restent visibles.' : 'Touche les sourates une par une, dans l’ordre où elles sont rangées, de la 1 à la 114.'}</p>
@@ -2745,11 +2747,11 @@ function gmMenu() {
 }
 function memNew() {
   const n = [4, 6, 8][GM.lv - 1], kn = lettersOf(GM.u), pool = kn.length >= n ? shuf(kn) : [...shuf(kn), ...shuf(LETTERS.map((_, i) => i).filter(i => !kn.includes(i)))];
-  GM.C = shuf(pool.slice(0, n).flatMap(i => [{ i, f: 0 }, { i, f: GM.lv > 1 ? 1 : 0 }])); GM.up = []; GM.ok = new Set(); GM.n = 0; GM.lock = false; drawMem();
+  GM.C = shuf(pool.slice(0, n).flatMap(i => [{ i }, { i }])); GM.up = []; GM.ok = new Set(); GM.n = 0; GM.lock = false; drawMem();
 }
 function drawMem() {
   sheet(GAMES.m[0], `<div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="pill">${GLV.m[GM.lv - 1][0]}</span><b id="gm-n">${pl(GM.n, 'coup')}</b></div>
-  <div class="mem">${GM.C.map((c, i) => `<button data-act="mem" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mi"><span class="mb">${LOGO}</span><span class="mf">${c.f ? `<b>${esc(LETTERS[c.i][1])}</b>` : `<span class="ar">${LETTERS[c.i][0]}</span>`}</span></span></button>`).join('')}</div>`);
+  <div class="mem">${GM.C.map((c, i) => `<button data-act="mem" data-i="${i}" aria-label="Carte ${i + 1}"><span class="mi"><span class="mb">${LOGO}</span><span class="mf"><span class="ar">${LETTERS[c.i][0]}</span>${GM.lv < 3 ? `<small>${esc(LETTERS[c.i][1])}</small>` : ''}</span></span></button>`).join('')}</div>`);
 }
 function memTap(i) {
   if (!GM?.C || GM.lock || GM.up.includes(i) || GM.ok.has(i)) return; const B = $('#sheet').querySelectorAll('.mem button'), L = c => LETTERS[GM.C[c].i][1];
