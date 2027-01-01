@@ -1809,7 +1809,7 @@ const HELP = [
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
   ['notes', 'Les notes et la lecture de photo', ['Dans Suivi, « Mes notes » garde ce que tu veux retenir d’un cours ou d’un livre.', '« Lire une photo » transforme une page en texte, directement sur ton téléphone : la photo n’est ni envoyée ni gardée. La première fois demande internet et quelques secondes de plus.', 'Pas à pas te dit si c’est bien lisible et montre les mots à vérifier : relis toujours avant d’enregistrer, surtout un texte arabe. Les textes imprimés se lisent bien ; une écriture à la main doit être grosse et détachée.', '« Créer un questionnaire à trous » propose tes phrases, mot pour mot, avec un mot caché dans chacune : tu choisis celles que tu gardes.']],
-  ['jeux', 'Les mini-jeux des enfants', ['Neuf petits jeux : les lettres, les chiffres arabes et les sourates dans l’ordre. Chacun a trois niveaux.', 'Ils sont verrouillés au départ. L’enfant fait une révision, puis un parent la valide : les jeux s’ouvrent jusqu’à la fin de la journée.', 'Un seul parent suffit. Sans validation, ils restent fermés : le joker ne les ouvre pas.', 'Si l’enfant n’a encore aucune sourate acquise, n’importe quelle séance validée ouvre les jeux.', 'Pas de téléphone pour l’enfant ? Dans Suivi, un parent touche son prénom : il peut jouer sur le téléphone du parent.']],
+  ['jeux', 'Les mini-jeux des enfants', ['Neuf petits jeux : les lettres, les chiffres arabes et les sourates dans l’ordre. Chacun a trois niveaux.', 'Ils sont verrouillés au départ. L’enfant fait une révision, puis un parent la valide : les jeux s’ouvrent jusqu’à la fin de la journée.', 'Un seul parent suffit. Sans validation, ils restent fermés : le joker ne les ouvre pas.', 'Si l’enfant n’a encore aucune sourate acquise, n’importe quelle séance validée ouvre les jeux.', 'Pas de téléphone pour l’enfant ? Dans Suivi, un parent touche son prénom : il peut jouer sur le téléphone du parent.', 'Un parent peut essayer les jeux sans validation : Suivi, puis « Tester ». Rien n’est enregistré.']],
   ['bilan', 'Le bilan de départ', ['Quand tu ajoutes un profil, indique les sourates et les lettres déjà connues.', 'Le suivi part du bon endroit, et les révisions sont réparties sur plusieurs jours.', 'Tu peux le compléter plus tard, en bas de l’onglet Suivi.']],
   ['rythme', 'Le rythme, la semaine et le joker', ['Le cercle choisit son rythme : par exemple, une séance au moins tous les 2 jours.', 'Le cercle de couleur montre combien de jours il te reste avant ta prochaine séance.', '« Ma semaine », ce sont tes objectifs jusqu’à dimanche soir : un nombre de séances et des minutes. Réussis-les, et ta série grandit.', 'Malade ou en voyage ? Pose un joker : ton rythme se met en pause sans casser ta série.']],
   ['arbre', 'L’arbre, la floraison et la mission du jour', ['Chaque séance, encouragement et validation fait gagner des points à l’arbre du cercle.', 'Quand au moins la moitié du cercle participe le même jour, l’arbre fleurit et gagne des points en plus.', 'La mission du jour est la même pour tous : elle se valide toute seule.']],
@@ -2840,7 +2840,9 @@ const gmPupil = u => teamOf(u) === 'enfants';
 // l'enfant joue sur son appareil, ou sur celui de n'importe quel parent du cercle (il n'a pas toujours un téléphone)
 const gmPlay = u => gmPupil(u) && (canAct(u) || canCheck());
 // un parent qui ne gère pas le profil ne peut pas écrire dedans : ses parties sont comptées sur ce téléphone seulement
-const gmRec = u => canAct(u) ? S.members[u]?.gm || {} : LS.get('pap-gm-' + u, {});
+// un parent peut essayer les jeux sur son propre profil, sans validation : rien n'est enregistré
+const gmTry = u => u === S.uid && !gmPupil(u) && canCheck();
+const gmRec = u => gmTry(u) ? {} : canAct(u) ? S.members[u]?.gm || {} : LS.get('pap-gm-' + u, {});
 // l'heure du serveur : changer l'heure du téléphone n'ouvre pas les jeux
 const SRV = { off: 0, ok: !SOLO, at: 0 };
 async function srvSync() {
@@ -2861,21 +2863,30 @@ const GAMES = { m: ['La mémoire des lettres', 'Retrouve les paires de lettres a
   n: ['La mémoire des chiffres', 'Relie chaque chiffre arabe au nôtre.', 'alif'], p: ['Les chiffres jumeaux', 'Ils se ressemblent : trouve le bon, vite !', 'clock'], q: ['Les chiffres dans l’ordre', 'Range les chiffres, du plus petit au plus grand.', 'target'], r: ['Le chiffre qui manque', 'Trouve le chiffre caché dans la suite.', 'spark'],
   o: ['Les sourates dans l’ordre', 'Remets les sourates dans le bon ordre.', 'book'] };
 const gmWhat = u => hzStat(u).a ? 'une révision' : 'une séance';
+const gmTabs = () => `<div class="filters gtb">${GTABS.map(([k, l]) => `<button class="chip" data-act="gtab" data-v="${k}" aria-pressed="${k === (S.gtab || 'l')}">${l}</button>`).join('')}</div>`;
+const gmIn = k => GTABS.find(x => x[0] === (S.gtab || 'l'))[2].includes(k);
+function trySheet() {
+  if (!gmTry(S.uid)) return; clearTimeout(GM?.to); GM = null;
+  sheet('Tester les jeux', `<p class="mute">Essaie-les librement : pas besoin de validation, et rien n’est enregistré. Seuls les parents voient ce bouton.</p><div class="gmt">${gmTabs()}
+  <div class="gmg">${Object.entries(GAMES).filter(([k]) => gmIn(k)).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(S.uid)}"><i>${I[x[2]] || I.spark}</i><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div></div>`);
+}
 function gameSec(u) {
+  if (gmTry(u) && S.tab === 'suivi') return `<section class="sec"><div class="card row gmx"><span class="mic">${I.spark}</span><div class="grow"><h3>Les mini-jeux des enfants</h3><p class="small mute">Essaie-les toi-même, sans validation.</p></div><button class="btn sm pri" data-act="gtry">Tester</button></div></section>`;
   if (!gmPlay(u)) return ''; const g = gmState(u), me = u === S.uid, act = canAct(u), rec = gmRec(u);
   const best = k => { const L = Object.entries(rec).filter(([x]) => x[0] === k); return L.reduce((n, [, v]) => n + (+v?.n || 0), 0); };
   const top = g.open ? `<p class="gok">${I.check}Débloqués pour aujourd’hui grâce à ${g.p.act === 'revision' ? 'la révision validée' : 'la séance validée'}.</p>`
     : g.pend ? `<p class="small">${canVal(g.pend) ? `<b>${esc(nm(u))} attend ta validation.</b> Écoute ou vérifie sa ${g.pend.act === 'revision' ? 'révision' : 'séance'}, puis valide-la pour ouvrir les jeux.` : `${me ? 'Ta' : 'Sa'} ${g.pend.act === 'revision' ? 'révision' : 'séance'} est envoyée. Dès qu’un parent la valide, les jeux s’ouvrent.`}</p>`
     : `<p class="small">Pour ouvrir les jeux : ${gmWhat(u)}, puis la validation d’un parent. Un seul parent suffit.${act ? '' : ` ${esc(nm(u))} publie depuis son propre compte.`}</p>`;
   return `<section class="sec"><h2><span class="ht">${me ? 'Mes mini-jeux' : 'Ses mini-jeux'} ${hq('jeux', 'Les mini-jeux')}</span></h2><div class="card gms ${g.open ? 'open' : 'shut'}">${top}
-  <div class="filters gtb">${GTABS.map(([k, l]) => `<button class="chip" data-act="gtab" data-v="${k}" aria-pressed="${k === (S.gtab || 'l')}">${l}</button>`).join('')}</div>
-  <div class="gmg">${Object.entries(GAMES).filter(([k]) => GTABS.find(x => x[0] === (S.gtab || 'l'))[2].includes(k)).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(u)}" aria-label="${esc(x[0])}${g.open ? '' : ' (verrouillé)'}"><i>${g.open ? I[x[2]] || I.spark : I.lock}</i><b>${x[0]}</b><small>${best(k) ? pl(best(k), 'partie jouée', 'parties jouées') : x[1]}</small></button>`).join('')}</div>
-  ${!g.open ? `<div class="row wrap" style="margin-top:12px">${g.pend ? `${canVal(g.pend) ? `<button class="btn sm grn" data-act="check" data-p="${esc(g.pend.id)}">${I.check}Je valide</button>` : ''}<button class="btn sm line" data-act="gopost" data-p="${esc(g.pend.id)}">Voir la séance</button>` : !act ? '' : `<button class="btn sm pri" data-act="compose" data-a="${hzStat(u).a ? 'revision' : 'arabe'}" data-u="${esc(u)}">${I.plus}${hzStat(u).a ? 'Faire une révision' : 'Faire une séance'}</button>`}</div>` : ''}</div></section>`;
+  ${gmTabs()}
+  <div class="gmg">${Object.entries(GAMES).filter(([k]) => gmIn(k)).map(([k, x]) => `<button data-act="game" data-g="${k}" data-u="${esc(u)}" aria-label="${esc(x[0])}${g.open ? '' : ' (verrouillé)'}"><i>${g.open ? I[x[2]] || I.spark : I.lock}</i><b>${x[0]}</b><small>${best(k) ? pl(best(k), 'partie jouée', 'parties jouées') : x[1]}</small></button>`).join('')}</div>
+  ${!g.open ? `<div class="row wrap" style="margin-top:12px">${g.pend ? `${canVal(g.pend) ? `<button class="btn sm grn" data-act="check" data-p="${esc(g.pend.id)}">${I.check}Je valide</button>` : ''}<button class="btn sm line" data-act="gopost" data-p="${esc(g.pend.id)}">Voir la séance</button>` : !act ? '' : `<button class="btn sm pri" data-act="compose" data-a="${hzStat(u).a ? 'revision' : 'arabe'}" data-u="${esc(u)}">${I.plus}${hzStat(u).a ? 'Faire une révision' : 'Faire une séance'}</button>`}${gmTry(S.uid) ? '<button class="btn sm line" data-act="gtry">Tester les jeux</button>' : ''}</div>` : ''}</div></section>`;
 }
 let GM = null;
 const shuf = L => { L = [...L]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
 async function gameOpen(k, u, lv) {
-  if (!GAMES[k] || !S.members[u] || !gmPlay(u)) return;
+  if (!GAMES[k] || !S.members[u] || !(gmPlay(u) || gmTry(u))) return;
+  if (gmTry(u)) { clearTimeout(GM?.to); GM = { k, u, lv: lv || 0 }; return lv ? gmStart[k]() : gmMenu(); }
   if (SOLO && !S.demo && (!SRV.ok || Date.now() - SRV.at > 10 * 60e3) && !await srvSync()) return toast('Il faut une connexion internet pour ouvrir les jeux.');
   const g = gmState(u); if (!g.open) { buzz(20); return toast(g.pend ? 'Encore verrouillé : un parent doit d’abord valider.' : `Verrouillé : fais ${gmWhat(u)}, puis demande à un parent de la valider.`); }
   clearTimeout(GM?.to); GM = { k, u, lv: lv || 0 };
@@ -2926,10 +2937,10 @@ function ordTap(s) {
 function gmEnd(v) {
   if (!GM || !$('#sheet').firstElementChild) { GM = null; return; } const { k, u, lv } = GM, key = k + lv, r = gmRec(u)[key], rec = !r || v < +r.b, mem = 'mn'.includes(k); GM.lock = true;
   const x = { n: (+r?.n || 0) + 1, b: rec ? v : +r.b, at: now() };
-  if (canAct(u)) tref(null, 'members', u).update({ gm: { [key]: x } }).catch(e => console.warn(e)); else { LS.set('pap-gm-' + u, { ...gmRec(u), [key]: x }); render(); } buzz(40);
+  if (gmTry(u)) { /* partie d'essai : rien à garder */ } else if (canAct(u)) tref(null, 'members', u).update({ gm: { [key]: x } }).catch(e => console.warn(e)); else { LS.set('pap-gm-' + u, { ...gmRec(u), [key]: x }); render(); } buzz(40);
   const perfect = mem ? v <= [4, 6, 8][lv - 1] + 2 : v === 0;
-  sheet(GAMES[k][0], `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= (perfect ? 3 : v <= (mem ? [4, 6, 8][lv - 1] * 2 : 2) ? 2 : 1) ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${mem ? pl(v, 'coup') : v ? pl(v, 'erreur') : 'Sans faute'}</p><p><b>${perfect ? 'Magnifique !' : 'Bravo !'}</b>${rec && r ? ' Nouveau record.' : ''}</p></div>
-  <div class="duo" style="margin-top:14px"><button class="btn line" data-act="game" data-g="${k}" data-u="${esc(u)}">Changer de niveau</button><button class="btn pri" data-act="glv" data-v="${lv}">${I.loop}Rejouer</button></div>`);
+  sheet(GAMES[k][0], `<div class="empty gme" style="padding:8px 0"><div class="gst">${[1, 2, 3].map(i => `<span class="${i <= (perfect ? 3 : v <= (mem ? [4, 6, 8][lv - 1] * 2 : 2) ? 2 : 1) ? 'on' : ''}">${I.star}</span>`).join('')}</div><p class="big" style="color:var(--leaf)">${mem ? pl(v, 'coup') : v ? pl(v, 'erreur') : 'Sans faute'}</p><p><b>${perfect ? 'Magnifique !' : 'Bravo !'}</b>${rec && r ? ' Nouveau record.' : ''}</p>${gmTry(u) ? '<p class="small mute">Partie d’essai : rien n’est enregistré.</p>' : ''}</div>
+  <div class="duo" style="margin-top:14px"><button class="btn line" data-act="game" data-g="${k}" data-u="${esc(u)}">Changer de niveau</button><button class="btn pri" data-act="glv" data-v="${lv}">${I.loop}Rejouer</button></div>${gmTry(u) ? '<button class="btn line" style="width:100%;margin-top:10px" data-act="gtry">Tester un autre jeu</button>' : ''}`);
 }
 document.addEventListener('change', e => {
   const i = e.target?.dataset?.qg; if (i !== undefined && QG) { QG.L[+i].on = e.target.checked; drawQg(); }
@@ -2957,7 +2968,8 @@ function plusAct(a, t) {
     case 'qgsave': qgSave(); return true;
     case 'game': gameOpen(t.dataset.g, t.dataset.u); return true;
     case 'glv': if (GM) gameOpen(GM.k, GM.u, +t.dataset.v); return true;
-    case 'gtab': S.gtab = t.dataset.v; render(); return true;
+    case 'gtab': S.gtab = t.dataset.v; t.closest('#sheet') ? trySheet() : render(); return true;
+    case 'gtry': trySheet(); return true;
     case 'gpick': gmPick(+t.dataset.i); return true;
     case 'mem': memTap(+t.dataset.i); return true;
     case 'ord': ordTap(+t.dataset.s); return true;
