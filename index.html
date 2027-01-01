@@ -50,18 +50,11 @@ header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:
 .tsw{order:5;flex:1 1 100%;max-width:none;margin-left:0;justify-content:flex-start;gap:9px;min-height:40px;padding:8px 16px;font-size:16px;font-weight:800;background:rgb(255 255 255/.13)}
 .tsw>svg:last-child{margin-left:auto;opacity:.8}}
 claude-share,claude-people{--claude-color:#fff;--claude-background:rgb(255 255 255/.12);--claude-radius:999px;--claude-height:40px;--claude-font-family:Nunito,sans-serif}
-.hero{position:relative;background:var(--green);color:#fff;padding:0 16px 22px;overflow:hidden}
 svg.scene{display:block;width:100%;height:auto;max-height:46vh;border-radius:22px}
-.hero .lvl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:14px}
-.hero h1{font-size:clamp(30px,7vw,44px)}
-.hero .sub{color:#c9d6ee;font-weight:700}
-.pbar{height:12px;border-radius:999px;background:rgb(255 255 255/.18);overflow:hidden;margin-top:10px}
-.pbar i{display:block;height:100%;background:var(--sun);border-radius:999px}
 .sec{padding:18px 16px 0}
 .sec>h2{margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .ht{display:inline-flex;align-items:center;gap:8px;min-width:0}
 .hq{flex:none;width:24px;height:24px;border-radius:50%;border:0;padding:0;background:rgb(232 144 42/.14);color:var(--tomd);font:800 14px/24px Nunito,sans-serif;text-align:center;cursor:pointer}
-.hero .hq{background:rgb(255 255 255/.18);color:#fff}
 .hq:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .bdp .mic{background:#fff6dc;color:#b07c00}
 .bdp .reacts{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
@@ -356,7 +349,6 @@ details summary{cursor:pointer;font-weight:800;min-height:32px}
 :root{--bg:light-dark(#f5f5f2,#0b1a19);--card:light-dark(#ffffff,#10223d);--soft:light-dark(#eef0f3,#172a48);--line:light-dark(#e3e5ea,#243a5c);
 --sh:0 1px 2px rgb(10 30 60/.05),0 10px 30px -8px rgb(15 61 58/.13);--sh2:0 2px 6px rgb(10 30 60/.06),0 18px 40px -12px rgb(15 61 58/.22);--ease:cubic-bezier(.2,.8,.2,1)}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.hero{border-radius:0 0 30px 30px;padding-bottom:24px;box-shadow:0 14px 30px -18px rgb(15 61 58/.6)}
 .sec{padding:24px 16px 0}
 .sec>h2{font-size:20px;margin-bottom:12px}
 .card{border:0;border-radius:24px;padding:18px;box-shadow:var(--sh)}
@@ -368,7 +360,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .btn.pri{box-shadow:0 8px 20px -6px rgb(242 93 10/.55),inset 0 1px 0 rgb(255 255 255/.25)}
 .btn.grn{box-shadow:0 8px 18px -8px rgb(15 61 58/.6),inset 0 1px 0 rgb(255 255 255/.12)}
 .btn.line{background:var(--card);border-color:var(--line)}
-.welcome .btn.line,.hero .btn.line,.btn.line.iback{background:rgb(255 255 255/.06);color:#fff;border-color:rgb(255 255 255/.35)}
+.welcome .btn.line,.btn.line.iback{background:rgb(255 255 255/.06);color:#fff;border-color:rgb(255 255 255/.35)}
 .duo .btn{border-radius:20px;min-height:68px}
 :focus-visible{outline:3px solid rgb(232 144 42/.6);outline-offset:2px}
 .chip{border:2px solid transparent;background:var(--soft);min-height:42px;transition:transform .14s var(--ease),background-color .2s,box-shadow .2s}
@@ -687,6 +679,34 @@ textarea[dir=auto]{line-height:1.55}
 .nws .lnk{display:flex;width:fit-content;align-items:center;gap:6px;padding:4px 0;min-height:36px}.nws .lnk svg{width:16px;height:16px}
 /* un message de passage ne bloque jamais les appuis (cartes des jeux, boutons) */
 #toast{pointer-events:none}
+
+/* ---------- l’accueil en portes ---------- */
+:root[data-portail] header.top,:root[data-portail] body{background:#0f3d3a}
+.portail{position:relative;background:#0f3d3a;color:#fff;padding:10px 0 20px;border-radius:0 0 30px 30px;overflow:hidden}
+.pmotif{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.portail h1{position:relative;font-size:clamp(20px,5.8vw,26px);text-align:center;padding:0 16px;text-wrap:balance}
+.signets{position:relative;display:flex;justify-content:center;gap:8px;padding:12px 16px 10px}
+.signets button{width:52px;height:46px;border:2px solid transparent;border-radius:10px 10px 16px 16px;color:#fff;display:grid;place-items:center;opacity:.75;transition:transform .2s var(--ease),opacity .2s}
+.signets svg{width:24px;height:24px}.signets [aria-pressed=true]{opacity:1;border-color:#f1d08a;transform:translateY(4px)}
+.portes{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px calc(50% - min(37%,150px)) 2px}
+.portes::-webkit-scrollbar{display:none}
+.porte{flex:none;width:min(74vw,300px);width:calc(min(74cqw,300px));position:relative;scroll-snap-align:center;scroll-snap-stop:always;min-height:404px;color:#fff;opacity:.65;transform:scale(.92);transition:transform .3s var(--ease),opacity .3s}
+.portail{container-type:inline-size}.porte.ici{opacity:1;transform:none}
+.parc{position:absolute;inset:0;width:100%;height:100%}
+.pd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:4px;padding:0 24px 20px}
+.pill2{width:118px;height:96px}.pd .ar{font-size:30px;line-height:1.35;font-weight:700}.pd h2{font-size:21px}
+.pd p{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pjauge{width:100%;height:9px;border-radius:9px;background:rgb(255 255 255/.22);overflow:hidden;margin-top:4px}.pjauge i{display:block;height:100%;background:#e9b44c;border-radius:9px}
+.btn.pbtn{background:#e9b44c;color:#2b1c00;margin-top:8px;min-height:46px;padding:8px 18px}
+.pfr{background:none;border:0;color:#fff;font:700 14px Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:34px;cursor:pointer}
+.lants{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.lants>span{display:grid;justify-items:center;gap:1px;font-size:13px;color:var(--mute);padding:4px 0;border-radius:12px}
+.lants .td{background:var(--soft);color:var(--ink)}.lants svg{width:28px;height:38px}.lants .l1{fill:light-dark(#c3c9d2,#3c4f70)}.lants .l2{fill:light-dark(#e9ecef,#1d3152)}.lants .l3{stroke:light-dark(#c3c9d2,#3c4f70);stroke-width:1.8;fill:none}
+.lants .on .l1{fill:#b9821f}.lants .on .l2{fill:#ffd870}.lants .on .l3{stroke:#b9821f}
+.atree .asc{flex:none;width:96px;height:96px;border-radius:18px;overflow:hidden;position:relative}.atree .asc svg{position:absolute;height:100%;width:auto;max-width:none;left:50%;top:0;margin:0;transform:translateX(-50%)}
+.atree .big{font-size:22px}.atree .blm{background:var(--soft);color:var(--ink)}.atree .blm.on{background:linear-gradient(90deg,#d6336c,#b84a00);color:#fff}.atree .blm svg{color:#d6336c}.atree .blm.on svg{color:#fff}
+.frb{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.frb small{display:block;color:var(--mute)}
+.frl{display:grid;gap:8px;margin-top:12px}.fro{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:8px 14px;border:2px solid transparent;border-radius:16px;background:var(--soft);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.fro small{display:block;color:var(--mute);line-height:1.3}.fro svg{width:22px;height:22px;flex:none;visibility:hidden;color:var(--leaf)}.fro[aria-pressed=true]{border-color:var(--leaf)}.fro[aria-pressed=true] svg{visibility:visible}
 
 </style>
 </head>
@@ -1103,10 +1123,10 @@ function hzStat(u) {
   for (const [k, x] of Object.entries(H)) { const s = +k; if (!SR[s] || !x) continue; if (x.st === 'a') { a++; v += SR[s][2]; } else if (x.st === 'e') { e++; v += Math.min(SR[s][2], rcount(x.c)); } }
   return { a, e, v };
 }
-const nextRev = x => x && x.st === 'a' ? addDays(dayStart(+x.r || +x.at || now()), RINT[Math.min(RINT.length - 1, +x.k || 0)]) : Infinity;
+const nextRev = (x, u) => x && x.st === 'a' ? addDays(dayStart(+x.r || +x.at || now()), frSura(x, u) || RINT[Math.min(RINT.length - 1, +x.k || 0)]) : Infinity;
 function dueRevs(u) {
   const H = hzOf(u), end = addDays(dayStart(now()), 1);
-  return Object.entries(H).filter(([k, x]) => SR[+k] && x && x.st === 'a' && nextRev(x) < end).map(([k, x]) => ({ s: +k, at: nextRev(x) })).sort((a, b) => a.at - b.at || b.s - a.s);
+  return Object.entries(H).filter(([k, x]) => SR[+k] && x && x.st === 'a' && nextRev(x, u) < end).map(([k, x]) => ({ s: +k, at: nextRev(x, u) })).sort((a, b) => a.at - b.at || b.s - a.s);
 }
 const rdOf = u => S.members[u]?.rd || {};
 const rdCount = u => Object.entries(rdOf(u)).reduce((n, [k, L]) => n + (SR[+k] ? Math.min(SR[+k][2], rcount(L)) : 0), 0);
@@ -1352,13 +1372,104 @@ async function bcheer(u, b) {
   catch (e) { err(e); } finally { busyDoc.delete('b' + u + b); }
 }
 
+/* ---------- l’accueil : les portes qui coulissent, et le rythme des révisions ---------- */
+// dessins des portes : aucun texte religieux, aucun personnage
+const PILL = {lire:'<path d="M34 92 86 56M94 92 42 56" stroke="#8a5a24" stroke-width="9" stroke-linecap="round"/><path d="M64 32C48 18 26 18 8 24v40c18-6 40-6 56 8 16-14 38-14 56-8V24c-18-6-40-6-56 8z" fill="#fffaf0"/><path d="M64 32v40c16-14 38-14 56-8V24c-18-6-40-6-56 8z" fill="#efe0bd"/><path d="M18 34c12-3 24-2 36 4M18 44c12-3 24-2 36 4M18 54c12-3 24-2 36 4M110 34c-12-3-24-2-36 4M110 44c-12-3-24-2-36 4M110 54c-12-3-24-2-36 4" stroke="#b89a5c" stroke-width="2.500" fill="none" stroke-linecap="round"/>',
+memo:'<path d="M64 6 78 20h20v20l14 14-14 14v20H78L64 102 50 88H30V68L16 54l14-14V20h20z" fill="#e9b44c"/><path d="M64 6 78 20h20v20l14 14-14 14v20H78L64 102z" fill="#cf9430"/><circle cx="64" cy="54" r="24" fill="#fffaf0"/><path d="m53 54 8 8 15-16" stroke="#7a3f9c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+rev:'<circle cx="64" cy="48" r="34" fill="none" stroke="#fffaf0" stroke-width="2.500"/>'+Array.from({length:14},(_,i)=>{const a=i/14*6.283+1.57;return `<circle cx="${(64+34*Math.cos(a)).toFixed(1)}" cy="${(48+34*Math.sin(a)).toFixed(1)}" r="6.500" fill="${i<9?'#e9b44c':'#d8ecea'}"/>`}).join('')+'<path d="M64 88v8" stroke="#fffaf0" stroke-width="3"/><path d="M58 96h12l3 8H55z" fill="#e9b44c"/>',
+ar:'<rect x="8" y="26" width="52" height="60" rx="10" fill="#fffaf0" transform="rotate(-8 34 56)"/><rect x="66" y="22" width="52" height="60" rx="10" fill="#f3dfb4" transform="rotate(7 92 52)"/><text x="33" y="68" font-family="Amiri,serif" font-weight="700" font-size="42" text-anchor="middle" fill="#8a4b00">ب</text><text x="92" y="64" font-family="Amiri,serif" font-weight="700" font-size="42" text-anchor="middle" fill="#8a4b00">ج</text>',
+cours:'<rect x="18" y="72" width="92" height="20" rx="4" fill="#8a5a24"/><path d="M26 77h80v10H26z" fill="#fffaf0"/><rect x="26" y="50" width="80" height="20" rx="4" fill="#e9b44c"/><path d="M26 55h72v10H26z" fill="#fffaf0"/><rect x="20" y="28" width="82" height="20" rx="4" fill="#12504b"/><path d="M28 33h74v10H28z" fill="#fffaf0"/><path d="M78 28v26l6-5 6 5V28z" fill="#c8452f"/>'};
+const PAR = { lecture: ['lire', 'القراءة', '#235a9c'], memo: ['memo', 'الحفظ', '#74409a'], revision: ['rev', 'المراجعة', '#0c6f7b'], arabe: ['ar', 'اللغة العربية', '#a85a00'], cours: ['cours', 'الدروس', '#237a48'] };
+const PMOTIF = '<svg class="pmotif" width="100%" height="100%" aria-hidden="true"><defs><pattern id="pmo" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f6dd9f" stroke-width="1.5"><path d="M14 14h28v28H14z"/><path d="M28 8.2 47.8 28 28 47.8 8.2 28z"/><path d="M28 8.2V0M28 47.8V56M8.2 28H0M47.8 28H56"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pmo)"/></svg>';
+const PARC = c => `<svg class="parc" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 384V150C0 84 92 62 150 0c58 62 150 84 150 150v234q0 16-16 16H16q-16 0-16-16z" fill="${c}"/><path d="M14 378V154C14 98 98 74 150 20c52 54 136 78 136 134v224q0 8-8 8H22q-8 0-8-8z" fill="none" stroke="#f1d08a" stroke-width="2"/></svg>`;
+// où j’en suis dans chaque activité : [phrase, avancée en %, bouton, cours à ouvrir]
+function porteInfo(k) {
+  const u = S.uid, H = hzOf(u), hs = hzStat(u);
+  if (k === 'lecture') {
+    if (!lastOf(u, 'lecture')) return ['Choisis une sourate et commence', null, 'Commencer à lire'];
+    const x = suggest('lecture', u, 0), n = SR[x.s][2];
+    return x.a > 1 ? [`${srName(x.s)}, verset ${x.a - 1} sur ${n}`, (x.a - 1) / n * 100, 'Continuer ma lecture'] : [`La suite : ${srName(x.s)}`, 0, 'Continuer ma lecture'];
+  }
+  if (k === 'memo') {
+    const s = +Object.keys(H).find(i => SR[+i] && H[i]?.st === 'e');
+    if (s) { const c = hzCount(H[s], s); return [`${srName(s)}, ${pl(c, 'verset')} sur ${SR[s][2]}`, c / SR[s][2] * 100, 'Apprendre la suite']; }
+    return hs.a ? [`${pl(hs.a, 'sourate')} acquise${hs.a > 1 ? 's' : ''} sur 114`, hs.a / 114 * 100, 'Commencer une sourate'] : ['Choisis ta première sourate', null, 'Commencer à apprendre'];
+  }
+  if (k === 'revision') {
+    if (!hs.a) return ['Tes sourates acquises viendront ici', null, 'Faire une révision'];
+    const d = dueRevs(u).length; if (d) return [`${pl(d, 'sourate')} à revoir aujourd’hui`, (hs.a - d) / hs.a * 100, 'Réviser maintenant'];
+    const nx = Math.min(...Object.entries(H).filter(([i]) => SR[+i]).map(([, x]) => nextRev(x, u)));
+    return [`Tout est revu. Prochaine : ${fmtShort(nx)}`, 100, 'Réviser quand même'];
+  }
+  const ar = k === 'arabe', L = lettersOf(u).length, c = crsSorted(u).find(x => (x.c.dom === 'arabe') === ar && x.p.started && !x.p.fin);
+  if (c) return [`${c.c.name} : ${progTxt(c.p)}`, c.p.tot ? c.p.pct : null, ar ? 'Reprendre la leçon' : 'Reprendre mon cours', c.c.id];
+  if (ar && L && exOn(u)) return [`${pl(L, 'lettre')} sur 28`, L / 28 * 100, 'Continuer'];
+  return [ACT[k][4], null, ar ? 'Commencer une leçon' : 'Commencer un cours'];
+}
+const PT = { i: 0, set: 0, t: 0 };
+function portesHtml() {
+  return `<section class="portail">${PMOTIF}<h1>Que veux-tu apprendre aujourd’hui ?</h1>
+  <div class="signets" role="group" aria-label="Aller à une activité">${ACTS.map((a, i) => `<button data-act="pgo" data-i="${i}" style="background:${PAR[a[0]][2]}" aria-label="${a[1]}" aria-pressed="${i === PT.i}">${I[a[2]]}</button>`).join('')}</div>
+  <div class="portes" id="portes" tabindex="0" role="group" aria-label="Les activités, à faire coulisser">${ACTS.map((a, i) => { const [d, ar, col] = PAR[a[0]], [txt, pc, btn, cid] = porteInfo(a[0]); return `<article class="porte ${i === PT.i ? 'ici' : ''}" data-i="${i}">${PARC(col)}<div class="pd"><svg class="pill2" viewBox="0 0 128 104" aria-hidden="true">${PILL[d]}</svg><span class="ar" lang="ar" dir="rtl">${ar}</span><h2>${a[1]}</h2><p dir="auto">${esc(txt)}</p>${pc == null ? '' : `<div class="pjauge"><i style="width:${Math.max(0, Math.min(100, pc)).toFixed(0)}%"></i></div>`}
+   <button class="btn pbtn" data-act="compose" data-a="${a[0]}" ${cid ? `data-c="${esc(cid)}"` : ''}>${btn}</button>${a[0] === 'revision' ? '<button class="pfr" data-act="frsheet">Régler la fréquence</button>' : ''}</div></article>`; }).join('')}</div></section>`;
+}
+const ptX = (P, i) => { const e = P.children[i]; return e.offsetLeft - (P.clientWidth - e.offsetWidth) / 2; };
+function ptMark(P, i) { PT.i = i; [...P.children].forEach((e, k) => e.classList.toggle('ici', k === i)); document.querySelectorAll('.signets button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+function ptGo(i) { const P = $('#portes'); if (P) P.scrollTo({ left: ptX(P, Math.max(0, Math.min(ACTS.length - 1, i))), behavior: reduced() ? 'auto' : 'smooth' }); }
+// après chaque affichage : on garde la porte choisie
+function ptSync() { const P = $('#portes'); if (!P) return; P.scrollLeft = ptX(P, PT.i); PT.set = P.scrollLeft; }
+// pendant que le doigt fait coulisser, on attend avant de redessiner
+const ptBusy = () => !!$('#portes') && now() - PT.t < 220;
+document.addEventListener('scroll', e => {
+  const P = e.target; if (P?.id !== 'portes' || Math.abs(P.scrollLeft - PT.set) < 2) return;
+  PT.set = -9; PT.t = now(); const c = P.scrollLeft + P.clientWidth / 2; let k = 0, d = 1e9;
+  [...P.children].forEach((x, i) => { const g = Math.abs(x.offsetLeft + x.offsetWidth / 2 - c); if (g < d) { d = g; k = i; } });
+  if (k !== PT.i) ptMark(P, k);
+}, { capture: true, passive: true });
+// toucher une porte sur le côté l’amène au milieu, sans ouvrir de séance
+document.addEventListener('click', e => { const p = e.target.closest?.('.porte:not(.ici)'); if (p) { e.stopPropagation(); e.preventDefault(); ptGo(+p.dataset.i); } }, true);
+document.addEventListener('keydown', e => { if (e.target?.id === 'portes' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ptGo(PT.i + (e.key === 'ArrowRight' ? 1 : -1)); } });
+addEventListener('resize', ptSync);
+
+// ma semaine en sept lanternes : allumée quand une séance a été faite ce jour-là
+function lanternes(u) {
+  const ws = weekStart(now()), on = new Set(S.posts.filter(p => p.by === u && isSess(p) && p.at >= ws).map(p => dkey(p.at))), td = dkey(now());
+  const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+  return `<div class="lants">${J.map((j, i) => { const k = dkey(addDays(ws, i) + 12 * 36e5), o = on.has(k); return `<span class="${o ? 'on' : ''} ${k === td ? 'td' : ''}"><svg viewBox="0 0 34 46" aria-hidden="true"><path class="l1" d="M16 0h2v7h-2zM9 14c0-5 5-5 8-8 3 3 8 3 8 8z"/><path class="l2" d="M7 14h20l-3 22H10z"/><path class="l3" d="M17 14v22M10 25h14"/><path class="l1" d="M9 36h16v4H9z"/></svg><b aria-hidden="true">${j[0].toUpperCase()}</b><span class="vh">${j} : ${o ? 'séance faite' : 'pas de séance'}</span></span>`; }).join('')}</div>`;
+}
+
+/* ---------- le rythme des révisions ---------- */
+// fr : 0 ou absent = progressif (RINT, le réglage de départ) ; sinon un nombre de jours fixe. Une sourate peut avoir le sien (hz[s].f).
+const FRMAX = 365, FRL = [[0, 'Progressif'], [1, 'Tous les jours'], [3, 'Tous les 3 jours'], [7, 'Chaque semaine'], [14, 'Toutes les 2 semaines'], [30, 'Chaque mois']];
+const frOk = n => Number.isInteger(n) && n >= 0 && n <= FRMAX;
+const frOf = u => { const f = S.members[u]?.fr; return frOk(f) ? f : 0; };
+const frSura = (x, u) => frOk(x?.f) ? x.f : frOf(u);
+const frLab = f => (FRL.find(x => x[0] === f) || [0, `Tous les ${f} jours`])[1];
+const frTxt = f => f ? frLab(f).toLowerCase() : 'après 1, 3, 7, 14, 30 puis 60 jours';
+function frSheet(u, s) {
+  u = S.members[u] && canAct(u) ? u : S.uid; const x = s && hzOf(u)[s], cur = s ? (frOk(x?.f) ? x.f : -1) : frOf(u), per = cur > 0 && !FRL.some(f => f[0] === cur);
+  const own = !s ? Object.entries(hzOf(u)).filter(([k, h]) => SR[+k] && h?.st === 'a' && frOk(h.f)) : [];
+  const opt = (v, t, d) => `<button class="fro" data-act="frset" data-u="${esc(u)}" data-s="${s || ''}" data-v="${v}" aria-pressed="${cur === v}"><span><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span>${I.check}</button>`;
+  sheet(s ? 'Fréquence : ' + srName(s) : 'Fréquence des révisions', `<p class="mute">${s ? 'Ce choix compte seulement pour cette sourate.' : `Quand Pas à pas doit-il reproposer les sourates acquises${u === S.uid ? '' : ' de ' + esc(nm(u))} ?`}</p>
+  <div class="frl">${s ? opt(-1, 'Comme les autres sourates', esc(frLab(frOf(u)))) : ''}${FRL.map(([v, l]) => opt(v, l, v ? '' : 'Réglage de départ : après 1, 3, 7, 14, 30 puis 60 jours')).join('')}</div>
+  <form data-act="frform" data-u="${esc(u)}" data-s="${s || ''}" class="two al" style="margin-top:12px"><label class="f">Autre : tous les… jours<input type="number" id="fr-n" inputmode="numeric" min="1" max="${FRMAX}" value="${per ? cur : ''}" placeholder="ex. 10"></label><button class="btn line">Choisir</button></form>
+  ${own.length ? `<p class="small mute" style="margin-top:12px">Avec leur propre fréquence : ${own.map(([k, h]) => `${esc(srName(+k))} (${esc(frLab(h.f).toLowerCase())})`).join(', ')}.</p>` : ''}
+  ${s ? '' : '<p class="small mute" style="margin-top:8px">Pour une seule sourate : touche-la dans Suivi.</p>'}`);
+}
+async function frSet(u, s, v) {
+  if (!canAct(u)) return; if (!(v === -1 && s) && !frOk(v)) return toast(`Choisis un nombre entre 1 et ${FRMAX}.`);
+  if (s && hzOf(u)[s]?.st !== 'a') return;
+  try { await tref(null, 'members', u).update(s ? { hz: { [s]: { f: v < 0 ? null : v } } } : { fr: v || null }); closeSheet(); toast(v < 0 ? srName(s) + ' suit le réglage général.' : (s ? srName(s) + ' : ' : 'Révisions : ') + frLab(v).toLowerCase() + '.'); } catch (e) { err(e); }
+}
+
 /* ---------- rendu ---------- */
 function render() { renderView(); }
 function renderView() {
   const ae = document.activeElement;
   if (ae && view.contains(ae) && ae.matches('input,textarea,select')) { pending = true; return; }
   pending = false;
-  $('#demo').classList.toggle('hidden', !S.demo);
+  if (S.tab === 'home' && ptBusy()) { clearTimeout(PT.w); PT.w = setTimeout(render, 240); return; }
+  $('#demo').classList.toggle('hidden', !S.demo); document.documentElement.toggleAttribute('data-portail', !!(S.tid && S.tribe && !S.loading && isMember() && S.tab === 'home'));
   const inTribe = !!(S.tid && S.tribe) && !S.loading, member = inTribe && isMember();
   $('#tabs').classList.toggle('hidden', !member);
   $('#bell').classList.toggle('hidden', !member); $('#help').classList.toggle('hidden', !member);
@@ -1376,7 +1487,7 @@ function renderView() {
   const newCount = S.posts.filter(p => p.by !== S.uid && p.pb !== S.uid && p.at > lastSeen()).length;
   const nb = $('#nb'); nb.textContent = newCount; nb.classList.toggle('hidden', !newCount || S.tab === 'feed');
   view.innerHTML = ({ home, feed, suivi, cercle, defis }[S.tab] || home)(C);
-  apSync();
+  apSync(); ptSync();
   if (S.tab !== renderView.lt) { renderView.lt = S.tab; view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); clearTimeout(renderView.et); renderView.et = setTimeout(() => view.classList.remove('enter'), 600); }
 }
 document.addEventListener('focusout', () => setTimeout(() => { if (pending) render(); }, 0));
@@ -1433,25 +1544,23 @@ function home(C) {
   const resume = [S.uid, ...kids].flatMap(u => courses().map(c => ({ u, c, p: crsProg(u, c.id) }))).filter(x => x.p && x.p.started && !x.p.fin).sort((a, b) => b.p.at - a.p.at).slice(0, 3);
   const qd = [S.uid, ...kids].filter(exOn).map(u => [u, qzDue(u).length]).filter(([, n]) => n), nRev = revs.length + qd.reduce((a, [, n]) => a + n, 0);
   const listen = S.posts.find(p => isSess(p) && p.audio && p.by !== S.uid && p.pb !== S.uid && p.at >= now() - 7 * DAY && !p.cheers?.[S.uid] && !p.checks?.[S.uid]);
-  return `<section class="hero">${scene(C.li, C.prog, [...C.actsWeek].map(actCol), 360, 210, B.on)}
-  <div class="lvl"><div><p class="sub ht">L’arbre du cercle ${hq('arbre', 'L’arbre du cercle')}</p><h1>${esc(LEVELS[C.li][1])}</h1></div>
-  <div style="text-align:right"><div class="big">${fmtN(C.points)}</div><p class="sub small">points du cercle</p></div></div>
-  <div class="pbar" role="progressbar" aria-valuenow="${Math.round(C.prog * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de l’arbre"><i style="width:${Math.round(C.prog * 100)}%"></i></div>
-  <p class="sub small" style="margin-top:6px">${C.nextAt ? `Encore ${fmtN(Math.ceil(C.nextAt - C.points))} points pour « ${esc(LEVELS[C.li + 1][1])} »` : 'Niveau maximum : votre verger est au complet !'}</p>
-  <button class="blm ${B.on ? 'on' : ''}" data-act="${SOLO && !B.need && !S.demo ? 'invite' : 'treehelp'}">${I.flower}<span>${B.on ? `Le cercle est en fleur aujourd’hui ! +${BLOOM_PTS} points pour l’arbre` : B.need ? `Floraison du jour : ${B.act.length}/${B.need} · encore ${pl(B.need - B.act.length, 'membre')} pour faire fleurir l’arbre` : 'Invite un proche : à deux, l’arbre peut fleurir'}</span><span class="go" aria-hidden="true">›</span><span class="vh"> · Comment ça marche</span></button></section>
+  return `${portesHtml()}
   ${SOLO && !S.demo ? (protectCard() || pushCard() || installCard()) : ''}
   ${calCard(S.uid)}
   ${nudges.length ? `<div class="sec"><p class="coach pop">${esc(nudges.join(', '))} ${nudges.length > 1 ? 't’envoient' : 't’envoie'} un coup de pouce : fais ta séance aujourd’hui !</p></div>` : ''}
   <section class="sec"><div class="card"><div class="row">
    <div class="ring" style="--p:${me.status === 'late' ? 100 : pct.toFixed(0)};--c:var(--${STC[me.status] || 'ok'})"><b>${me.status === 'late' ? '<span>!</span>retard' : `<span>${Math.max(0, daysLeft)}</span>jour${daysLeft > 1 ? 's' : ''}`}</b></div>
-   <div class="grow"><h3>${statusTxt}</h3><p class="mute small">${me.status === 'late' ? 'Une séance, même courte, remet ton compteur à zéro.' : `Prochaine séance avant ${esc(fmtDay(me.due - 1))}.`}</p></div></div>
+   <div class="grow"><h3>${statusTxt}</h3><p class="mute small">${me.status === 'late' ? 'Une séance, même courte, remet ton compteur à zéro.' : dkey(me.due - 1) === dkey(now()) ? 'Fais ta séance aujourd’hui, avant minuit.' : `Prochaine séance avant la fin de ${esc(fmtDay(me.due - 1))}.`}</p></div></div>
    <div class="wkt"><div class="row" style="justify-content:space-between"><b class="ht">Ma semaine ${hq('rythme', 'Le rythme et la semaine')}</b><span class="small ${me.weekOk ? 'tp' : 'mute'}">${me.weekOk ? 'Semaine au top !' : 'jusqu’à dimanche soir'}</span></div>
+   ${lanternes(S.uid)}
    <div><p class="small"><b>${g}</b> / ${pl(nd, 'séance')}${w.j ? ' (joker compris)' : ''}</p><div class="bar"><i style="width:${g / nd * 100}%;background:var(--leaf)"></i></div></div>
    <div><p class="small"><b>${w.min}</b> / ${me.goal || goalOf(S.uid)} minutes${w.j && w.min < (me.goal || 0) ? ' · pas obligatoire avec ton joker' : ''}</p><div class="bar"><i style="width:${Math.min(100, w.min / (me.goal || goalOf(S.uid)) * 100)}%;background:var(--tom)"></i></div></div></div>
-   <button class="btn pri big1" style="width:100%;margin-top:14px" data-act="compose">${I.plus || ''}Nouvelle séance</button>
-   <div class="qa">${ACTS.map(a => `<button data-act="compose" data-a="${a[0]}" style="--ac:${a[3]}"><i>${I[a[2]]}</i><span>${actBtn(a[1])}</span></button>`).join('')}</div>
    <div class="row" style="margin-top:12px;justify-content:space-between"><span class="small mute">${ic('flame')} Série : <b>${pl(me.dayStreak || 0, 'jour')}</b> de suite</span>
    <button class="btn sm line" data-act="joker" ${jokLeft ? '' : 'disabled'}>Joker (${jokLeft})</button></div></div></section>
+  <section class="sec"><div class="card atree"><div class="row"><span class="asc">${scene(C.li, C.prog, [...C.actsWeek].map(actCol), 360, 210, B.on)}</span><div class="grow"><div class="row" style="justify-content:space-between"><h3 class="ht">${esc(LEVELS[C.li][1])} ${hq('arbre', 'L’arbre du cercle')}</h3><b class="big">${fmtN(C.points)}</b></div>
+   <p class="small mute">L’arbre du cercle</p><div class="bar" style="margin-top:6px" role="progressbar" aria-valuenow="${Math.round(C.prog * 100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progression de l’arbre"><i style="width:${Math.round(C.prog * 100)}%"></i></div>
+   <p class="small mute" style="margin-top:4px">${C.nextAt ? `Encore ${fmtN(Math.ceil(C.nextAt - C.points))} points pour « ${esc(LEVELS[C.li + 1][1])} »` : 'Niveau maximum : votre verger est au complet !'}</p></div></div>
+  <button class="blm ${B.on ? 'on' : ''}" data-act="${SOLO && !B.need && !S.demo ? 'invite' : 'treehelp'}">${I.flower}<span>${B.on ? `Le cercle est en fleur aujourd’hui ! +${BLOOM_PTS} points pour l’arbre` : B.need ? `Floraison du jour : ${B.act.length}/${B.need} · encore ${pl(B.need - B.act.length, 'membre')} pour faire fleurir l’arbre` : 'Invite un proche : à deux, l’arbre peut fleurir'}</span><span class="go" aria-hidden="true">›</span><span class="vh"> · Comment ça marche</span></button></div></section>
   ${resume.length ? `<section class="sec"><h2><span class="ht">Reprendre ${hq('cours', 'Les cours et les livres')}</span></h2><div class="card wk">${resume.map(resumeRow).join('')}</div></section>` : ''}
   ${kids.length ? `<section class="sec"><h2><span class="ht">Mes enfants ${hq('enfants', 'Les profils enfants et leurs appareils')}</span></h2><div class="card wk">${kids.map(u => { const m = C.per[u]; return `<div class="r">${av(u, 'sm', STC[m.status])}<div><div class="row" style="justify-content:space-between"><b>${esc(nm(u))}</b><span class="small s-${m.status}" style="font-weight:800">${STL[m.status]}</span></div>
     <div class="bar" style="margin-top:4px"><i style="width:${Math.min(100, m.minWeek / m.goal * 100)}%;background:${m.minWeek >= m.goal ? 'var(--leaf)' : 'var(--tom)'}"></i></div>
@@ -1625,7 +1734,8 @@ function suivi(C) {
   ${gameSec(u)}
   ${due.size ? `<section class="sec"><h2>À réviser aujourd’hui <small>${due.size}</small></h2><div class="card"><div class="chips">${[...due].map(s => `<button class="chip due" data-act="${act ? 'compose' : 'sura'}" data-a="revision" data-u="${esc(u)}" data-s="${s}">${ic('loop', 16)}${esc(srName(s))}</button>`).join('')}</div>
    ${act ? `<button class="btn line" style="width:100%;margin-top:12px" data-act="compose" data-a="revision" data-u="${esc(u)}" data-s="${[...due].join(',')}">${I.loop}Tout réviser en une séance</button>` : ''}
-   <p class="small mute" style="margin-top:8px">Après chaque révision, la suivante est proposée un peu plus tard : 1, 3, 7, 14, 30 puis 60 jours.</p></div></section>` : ''}
+   <p class="small mute" style="margin-top:8px">${frOf(u) ? 'Fréquence choisie : ' + esc(frTxt(frOf(u))) + '.' : 'Après chaque révision, la suivante est proposée un peu plus tard : 1, 3, 7, 14, 30 puis 60 jours.'}</p></div></section>` : ''}
+  ${act && hs.a ? `<section class="sec"><button class="card row frb" data-act="frsheet" data-u="${esc(u)}"><span class="mic">${I.loop}</span><span class="grow"><b>Fréquence des révisions</b><small>${esc(frLab(frOf(u)))}${frOf(u) ? '' : ' (réglage de départ)'}</small></span><span aria-hidden="true">›</span></button></section>` : ''}
   <section class="sec"><h2>Mémorisation <small>${hs.a} / 114</small></h2>
   <div class="filters">${FL.map(([k, l]) => `<button class="chip" data-act="sfilter" data-f="${k}" aria-pressed="${f === k}">${l}</button>`).join('')}<button class="chip" data-act="sorder" aria-label="Changer l’ordre">${S.sorder < 0 ? '114 → 1' : '1 → 114'}</button></div>
   <div class="card slist">${list.length ? list.map(row).join('') : `<p class="mute" style="padding:8px">${f === 'mine' ? (act ? 'Aucune sourate commencée. Touche « Toutes » pour en choisir une, ou publie une séance de mémorisation.' : 'Aucune sourate commencée pour l’instant.') : f === 'due' ? 'Rien à réviser aujourd’hui.' : 'Aucune sourate ici.'}</p>`}</div></section>
@@ -1663,7 +1773,7 @@ function quizSec(u, act) {
    ${Q.length ? `<details style="margin-top:12px"><summary>Voir les questions</summary><div class="qzl">${Q.slice(0, 60).map(q => { const c = q.cid && S.tribe.courses?.[q.cid]; return `<div class="qzi"><p dir="auto">${qzHtml(q)}</p><div class="row" style="justify-content:space-between"><span class="small mute">${c ? esc(c.name) + ' · ' : ''}${qzNext(q) < addDays(dayStart(now()), 1) ? 'à revoir aujourd’hui' : 'revient le ' + esc(fmtShort(qzNext(q)))}</span>${act || q.pb === S.uid ? `<button class="rc" data-act="qzdel" data-q="${esc(q.id)}" aria-label="Supprimer la question">${I.trash}</button>` : ''}</div></div>`; }).join('')}</div></details>` : ''}</div></section>`;
 }
 function suraSheet(s) {
-  const u = S.members[S.who] ? S.who : S.uid, x = hzOf(u)[s] || {}, act = canAct(u), n = x.st === 'a' ? SR[s][2] : hzCount(x, s), nr = nextRev(x), rd = rcount(rdOf(u)[s]);
+  const u = S.members[S.who] ? S.who : S.uid, x = hzOf(u)[s] || {}, act = canAct(u), n = x.st === 'a' ? SR[s][2] : hzCount(x, s), nr = nextRev(x, u), rd = rcount(rdOf(u)[s]);
   sheet(`${s}. ${srName(s)}`, `<p class="ar big" style="text-align:center;margin:-4px 0 10px">${esc(srAr(s))}</p>
   <p class="mute" style="text-align:center">${pl(SR[s][2], 'verset')}${u !== S.uid ? ' · suivi de ' + esc(nm(u)) : ''}</p>
   <div class="card" style="margin-top:14px"><p><b>Mémorisation :</b> ${x.st === 'a' ? 'acquise' : x.st === 'e' ? `en cours (${n} / ${SR[s][2]} versets)` : 'pas commencée'}</p>
@@ -1672,7 +1782,7 @@ function suraSheet(s) {
    <p style="margin-top:8px"><b>Lecture :</b> ${rd >= SR[s][2] ? 'lue en entier' : rd ? `${rd} / ${SR[s][2]} versets lus` : 'pas encore lue'}</p></div>
   ${act ? `<div style="display:grid;gap:10px;margin-top:14px">
    <div class="seg s3" role="group" aria-label="État de la sourate"><button data-act="sst" data-s="${s}" data-v="" aria-pressed="${!x.st}">Pas commencée</button><button data-act="sst" data-s="${s}" data-v="e" aria-pressed="${x.st === 'e'}">En cours</button><button data-act="sst" data-s="${s}" data-v="a" aria-pressed="${x.st === 'a'}">Acquise</button></div>
-   <div class="duo">${x.st === 'a' ? `<button class="btn grn" data-act="compose" data-a="revision" data-u="${esc(u)}" data-s="${s}">${I.loop}Réviser</button>` : `<button class="btn grn" data-act="compose" data-a="memo" data-u="${esc(u)}" data-s="${s}">${I.star}Mémoriser</button>`}<button class="btn line" data-act="compose" data-a="lecture" data-u="${esc(u)}" data-s="${s}">${I.book}Lire</button></div></div>` : ''}`);
+   <div class="duo">${x.st === 'a' ? `<button class="btn grn" data-act="compose" data-a="revision" data-u="${esc(u)}" data-s="${s}">${I.loop}Réviser</button>` : `<button class="btn grn" data-act="compose" data-a="memo" data-u="${esc(u)}" data-s="${s}">${I.star}Mémoriser</button>`}<button class="btn line" data-act="compose" data-a="lecture" data-u="${esc(u)}" data-s="${s}">${I.book}Lire</button></div>${x.st === 'a' ? `<button class="btn line" data-act="frsheet" data-u="${esc(u)}" data-s="${s}">Fréquence : ${esc(frLab(frSura(x, u)).toLowerCase())}</button>` : ''}</div>` : ''}`);
 }
 
 /* ---------- défis, match et trophées ---------- */
@@ -1802,10 +1912,10 @@ function treeHelp() {
 const HELP = [
   ['inviter', 'Créer son cercle et inviter', ['Touche « Créer notre cercle », donne-lui un nom, puis ton prénom.', 'Pour inviter un proche, touche « Inviter un proche » (onglet Cercle) : il reçoit un lien par WhatsApp ou SMS.', 'Il touche le lien, tape son prénom et choisit son équipe.', 'Pour un enfant, c’est le parent qui crée son profil : voir « Les profils enfants ».']],
   ['enfants', 'Les profils enfants et leurs appareils', ['Dans l’onglet Cercle, touche « Ajouter le profil d’un enfant ».', 'Quand tu publies, choisis pour qui est la séance : toi ou ton enfant.', 'Ton enfant a son propre suivi, ses badges et son équipe.', 'Il a un téléphone ou une tablette ? Dans « Gérer », touche « Relier un appareil » : un code à taper sur son appareil, et il publie lui-même. Tu peux relier plusieurs appareils, et les déconnecter à tout moment.']],
-  ['publier', 'Publier une séance', ['Touche le bouton orange en bas au milieu, ou « Nouvelle séance » sur l’accueil.', 'Choisis l’activité : lecture, mémorisation, révision, langue arabe ou cours.', 'Indique ce que tu as fait (la sourate et les versets, la leçon…) et le temps passé.', 'Si tu veux, enregistre ta récitation (avec une pause si besoin), joins un vocal à ton mot ou ajoute une photo de ton cahier, puis publie : ton cercle la voit tout de suite.']],
+  ['publier', 'Publier une séance', ['Touche le bouton orange en bas au milieu, ou le bouton d’une porte sur l’accueil.', 'Choisis l’activité : lecture, mémorisation, révision, langue arabe ou cours.', 'Indique ce que tu as fait (la sourate et les versets, la leçon…) et le temps passé.', 'Si tu veux, enregistre ta récitation (avec une pause si besoin), joins un vocal à ton mot ou ajoute une photo de ton cahier, puis publie : ton cercle la voit tout de suite.']],
   ['ecouter', 'Écouter, encourager et valider', ['Dans le fil, touche le bouton lecture pour écouter une récitation.', 'Encourage d’un geste : Bravo, Continue, Fier de toi, ou un petit mot.', 'Sous une séance, « Répondre » répond à un mot précis, « Modifier » corrige le tien, et le micro envoie un vocal, par exemple pour montrer une correction.', 'Un parent peut valider la séance d’un enfant : « J’ai écouté, je valide ». La séance rapporte alors des points en plus.']],
   ['mots', 'Les petits mots et les vocaux', ['Sous une séance, écris un petit mot, ou touche « Répondre » pour répondre à une personne précise.', 'Touche « Modifier » pour corriger ton mot : la mention « modifié » apparaît à côté.', 'Touche le micro pour envoyer un vocal. « Pause » arrête l’enregistrement, « Reprendre » le continue, « Terminer » le prépare à l’envoi.', 'Tu peux aussi joindre un vocal à ta séance quand tu la publies.']],
-  ['suivi', 'Le suivi et les révisions', ['L’onglet Suivi montre les avancées de chacun : touche un prénom en haut.', 'Les sourates passent toutes seules « en cours » puis « acquises » avec les séances de mémorisation. Tu peux aussi changer leur état en touchant une sourate.', 'Une sourate acquise revient « à réviser » au bon moment : 1, 3, 7, 14, 30 puis 60 jours après chaque révision.', 'La lecture complète avance avec les séances de lecture. Les lettres de l’alphabet se cochent d’un geste.']],
+  ['suivi', 'Le suivi et les révisions', ['L’onglet Suivi montre les avancées de chacun : touche un prénom en haut.', 'Les sourates passent toutes seules « en cours » puis « acquises » avec les séances de mémorisation. Tu peux aussi changer leur état en touchant une sourate.', 'Une sourate acquise revient « à réviser » au bon moment : 1, 3, 7, 14, 30 puis 60 jours après chaque révision.', 'Tu peux changer ce rythme avec « Fréquence des révisions », pour toutes tes sourates, ou pour une seule en la touchant.', 'La lecture complète avance avec les séances de lecture. Les lettres de l’alphabet se cochent d’un geste.']],
   ['cours', 'Les cours et les livres', ['Ajoutez ce que vous étudiez : un cours audio (ou vidéo) avec son nombre de cours, ou un livre avec son nombre de pages. Seul le titre est obligatoire ; l’auteur et « expliqué par » sont facultatifs.', 'Après un cours audio, note son numéro et s’il est fini. Sinon, note la minute où tu t’es arrêté : « Reprendre » te ramène au même endroit, et un lien YouTube s’ouvre à la bonne minute.', 'Pour un livre, note la page où tu t’es arrêté : la barre et le pourcentage avancent tout seuls.', 'Choisis une date pour finir : Pas à pas calcule combien de pages par jour (ou de cours par semaine) il faut.', 'La bibliothèque du cercle montre qui étudie quoi, et les livres terminés. Pas à pas ne fournit aucun contenu : c’est vous qui choisissez ce que vous apprenez.']],
   ['quiz', 'Le quiz', ['Recopie une phrase importante de ton livre ou de ton cours (ou reprends « Ce que j’ai retenu »).', 'Touche le ou les mots à cacher : c’est ta question. Pas à pas n’invente aucune question et ne corrige pas le fond : il reprend seulement ta phrase.', 'Au moment de réviser, essaie de retrouver le mot, puis touche « Voir la réponse » et dis honnêtement si tu savais.', 'Une question réussie revient plus tard (1, 3, 7, 14 puis 30 jours) ; une question à revoir revient demain. Un parent peut faire le quiz avec son enfant sur son téléphone.']],
   ['notes', 'Les notes et la lecture de photo', ['Dans Suivi, « Mes notes » garde ce que tu veux retenir d’un cours ou d’un livre.', '« Lire une photo » transforme une page en texte, directement sur ton téléphone : la photo n’est ni envoyée ni gardée. La première fois demande internet et quelques secondes de plus.', 'Pas à pas te dit si c’est bien lisible et montre les mots à vérifier : relis toujours avant d’enregistrer, surtout un texte arabe. Les textes imprimés se lisent bien ; une écriture à la main doit être grosse et détachée.', '« Créer un questionnaire à trous » propose tes phrases, mot pour mot, avec un mot caché dans chacune : tu choisis celles que tu gardes.']],
@@ -3208,6 +3318,9 @@ document.addEventListener('click', e => {
     case 'sura': suraSheet(+t.dataset.s); break;
     case 'sst': setSura(S.members[S.who] ? S.who : S.uid, +t.dataset.s, t.dataset.v); break;
     case 'letter': toggleLetter(t.dataset.u, +t.dataset.i); break;
+    case 'pgo': ptGo(+t.dataset.i); break;
+    case 'frsheet': frSheet(t.dataset.u || S.uid, +t.dataset.s || 0); break;
+    case 'frset': frSet(t.dataset.u, +t.dataset.s || 0, +t.dataset.v); break;
     case 'rdnew': ask('Commencer une nouvelle lecture ?', 'La barre de lecture repart de zéro. Ta lecture complète reste comptée.', 'Commencer', () => rdNew(t.dataset.u)); break;
     case 'joker': jokerSheet(); break;
     case 'member': memberSheet(t.dataset.u); break;
@@ -3254,6 +3367,7 @@ document.addEventListener('submit', e => {
     case 'dologin': doLogin(f); break;
     case 'dolink': doLinkIn(f); break;
     case 'publish': publish(); break;
+    case 'frform': frSet(f.dataset.u, +f.dataset.s || 0, Math.round(+$('#fr-n').value) || -2); break;
     case 'comment': comment(f.dataset.p, f.querySelector('input')); break;
     case 'dojoker': doJoker(); break;
     case 'dokid': doKid(f); break;
