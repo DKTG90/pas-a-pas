@@ -31,7 +31,7 @@
     for (const [path, s] of docL) for (const l of s) if (l.net && l.data != null && !pend.has(path)) { KV.put(keyD(path), clone(l.data)); break; }
     for (const q of colL) if (q.net && ![...pend.keys()].some(p => q.map.has(p))) KV.put(keyQ(q), runQ(q).map(x => clone(x)));
   }
-  function forget() { clearTimeout(saveT); ls.set('pap-uid', null); return KV.drop(''); }
+  function forget() { clearTimeout(saveT); ls.set('pap-uid', null); ls.set('pap-vue', null); ls.set('pap-anon', null); return KV.drop(''); }
 
   /* ---------- erreurs ---------- */
   function fail(e) {
