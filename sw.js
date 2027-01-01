@@ -1,6 +1,6 @@
 /* Pas à pas : ouverture immédiate depuis le téléphone, et appli installable.
    La page et les polices viennent du téléphone ; une nouvelle version se télécharge en arrière-plan. */
-const V = 'pap-2f578827fd', VER = '2f578827fd';
+const V = 'pap-2d220e53a7', VER = '2d220e53a7';
 const OCR = 'pap-ocr-7'; // la lecture de photo : gardée à part, pour ne pas la retélécharger à chaque mise à jour
 const FONT = 'pap-polices-1'; // les polices aussi (changer le numéro si un fichier change)
 const SHELL = ["univers.json", "./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "config.js", "sb.js", "vendor/supabase.js"];
