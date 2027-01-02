@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="pap-v" content="7ff03e37c4">
+<meta name="pap-v" content="f0c9077ef5">
 <title>Pas à pas</title>
 <meta name="claude:search" content="Pas à pas est une appli d’entraide familiale pour apprendre l’arabe, la lecture et la mémorisation, et suivre des cours. Parents et enfants publient leurs séances, s’encouragent, se valident et suivent leurs progrès, avec un défi parents contre enfants et un arbre commun qui grandit. Aperçu avec un exemple de famille, aux couleurs vert sarcelle et or.">
 <meta name="description" content="Pas à pas : l’appli d’entraide en famille pour la langue arabe, la lecture et la mémorisation du Coran, et les cours. Chacun avance à son rythme, on s’écoute, on s’encourage, et les enfants peuvent défier les parents.">
@@ -471,16 +471,18 @@ nav.tabs .plus:active{transform:scale(.92)}
 .vok svg{width:18px;height:18px;flex:none}
 .rc.ck[aria-pressed=true]{background:color-mix(in srgb,var(--leaf) 18%,transparent);color:light-dark(#18794a,#7fe0a8)}
 /* lecteur de récitation */
-.ap{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:8px 14px 8px 8px}
+.ap{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;background:var(--soft);border-radius:18px;padding:8px 14px 8px 8px}
 .apb{width:46px;height:46px;border-radius:50%;border:0;background:var(--ac,var(--tom));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--ac,var(--tom)) 70%,transparent);transition:transform .14s var(--ease)}
 .apb:active{transform:scale(.92)}
 .apb svg{width:22px;height:22px}
-.apw{flex:1;height:34px;display:flex;align-items:center;gap:2px;cursor:pointer}
+.apw{flex:1;min-width:0;height:46px;padding:6px 0;box-sizing:border-box;touch-action:pan-y;-webkit-user-select:none;user-select:none;display:flex;align-items:center;gap:2px;cursor:pointer}
 .apw b{flex:1;min-width:2px;border-radius:2px;background:color-mix(in srgb,var(--ac,var(--tom)) 30%,var(--line));transition:background-color .15s}
 .apw b.p{background:var(--ac,var(--tom))}
 .ap.on .apw b.p{animation:apv 1s ease-in-out infinite alternate}
 @keyframes apv{to{opacity:.65}}
 .apt{font:700 14px Montserrat,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.aps{display:none;width:100%;gap:10px;margin:8px 0 2px}.ap.cur .aps{display:flex}
+.aps button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;touch-action:manipulation}.aps button:active{transform:scale(.96)}.aps svg{width:20px;height:20px}.aps button+button svg{transform:scaleX(-1)}
 /* enregistrement */
 .recb{display:grid;gap:4px}
 .recon{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--late) 10%,var(--soft));border-radius:16px;padding:10px 10px 10px 14px}
@@ -1701,11 +1703,12 @@ function matchCard(C, full) {
 }
 
 /* ---------- lecteur de récitation ---------- */
-const AP = { a: null, k: null };
+const AP = { a: null, k: null, drag: null, up: 0 };
+const APB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11.500 6-6 6 6 6M18.500 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function bars(seed, n = 34) { let s = [...String(seed || 'x')].reduce((a, c) => a + c.charCodeAt(0), 11); const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return Array.from({ length: n }, (_, i) => `<b style="height:${Math.round(22 + rnd() * 70 + Math.sin(i / 2.3) * 8)}%"></b>`).join(''); }
 function apHtml(p, src, lab = 'la récitation') {
   const u = src !== undefined ? src : img(p.audio), d = +p.adur || 0;
-  return `<div class="ap" style="--ac:${actCol(p.act)}" data-src="${esc(u)}" data-id="${esc(p.audio || '')}" data-k="${esc(p.id)}" data-d="${d}"><button type="button" class="apb" data-act="apl" aria-label="Écouter ${esc(lab)} de ${esc(nm(p.by))}">${I.play}</button><div class="apw" data-act="apseek" aria-hidden="true">${bars(p.id)}</div><span class="apt">${fmtDur(d)}</span></div>`;
+  return `<div class="ap" style="--ac:${actCol(p.act)}" data-src="${esc(u)}" data-id="${esc(p.audio || '')}" data-k="${esc(p.id)}" data-d="${d}"><button type="button" class="apb" data-act="apl" aria-label="Écouter ${esc(lab)} de ${esc(nm(p.by))}">${I.play}</button><div class="apw" data-act="apseek" aria-hidden="true">${bars(p.id)}</div><span class="apt">${fmtDur(d)}</span><div class="aps"><button type="button" data-act="apskip" data-n="-5" aria-label="Reculer de 5 secondes">${APB}5 s</button><button type="button" data-act="apskip" data-n="5" aria-label="Avancer de 5 secondes">5 s${APB}</button></div></div>`;
 }
 async function apToggle(el) {
   if (!el) return; let src = el.dataset.src; const k = el.dataset.k, id = el.dataset.id || '';
@@ -1720,18 +1723,35 @@ async function apToggle(el) {
   if (AP.k !== k || AP.a.src !== new URL(src, location.href).href) { AP.a.src = src; AP.k = k; }
   AP.a.play().catch(() => {});
 }
-function apSeek(el, ev) {
-  const ap = el.closest('.ap'); if (!ap || !AP.a || AP.k !== ap.dataset.k || !isFinite(AP.a.duration)) return apToggle(ap);
-  const r = el.getBoundingClientRect(); AP.a.currentTime = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * AP.a.duration;
+// la durée : un enregistrement fait au téléphone ne l'indique pas toujours, on prend alors celle notée avec la séance
+const apLen = el => AP.a && AP.k === el.dataset.k && isFinite(AP.a.duration) && AP.a.duration > 0 ? AP.a.duration : +el.dataset.d || 0;
+// aller à un moment de l'enregistrement, et l'écouter tout de suite
+function apGo(ap, t) {
+  const d = apLen(ap); AP.a.currentTime = Math.max(0, d ? Math.min(t, d - .3) : t);
+  if (AP.a.paused) AP.a.play().catch(() => {}); apSync();
 }
+function apSkip(el) { const ap = el.closest('.ap'); if (!ap || !AP.a || AP.k !== ap.dataset.k) return apToggle(ap); buzz(8); apGo(ap, AP.a.currentTime + +el.dataset.n); }
+const apAt = (w, ev) => { const r = w.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)); };
+function apSeek(el, ev) {
+  const ap = el.closest('.ap'); if (!ap || !AP.a || AP.k !== ap.dataset.k) return apToggle(ap);
+  const d = apLen(ap); if (d && !(AP.up && Date.now() - AP.up < 400)) apGo(ap, apAt(el, ev) * d);
+}
+// glisser le doigt sur la barre
+document.addEventListener('pointerdown', ev => {
+  const w = ev.target.closest?.('.apw'), ap = w?.closest('.ap'); if (!ap || !AP.a || AP.k !== ap.dataset.k || !apLen(ap)) return;
+  const x0 = ev.clientX, id = ev.pointerId, k = AP.k;
+  const mv = e => { if (e.pointerId !== id || (!AP.drag && Math.abs(e.clientX - x0) < 6)) return; AP.drag = { k, f: apAt(w, e) }; apSync(); };
+  const fin = e => { if (e.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', fin); removeEventListener('pointercancel', fin); const g = AP.drag; AP.drag = null; if (g && AP.k === k && e.type === 'pointerup') { AP.up = Date.now(); apGo(ap, g.f * apLen(ap)); } else if (g) apSync(); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', fin); addEventListener('pointercancel', fin);
+});
 function apSync() {
   document.querySelectorAll('.ap').forEach(el => {
     const on = !!AP.a && el.dataset.k === AP.k, playing = on && !AP.a.paused && !AP.a.ended;
-    el.classList.toggle('on', playing);
+    el.classList.toggle('on', playing); el.classList.toggle('cur', on);
     const b = el.querySelector('.apb'); if (b.dataset.pl !== String(playing)) { b.dataset.pl = playing; b.innerHTML = playing ? I.pause : I.play; b.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Écouter'); }
-    const d = on && isFinite(AP.a.duration) && AP.a.duration > 0 ? AP.a.duration : +el.dataset.d || 0, t = on ? AP.a.currentTime : 0, f = d ? Math.min(1, t / d) : 0;
+    const d = apLen(el), t = on ? AP.drag?.k === AP.k ? AP.drag.f * d : AP.a.currentTime : 0, f = d ? Math.min(1, t / d) : 0;
     const B = el.querySelectorAll('.apw b'); B.forEach((x, i) => x.classList.toggle('p', on && t > 0 && i < f * B.length));
-    el.querySelector('.apt').textContent = fmtDur(on && t > 0 && !AP.a.ended ? t : d);
+    el.querySelector('.apt').textContent = fmtDur(on && t > 0 && (!AP.a.ended || AP.drag) ? t : d);
   });
 }
 
@@ -3619,6 +3639,7 @@ document.addEventListener('click', e => {
     case 'prm': keepForm(); if (D.purl) URL.revokeObjectURL(D.purl); Object.assign(D, { photo: null, purl: '' }); drawCompose(); restoreForm(); break;
     case 'apl': apToggle(t.closest('.ap')); break;
     case 'apseek': apSeek(t, e); break;
+    case 'apskip': apSkip(t); break;
     case 'check': check(t.dataset.p); break;
     case 'invite': invite(); break;
     case 'invcopy': navigator.clipboard.writeText(inviteText()).then(() => toast('Message copié : colle-le dans WhatsApp ou dans un SMS.'), () => toast('Appuie longuement sur le message pour le copier.')); break;
